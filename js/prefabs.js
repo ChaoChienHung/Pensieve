@@ -2219,17 +2219,11 @@
 
       // ======================================================================
       // J. POKÉMON QUEST SNORLAX (方可夢 卡比獸) (x: 45.0, y: 104.5)
-      // 100% Authentic Supine Lying-Down Pose (Giant Mountainous Voxel Anatomy):
-      // - Lying on back resting under the sun with head back and feet pointing forward
-      // - Massive, mountainous, multi-tiered rounded cream belly dome heaving with deep snores
-      // - Right arm lazily raised high into the air with sharp white claws
-      // - Left arm resting flat on the grass beside the belly with claws
-      // - Two giant forward-facing cream feet with caramel pads & 3 sharp white claws
-      // - Head on grass with ears, sleeping closed eyes (- -) and tiny fangs
-      // - Glowing animated Zzz bubbles floating up from head into the sky
+      // Iconic sitting-asleep pose: pear-shaped teal body, smaller head on top,
+      // cream belly & face toward camera, stubby arms, big clawed feet, slow Zzz.
       // ======================================================================
       list.push({
-        xMin: 43.4, xMax: 46.6, yMin: 103.5, yMax: 105.6,
+        xMin: 43.9, xMax: 46.1, yMin: 103.9, yMax: 105.5,
         draw: () => {
           if (!world.snorlax) {
             world.snorlax = { x: 45.0, y: 104.5, bubbleText: '', bubbleTimer: 0 };
@@ -2239,7 +2233,7 @@
 
           const sx = snor.x, sy = snor.y;
           const tNow = performance.now() * 0.002;
-          const breathe = Math.sin(tNow * 1.6) * 0.045;
+          const breathe = Math.sin(tNow * 0.9) * 0.035;
 
           // Palette: Authentic Dark Slate Teal-Navy & Warm Vanilla Cream
           const tealT = '#155e75', tealL = '#0e7490', tealR = '#082f49';
@@ -2258,99 +2252,75 @@
             ctx.fill();
           };
 
-          // 1. Head Resting on Grass Behind Body (North / Y = sy - 0.72)
-          models.drawBox(ctx, sx - 0.60, sy - 0.75, 0, 1.20, 0.55, 0.48, tealT, tealL, tealR, world.ox, world.oy);
+          // Proportions follow the iconic sitting Snorlax: a huge pear-shaped teal body,
+          // a smaller head (~60% of body width) on top, cream belly & face on the
+          // camera-facing (+Y) side, stubby arms at the flanks and big feet sticking out front.
+          const ox = world.ox, oy = world.oy;
 
-          // Pointed Ears on Back Corners of Head
-          // Left Ear
-          models.drawBox(ctx, sx - 0.70, sy - 0.78, 0.32, 0.28, 0.26, 0.36, tealT, tealL, tealR, world.ox, world.oy);
-          // Right Ear
-          models.drawBox(ctx, sx + 0.42, sy - 0.78, 0.32, 0.28, 0.26, 0.36, tealT, tealL, tealR, world.ox, world.oy);
+          // 1. Pear-shaped body (wide hips, slightly narrower shoulders)
+          models.drawBox(ctx, sx - 0.85, sy - 0.55, 0, 1.70, 1.25, 0.80, tealT, tealL, tealR, ox, oy);
+          models.drawBox(ctx, sx - 0.72, sy - 0.45, 0.80, 1.44, 1.05, 0.42 + breathe * 0.5, tealT, tealL, tealR, ox, oy);
 
-          // Cream Face Mask on Top Surface of Head
-          models.drawBox(ctx, sx - 0.45, sy - 0.70, 0.48, 0.90, 0.44, 0.02, creamT, creamL, creamR, world.ox, world.oy);
+          // 2. Stubby arms resting on the flanks, with white claws
+          models.drawBox(ctx, sx - 1.05, sy - 0.05, 0.18, 0.24, 0.55, 0.66, tealT, tealL, tealR, ox, oy);
+          models.drawBox(ctx, sx + 0.81, sy - 0.05, 0.18, 0.24, 0.55, 0.66, tealT, tealL, tealR, ox, oy);
+          drawFaceQuad(sx - 1.05, sy - 0.05, 0.18, 0.24, 0.55, 0.66, 0.15, 0.00, 0.85, 0.16, clawCol);
+          drawFaceQuad(sx + 0.81, sy - 0.05, 0.18, 0.24, 0.55, 0.66, 0.15, 0.00, 0.85, 0.16, clawCol);
 
-          // Sleeping Facial Features (Drawn seamlessly on top surface of head)
-          const fP = isoToScreen(sx, sy - 0.48, 0.50, world.ox, world.oy);
-          ctx.save();
-          ctx.strokeStyle = '#082f49';
-          ctx.lineWidth = 2.0;
-          // Left closed slit eye (- -)
-          ctx.beginPath(); ctx.moveTo(fP.x - 16, fP.y - 4); ctx.lineTo(fP.x - 4, fP.y - 1); ctx.stroke();
-          // Right closed slit eye (- -)
-          ctx.beginPath(); ctx.moveTo(fP.x + 4, fP.y - 1); ctx.lineTo(fP.x + 16, fP.y - 4); ctx.stroke();
-          // Nose dots
-          ctx.fillStyle = '#082f49';
-          ctx.beginPath(); ctx.arc(fP.x - 2, fP.y - 1, 1.8, 0, Math.PI * 2); ctx.fill();
-          ctx.beginPath(); ctx.arc(fP.x + 2, fP.y - 1, 1.8, 0, Math.PI * 2); ctx.fill();
-          // Peaceful sleeping smile
-          ctx.beginPath(); ctx.arc(fP.x, fP.y + 5, 8, 0, Math.PI); ctx.stroke();
-          // Two white fangs pointing up from bottom jaw
-          ctx.fillStyle = '#ffffff';
-          ctx.beginPath(); ctx.moveTo(fP.x - 7, fP.y + 8); ctx.lineTo(fP.x - 4, fP.y + 2); ctx.lineTo(fP.x - 2, fP.y + 8); ctx.fill();
-          ctx.beginPath(); ctx.moveTo(fP.x + 2, fP.y + 8); ctx.lineTo(fP.x + 4, fP.y + 2); ctx.lineTo(fP.x + 7, fP.y + 8); ctx.fill();
-          ctx.restore();
+          // 3. Head on top of the body
+          const hx = sx - 0.50, hy = sy - 0.35, hz = 1.22 + breathe * 0.5, hdx = 1.00, hdy = 0.85, hdz = 0.62;
+          models.drawBox(ctx, hx, hy, hz, hdx, hdy, hdz, tealT, tealL, tealR, ox, oy);
+          // Small pointed ears
+          models.drawBox(ctx, hx + 0.06, hy + 0.20, hz + hdz, 0.20, 0.18, 0.16, tealT, tealL, tealR, ox, oy);
+          models.drawBox(ctx, hx + 0.10, hy + 0.23, hz + hdz + 0.16, 0.12, 0.12, 0.10, tealT, tealL, tealR, ox, oy);
+          models.drawBox(ctx, hx + hdx - 0.26, hy + 0.20, hz + hdz, 0.20, 0.18, 0.16, tealT, tealL, tealR, ox, oy);
+          models.drawBox(ctx, hx + hdx - 0.22, hy + 0.23, hz + hdz + 0.16, 0.12, 0.12, 0.10, tealT, tealL, tealR, ox, oy);
+          // Cream face mask on the front of the head
+          const fx0 = hx + 0.14, fy0 = hy + hdy, fz0 = hz + 0.04, fdx = 0.72, fdz = 0.42;
+          models.drawBox(ctx, fx0, fy0, fz0, fdx, 0.04, fdz, creamT, creamL, creamR, ox, oy);
+          // Sleeping face: closed slit eyes, tiny mouth and two fangs
+          const fyF = fy0 + 0.04 - 0.0001;
+          drawFaceQuad(fx0, fyF - 0.0, fz0, fdx, 0, fdz, 0.14, 0.66, 0.40, 0.74, '#082f49');
+          drawFaceQuad(fx0, fyF - 0.0, fz0, fdx, 0, fdz, 0.60, 0.66, 0.86, 0.74, '#082f49');
+          drawFaceQuad(fx0, fyF - 0.0, fz0, fdx, 0, fdz, 0.30, 0.26, 0.70, 0.34, '#082f49');
+          drawFaceQuad(fx0, fyF - 0.0, fz0, fdx, 0, fdz, 0.32, 0.34, 0.40, 0.48, clawCol);
+          drawFaceQuad(fx0, fyF - 0.0, fz0, fdx, 0, fdz, 0.60, 0.34, 0.68, 0.48, clawCol);
 
-          // 2. Base Mountainous Torso Resting Flat on Grass
-          models.drawBox(ctx, sx - 1.05, sy - 0.38, 0, 2.10, 1.05, 0.40, tealT, tealL, tealR, world.ox, world.oy);
+          // 4. Big cream belly on the front, gently heaving with each snore
+          const bellyOut = 0.10 + breathe * 0.6;
+          models.drawBox(ctx, sx - 0.62, sy + 0.70, 0.10, 1.24, bellyOut, 1.02, creamT, creamL, creamR, ox, oy);
+          models.drawBox(ctx, sx - 0.44, sy + 0.70 + bellyOut, 0.26, 0.88, 0.06, 0.70, creamT, creamL, creamR, ox, oy);
 
-          // 3. Right Arm (Screen-Left) Lazily Raised into the Air with 5 White Claws
-          models.drawBox(ctx, sx - 1.38, sy - 0.32, 0.20, 0.38, 0.42, 0.58, tealT, tealL, tealR, world.ox, world.oy);
-          models.drawBox(ctx, sx - 1.34, sy - 0.30, 0.74, 0.32, 0.36, 0.34, tealT, tealL, tealR, world.ox, world.oy);
-          models.drawBox(ctx, sx - 1.32, sy - 0.28, 1.04, 0.28, 0.32, 0.12, clawCol, clawCol, clawCol, world.ox, world.oy);
+          // 5. Two big feet sticking out in front, caramel pads & 3 white claws facing camera
+          [sx - 0.80, sx + 0.24].forEach(footX => {
+            const fy = sy + 0.68, fdy = 0.30, fdx2 = 0.56, fdz2 = 0.52;
+            models.drawBox(ctx, footX, fy, 0, fdx2, fdy, fdz2, creamT, creamL, creamR, ox, oy);
+            drawFaceQuad(footX, fy, 0, fdx2, fdy, fdz2, 0.20, 0.14, 0.80, 0.70, padCol);
+            drawFaceQuad(footX, fy, 0, fdx2, fdy, fdz2, 0.10, 0.80, 0.28, 0.98, clawCol);
+            drawFaceQuad(footX, fy, 0, fdx2, fdy, fdz2, 0.41, 0.80, 0.59, 0.98, clawCol);
+            drawFaceQuad(footX, fy, 0, fdx2, fdy, fdz2, 0.72, 0.80, 0.90, 0.98, clawCol);
+          });
 
-          // 4. Left Arm (Screen-Right) Resting Flat along Side on Grass with 5 White Claws
-          models.drawBox(ctx, sx + 0.98, sy - 0.28, 0.02, 0.38, 0.72, 0.28, tealT, tealL, tealR, world.ox, world.oy);
-          models.drawBox(ctx, sx + 1.00, sy + 0.40, 0.02, 0.32, 0.14, 0.22, clawCol, clawCol, clawCol, world.ox, world.oy);
-
-          // 5. GIGANTIC MOUNTAINOUS CREAM BELLY DOME (Heaves up & down rhythmically with deep snores)
-          // Tier 1: Broad belly foundation
-          models.drawBox(ctx, sx - 0.90, sy - 0.32, 0.16, 1.80, 0.92, 0.42 + breathe, creamT, creamL, creamR, world.ox, world.oy);
-          // Tier 2: Plump middle belly mound
-          models.drawBox(ctx, sx - 0.72, sy - 0.24, 0.44, 1.44, 0.76, 0.36 + breathe * 1.3, creamT, creamL, creamR, world.ox, world.oy);
-          // Tier 3: High chest mound
-          models.drawBox(ctx, sx - 0.50, sy - 0.16, 0.68, 1.00, 0.58, 0.28 + breathe * 1.6, creamT, creamL, creamR, world.ox, world.oy);
-          // Tier 4: Peak crest dome
-          models.drawBox(ctx, sx - 0.30, sy - 0.08, 0.88, 0.60, 0.40, 0.18 + breathe * 2.0, creamT, creamL, creamR, world.ox, world.oy);
-
-          // 6. Two Giant Forward-Facing Cream Feet with Caramel Pads & 3 Sharp Claws
-          // Left Foot (Screen-Left)
-          models.drawBox(ctx, sx - 0.98, sy + 0.34, 0, 0.64, 0.58, 0.55, creamT, creamL, creamR, world.ox, world.oy);
-          // Caramel paw pad on front sole
-          drawFaceQuad(sx - 0.98, sy + 0.34, 0, 0.64, 0.58, 0.55, 0.18, 0.18, 0.82, 0.82, padCol);
-          // 3 sharp white claws on outer rim
-          drawFaceQuad(sx - 0.98, sy + 0.34, 0, 0.64, 0.58, 0.55, 0.10, 0.85, 0.28, 1.00, clawCol);
-          drawFaceQuad(sx - 0.98, sy + 0.34, 0, 0.64, 0.58, 0.55, 0.42, 0.85, 0.58, 1.00, clawCol);
-          drawFaceQuad(sx - 0.98, sy + 0.34, 0, 0.64, 0.58, 0.55, 0.72, 0.85, 0.90, 1.00, clawCol);
-
-          // Right Foot (Screen-Right)
-          models.drawBox(ctx, sx + 0.34, sy + 0.34, 0, 0.64, 0.58, 0.55, creamT, creamL, creamR, world.ox, world.oy);
-          // Caramel paw pad on front sole
-          drawFaceQuad(sx + 0.34, sy + 0.34, 0, 0.64, 0.58, 0.55, 0.18, 0.18, 0.82, 0.82, padCol);
-          // 3 sharp white claws on outer rim
-          drawFaceQuad(sx + 0.34, sy + 0.34, 0, 0.64, 0.58, 0.55, 0.10, 0.85, 0.28, 1.00, clawCol);
-          drawFaceQuad(sx + 0.34, sy + 0.34, 0, 0.64, 0.58, 0.55, 0.42, 0.85, 0.58, 1.00, clawCol);
-          drawFaceQuad(sx + 0.34, sy + 0.34, 0, 0.64, 0.58, 0.55, 0.72, 0.85, 0.90, 1.00, clawCol);
-
-          // 7. Animated Floating Neon Zzz Bubbles (Rising gently from head into the sky)
-          const zAnchor = isoToScreen(sx + 0.20, sy - 0.60, 0.85, world.ox, world.oy);
+          // 6. Slow drifting Zzz bubbles rising from the head (~6s per Z)
+          const zAnchor = isoToScreen(sx + 0.35, sy - 0.10, hz + hdz + 0.20, ox, oy);
+          const zClock = performance.now() * 0.00016;
           ctx.save();
           for (let i = 0; i < 3; i++) {
-            const zPhase = (tNow * 0.75 + i * 0.33) % 1.0;
-            const zx = zAnchor.x + zPhase * 28 + Math.sin(zPhase * 5) * 6;
-            const zy = zAnchor.y - zPhase * 50;
-            const zSize = 14 + zPhase * 10;
+            const zPhase = (zClock + i / 3) % 1.0;
+            const zx = zAnchor.x + zPhase * 26 + Math.sin(zPhase * Math.PI * 2) * 4;
+            const zy = zAnchor.y - zPhase * 46;
+            const zSize = 11 + zPhase * 9;
             ctx.font = `bold ${Math.round(zSize)}px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif`;
             ctx.shadowColor = '#38bdf8';
-            ctx.shadowBlur = 10;
-            ctx.fillStyle = `rgba(186, 230, 253, ${1.0 - zPhase * 0.75})`;
+            ctx.shadowBlur = 8;
+            ctx.fillStyle = `rgba(186, 230, 253, ${Math.min(1, zPhase * 5) * (1.0 - zPhase * 0.85)})`;
             ctx.fillText('Z', zx, zy);
           }
           ctx.restore();
 
           // 8. Interactive Speech Bubble
           if (snor.bubbleTimer > 0 && snor.bubbleText) {
-            const bp = isoToScreen(sx, sy - 0.10, 1.85, world.ox, world.oy);
+            const bp = isoToScreen(sx, sy - 0.10, 2.45, world.ox, world.oy);
             ctx.save();
             ctx.font = 'bold 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
             const tw = ctx.measureText(snor.bubbleText).width;
@@ -2385,6 +2355,8 @@
             mon.state = 'idle';
             mon.timer = 1.8 + Math.random() * 2.8;
           } else {
+            // Models are authored facing +Y (screen down-left); mirror when heading screen-right
+            setPokemonFacing(mon, dx, dy);
             const step = Math.min(dist, speed * dt);
             const nx = mon.x + (dx / dist) * step;
             const ny = mon.y + (dy / dist) * step;
@@ -2405,6 +2377,7 @@
             if (!world.nav || world.nav.isWalkable(tx, ty)) {
               mon.targetX = tx;
               mon.targetY = ty;
+              setPokemonFacing(mon, tx - mon.x, ty - mon.y);
               mon.state = 'walking';
               mon.timer = 3.0 + Math.random() * 4.0;
               found = true;
@@ -2413,6 +2386,66 @@
           }
           if (!found) mon.timer = 1.8 + Math.random() * 2.8;
         }
+      };
+
+      // 4-direction facing for wandering Pokémon. Models are authored facing +Y;
+      // rot 0: +Y, 1: +X, 2: -Y, 3: -X. Boxes are rotated around the creature's
+      // ground point; front-face details are hidden when facing away from camera.
+      function setPokemonFacing(mon, dx, dy) {
+        if (Math.abs(dx) < 0.01 && Math.abs(dy) < 0.01) return;
+        if (Math.abs(dx) > Math.abs(dy)) mon.facingRot = dx > 0 ? 1 : 3;
+        else mon.facingRot = dy > 0 ? 0 : 2;
+      }
+      const beginPokemonFacing = (mon) => {
+        const rot = mon.facingRot || 0;
+        const cx = mon.x, cy = mon.y;
+        const tf = (x, y) => {
+          const lx = x - cx, ly = y - cy;
+          if (rot === 1) return [cx + ly, cy - lx];
+          if (rot === 2) return [cx - lx, cy - ly];
+          if (rot === 3) return [cx - ly, cy + lx];
+          return [x, y];
+        };
+        const boxes = [];
+        const pr = {
+          box(c, x, y, z, w, d, h, cT, cL, cR, ox, oy) {
+            const a = tf(x, y), b = tf(x + w, y + d);
+            const x0 = Math.min(a[0], b[0]), y0 = Math.min(a[1], b[1]);
+            const bw = Math.abs(b[0] - a[0]), bd = Math.abs(b[1] - a[1]);
+            boxes.push({ x0, y0, z, bw, bd, h, cT, cL, cR, ox, oy, src: [x, y, z, w, h], faces: [], order: boxes.length });
+          },
+          face(hx, hy, hz, dx, dy, dz, u1, v1, u2, v2, col) {
+            if (rot === 2 || rot === 3) return; // face is on the hidden side
+            let host = null;
+            for (let i = boxes.length - 1; i >= 0; i--) {
+              const sb = boxes[i].src;
+              if (Math.abs(sb[0] - hx) < 1e-6 && Math.abs(sb[1] - hy) < 1e-6 && Math.abs(sb[2] - hz) < 1e-6) { host = boxes[i]; break; }
+            }
+            (host || boxes[boxes.length - 1]).faces.push([hx, hy, hz, dx, dy, dz, u1, v1, u2, v2, col]);
+          },
+          flush() {
+            const list2 = boxes.slice();
+            if (rot === 2 || rot === 3) {
+              list2.sort((p, q) => ((p.x0 + p.bw / 2 + p.y0 + p.bd / 2 + p.z) - (q.x0 + q.bw / 2 + q.y0 + q.bd / 2 + q.z)) || (p.order - q.order));
+            }
+            list2.forEach(bx => {
+              models.drawBox(ctx, bx.x0, bx.y0, bx.z, bx.bw, bx.bd, bx.h, bx.cT, bx.cL, bx.cR, bx.ox, bx.oy);
+              bx.faces.forEach(([hx, hy, hz, dx, dy, dz, u1, v1, u2, v2, col]) => {
+                const pts = [[u1, v1], [u2, v1], [u2, v2], [u1, v2]].map(([u, v]) => {
+                  const t = tf(hx + u * dx, hy + dy);
+                  return isoToScreen(t[0], t[1], hz + v * dz, world.ox, world.oy);
+                });
+                ctx.beginPath();
+                ctx.moveTo(pts[0].x, pts[0].y);
+                for (let k = 1; k < 4; k++) ctx.lineTo(pts[k].x, pts[k].y);
+                ctx.closePath();
+                ctx.fillStyle = col;
+                ctx.fill();
+              });
+            });
+          }
+        };
+        return pr;
       };
 
       // ======================================================================
@@ -2434,6 +2467,7 @@
           updateWanderingPokemon(eev, { minX: 28.0, maxX: 36.5, minY: 100.0, maxY: 108.5 }, 1.25);
 
           const ex = eev.x, ey = eev.y;
+          const pr = beginPokemonFacing(eev);
           const tNow = performance.now() * 0.004;
           const bob = Math.sin(tNow * 2.0) * 0.015 + (eev.state === 'walking' ? Math.abs(Math.sin(eev.hopPhase)) * 0.12 : 0);
           const tailWag = Math.sin(tNow * 3.5) * 0.06;
@@ -2457,64 +2491,66 @@
 
           // 1. 4 Stubby Voxel Paws
           const legW = 0.12, legH = 0.18;
-          models.drawBox(ctx, ex - 0.18, ey - 0.14, 0, legW, legW, legH, furT, furL, furR, world.ox, world.oy);
-          models.drawBox(ctx, ex + 0.06, ey - 0.14, 0, legW, legW, legH, furT, furL, furR, world.ox, world.oy);
-          models.drawBox(ctx, ex - 0.18, ey + 0.06, 0, legW, legW, legH, furT, furL, furR, world.ox, world.oy);
-          models.drawBox(ctx, ex + 0.06, ey + 0.06, 0, legW, legW, legH, furT, furL, furR, world.ox, world.oy);
+          pr.box(ctx, ex - 0.18, ey - 0.14, 0, legW, legW, legH, furT, furL, furR, world.ox, world.oy);
+          pr.box(ctx, ex + 0.06, ey - 0.14, 0, legW, legW, legH, furT, furL, furR, world.ox, world.oy);
+          pr.box(ctx, ex - 0.18, ey + 0.06, 0, legW, legW, legH, furT, furL, furR, world.ox, world.oy);
+          pr.box(ctx, ex + 0.06, ey + 0.06, 0, legW, legW, legH, furT, furL, furR, world.ox, world.oy);
 
           // 2. Compact Voxel Torso
-          models.drawBox(ctx, ex - 0.18, ey - 0.18, 0.14 + bob, 0.36, 0.34, 0.26, furT, furL, furR, world.ox, world.oy);
+          pr.box(ctx, ex - 0.18, ey - 0.18, 0.14 + bob, 0.36, 0.34, 0.26, furT, furL, furR, world.ox, world.oy);
 
           // 3. Iconic Grand Fluffy Cream-White Cloud Mane (Puffing out in 3D around neck & chest)
           // Central chest ruff puffing out forward over front legs
-          models.drawBox(ctx, ex - 0.18, ey + 0.04, 0.16 + bob, 0.36, 0.22, 0.28, creamT, creamL, creamR, world.ox, world.oy);
-          models.drawBox(ctx, ex - 0.13, ey + 0.16, 0.18 + bob, 0.26, 0.14, 0.22, creamT, creamL, creamR, world.ox, world.oy);
+          pr.box(ctx, ex - 0.18, ey + 0.04, 0.16 + bob, 0.36, 0.22, 0.28, creamT, creamL, creamR, world.ox, world.oy);
+          pr.box(ctx, ex - 0.13, ey + 0.16, 0.18 + bob, 0.26, 0.14, 0.22, creamT, creamL, creamR, world.ox, world.oy);
           // Left & Right shoulder fluff puffs
-          models.drawBox(ctx, ex - 0.26, ey - 0.08, 0.18 + bob, 0.16, 0.24, 0.24, creamT, creamL, creamR, world.ox, world.oy);
-          models.drawBox(ctx, ex + 0.10, ey - 0.08, 0.18 + bob, 0.16, 0.24, 0.24, creamT, creamL, creamR, world.ox, world.oy);
+          pr.box(ctx, ex - 0.26, ey - 0.08, 0.18 + bob, 0.16, 0.24, 0.24, creamT, creamL, creamR, world.ox, world.oy);
+          pr.box(ctx, ex + 0.10, ey - 0.08, 0.18 + bob, 0.16, 0.24, 0.24, creamT, creamL, creamR, world.ox, world.oy);
           // Neck back connector collar
-          models.drawBox(ctx, ex - 0.22, ey - 0.16, 0.22 + bob, 0.44, 0.16, 0.20, creamT, creamL, creamR, world.ox, world.oy);
+          pr.box(ctx, ex - 0.22, ey - 0.16, 0.22 + bob, 0.44, 0.16, 0.20, creamT, creamL, creamR, world.ox, world.oy);
 
           // 4. Large Bushy Wagging Fox Tail with Big Fluffy Cream Tip
-          models.drawBox(ctx, ex - 0.09 + tailWag * 0.6, ey - 0.28, 0.20 + bob, 0.18, 0.16, 0.18, furT, furL, furR, world.ox, world.oy);
-          models.drawBox(ctx, ex - 0.12 + tailWag * 1.1, ey - 0.38, 0.28 + bob, 0.24, 0.18, 0.22, furT, furL, furR, world.ox, world.oy);
-          models.drawBox(ctx, ex - 0.14 + tailWag * 1.6, ey - 0.48, 0.40 + bob, 0.28, 0.20, 0.26, creamT, creamL, creamR, world.ox, world.oy);
-          models.drawBox(ctx, ex - 0.10 + tailWag * 2.0, ey - 0.44, 0.58 + bob, 0.20, 0.16, 0.18, creamT, creamL, creamR, world.ox, world.oy);
+          pr.box(ctx, ex - 0.09 + tailWag * 0.6, ey - 0.28, 0.20 + bob, 0.18, 0.16, 0.18, furT, furL, furR, world.ox, world.oy);
+          pr.box(ctx, ex - 0.12 + tailWag * 1.1, ey - 0.38, 0.28 + bob, 0.24, 0.18, 0.22, furT, furL, furR, world.ox, world.oy);
+          pr.box(ctx, ex - 0.14 + tailWag * 1.6, ey - 0.48, 0.40 + bob, 0.28, 0.20, 0.26, creamT, creamL, creamR, world.ox, world.oy);
+          pr.box(ctx, ex - 0.10 + tailWag * 2.0, ey - 0.44, 0.58 + bob, 0.20, 0.16, 0.18, creamT, creamL, creamR, world.ox, world.oy);
 
           // 5. Voxel Head Cube
           const hx = ex - 0.22, hy = ey - 0.10, hz = 0.38 + bob, dx = 0.44, dy = 0.38, dz = 0.38;
-          models.drawBox(ctx, hx, hy, hz, dx, dy, dz, furT, furL, furR, world.ox, world.oy);
+          pr.box(ctx, hx, hy, hz, dx, dy, dz, furT, furL, furR, world.ox, world.oy);
 
           // 6. Two Diagonally Flared Fox Ears with Dark Inner Cavities
           // Left Ear (Angled outwards to -X)
-          models.drawBox(ctx, hx - 0.08, hy + 0.06, hz + dz - 0.04, 0.16, 0.14, 0.20, furT, furL, furR, world.ox, world.oy);
-          models.drawBox(ctx, hx - 0.18, hy + 0.08, hz + dz + 0.12, 0.16, 0.14, 0.22, furT, furL, furR, world.ox, world.oy);
-          models.drawBox(ctx, hx - 0.26, hy + 0.10, hz + dz + 0.30, 0.14, 0.12, 0.18, furT, furL, furR, world.ox, world.oy);
-          drawFaceQuad(hx - 0.18, hy + 0.08, hz + dz + 0.12, 0.16, 0.14, 0.22, 0.20, 0.10, 0.85, 0.90, '#3b1808');
+          pr.box(ctx, hx - 0.08, hy + 0.06, hz + dz - 0.04, 0.16, 0.14, 0.20, furT, furL, furR, world.ox, world.oy);
+          pr.box(ctx, hx - 0.18, hy + 0.08, hz + dz + 0.12, 0.16, 0.14, 0.22, furT, furL, furR, world.ox, world.oy);
+          pr.box(ctx, hx - 0.26, hy + 0.10, hz + dz + 0.30, 0.14, 0.12, 0.18, furT, furL, furR, world.ox, world.oy);
+          pr.face(hx - 0.18, hy + 0.08, hz + dz + 0.12, 0.16, 0.14, 0.22, 0.20, 0.10, 0.85, 0.90, '#3b1808');
 
           // Right Ear (Angled outwards to +X)
-          models.drawBox(ctx, hx + dx - 0.08, hy + 0.06, hz + dz - 0.04, 0.16, 0.14, 0.20, furT, furL, furR, world.ox, world.oy);
-          models.drawBox(ctx, hx + dx + 0.02, hy + 0.08, hz + dz + 0.12, 0.16, 0.14, 0.22, furT, furL, furR, world.ox, world.oy);
-          models.drawBox(ctx, hx + dx + 0.12, hy + 0.10, hz + dz + 0.30, 0.14, 0.12, 0.18, furT, furL, furR, world.ox, world.oy);
-          drawFaceQuad(hx + dx + 0.02, hy + 0.08, hz + dz + 0.12, 0.16, 0.14, 0.22, 0.15, 0.10, 0.80, 0.90, '#3b1808');
+          pr.box(ctx, hx + dx - 0.08, hy + 0.06, hz + dz - 0.04, 0.16, 0.14, 0.20, furT, furL, furR, world.ox, world.oy);
+          pr.box(ctx, hx + dx + 0.02, hy + 0.08, hz + dz + 0.12, 0.16, 0.14, 0.22, furT, furL, furR, world.ox, world.oy);
+          pr.box(ctx, hx + dx + 0.12, hy + 0.10, hz + dz + 0.30, 0.14, 0.12, 0.18, furT, furL, furR, world.ox, world.oy);
+          pr.face(hx + dx + 0.02, hy + 0.08, hz + dz + 0.12, 0.16, 0.14, 0.22, 0.15, 0.10, 0.80, 0.90, '#3b1808');
 
           // 7. Authentic Pokémon Quest Facial Features (Projected on front face, zero flat 2D distortions!)
           // Left Eye (3-tone: espresso pupil, amber caramel iris, white sparkle)
-          drawFaceQuad(hx, hy, hz, dx, dy, dz, 0.15, 0.44, 0.41, 0.86, '#261005');
-          drawFaceQuad(hx, hy, hz, dx, dy, dz, 0.15, 0.44, 0.41, 0.58, '#b45309');
-          drawFaceQuad(hx, hy, hz, dx, dy, dz, 0.18, 0.68, 0.28, 0.84, '#ffffff');
+          pr.face(hx, hy, hz, dx, dy, dz, 0.15, 0.44, 0.41, 0.86, '#261005');
+          pr.face(hx, hy, hz, dx, dy, dz, 0.15, 0.44, 0.41, 0.58, '#b45309');
+          pr.face(hx, hy, hz, dx, dy, dz, 0.18, 0.68, 0.28, 0.84, '#ffffff');
 
           // Right Eye
-          drawFaceQuad(hx, hy, hz, dx, dy, dz, 0.59, 0.44, 0.85, 0.86, '#261005');
-          drawFaceQuad(hx, hy, hz, dx, dy, dz, 0.59, 0.44, 0.85, 0.58, '#b45309');
-          drawFaceQuad(hx, hy, hz, dx, dy, dz, 0.62, 0.68, 0.72, 0.84, '#ffffff');
+          pr.face(hx, hy, hz, dx, dy, dz, 0.59, 0.44, 0.85, 0.86, '#261005');
+          pr.face(hx, hy, hz, dx, dy, dz, 0.59, 0.44, 0.85, 0.58, '#b45309');
+          pr.face(hx, hy, hz, dx, dy, dz, 0.62, 0.68, 0.72, 0.84, '#ffffff');
 
           // Dark Nose Dot
-          drawFaceQuad(hx, hy, hz, dx, dy, dz, 0.47, 0.42, 0.53, 0.48, '#1e0a02');
+          pr.face(hx, hy, hz, dx, dy, dz, 0.47, 0.42, 0.53, 0.48, '#1e0a02');
 
           // Cheerful Open Mouth (dark cavity + pink tongue)
-          drawFaceQuad(hx, hy, hz, dx, dy, dz, 0.41, 0.20, 0.59, 0.36, '#4c0519');
-          drawFaceQuad(hx, hy, hz, dx, dy, dz, 0.43, 0.20, 0.57, 0.27, '#fb7185');
+          pr.face(hx, hy, hz, dx, dy, dz, 0.41, 0.20, 0.59, 0.36, '#4c0519');
+          pr.face(hx, hy, hz, dx, dy, dz, 0.43, 0.20, 0.57, 0.27, '#fb7185');
+
+          pr.flush();
 
           // Interactive Speech Bubble
           if (eev.bubbleTimer > 0 && eev.bubbleText) {
@@ -2556,6 +2592,7 @@
           updateWanderingPokemon(jolt, { minX: 30.0, maxX: 41.5, minY: 103.5, maxY: 109.5 }, 1.65);
 
           const jx = jolt.x, jy = jolt.y;
+          const pr = beginPokemonFacing(jolt);
           const tNow = performance.now() * 0.005;
           const bob = Math.sin(tNow * 2.4) * 0.015 + (jolt.state === 'walking' ? Math.abs(Math.sin(jolt.hopPhase)) * 0.12 : 0);
 
@@ -2577,58 +2614,60 @@
 
           // 1. 4 Electric Yellow Voxel Legs
           const legW = 0.12, legH = 0.20;
-          models.drawBox(ctx, jx - 0.18, jy - 0.14, 0, legW, legW, legH, yelT, yelL, yelR, world.ox, world.oy);
-          models.drawBox(ctx, jx + 0.06, jy - 0.14, 0, legW, legW, legH, yelT, yelL, yelR, world.ox, world.oy);
-          models.drawBox(ctx, jx - 0.18, jy + 0.06, 0, legW, legW, legH, yelT, yelL, yelR, world.ox, world.oy);
-          models.drawBox(ctx, jx + 0.06, jy + 0.06, 0, legW, legW, legH, yelT, yelL, yelR, world.ox, world.oy);
+          pr.box(ctx, jx - 0.18, jy - 0.14, 0, legW, legW, legH, yelT, yelL, yelR, world.ox, world.oy);
+          pr.box(ctx, jx + 0.06, jy - 0.14, 0, legW, legW, legH, yelT, yelL, yelR, world.ox, world.oy);
+          pr.box(ctx, jx - 0.18, jy + 0.06, 0, legW, legW, legH, yelT, yelL, yelR, world.ox, world.oy);
+          pr.box(ctx, jx + 0.06, jy + 0.06, 0, legW, legW, legH, yelT, yelL, yelR, world.ox, world.oy);
 
           // 2. Sleek Yellow Voxel Body
-          models.drawBox(ctx, jx - 0.18, jy - 0.18, 0.16 + bob, 0.36, 0.34, 0.26, yelT, yelL, yelR, world.ox, world.oy);
+          pr.box(ctx, jx - 0.18, jy - 0.18, 0.16 + bob, 0.36, 0.34, 0.26, yelT, yelL, yelR, world.ox, world.oy);
 
           // 3. Spiky Yellow Rump / Tail Tufts
-          models.drawBox(ctx, jx - 0.18, jy - 0.36, 0.28 + bob, 0.36, 0.18, 0.22, yelT, yelL, yelR, world.ox, world.oy);
-          models.drawBox(ctx, jx - 0.12, jy - 0.46, 0.34 + bob, 0.24, 0.14, 0.18, yelT, yelL, yelR, world.ox, world.oy);
+          pr.box(ctx, jx - 0.18, jy - 0.36, 0.28 + bob, 0.36, 0.18, 0.22, yelT, yelL, yelR, world.ox, world.oy);
+          pr.box(ctx, jx - 0.12, jy - 0.46, 0.34 + bob, 0.24, 0.14, 0.18, yelT, yelL, yelR, world.ox, world.oy);
 
           // 4. Iconic Exploding Spiky White Collar (Multi-faceted sharp chevron blocks)
-          models.drawBox(ctx, jx - 0.30, jy - 0.16, 0.26 + bob, 0.60, 0.38, 0.20, whiteT, whiteL, whiteR, world.ox, world.oy);
+          pr.box(ctx, jx - 0.30, jy - 0.16, 0.26 + bob, 0.60, 0.38, 0.20, whiteT, whiteL, whiteR, world.ox, world.oy);
           // Left sharp point
-          models.drawBox(ctx, jx - 0.42, jy - 0.06, 0.24 + bob, 0.20, 0.24, 0.20, whiteT, whiteL, whiteR, world.ox, world.oy);
+          pr.box(ctx, jx - 0.42, jy - 0.06, 0.24 + bob, 0.20, 0.24, 0.20, whiteT, whiteL, whiteR, world.ox, world.oy);
           // Right sharp point
-          models.drawBox(ctx, jx + 0.22, jy - 0.06, 0.24 + bob, 0.20, 0.24, 0.20, whiteT, whiteL, whiteR, world.ox, world.oy);
+          pr.box(ctx, jx + 0.22, jy - 0.06, 0.24 + bob, 0.20, 0.24, 0.20, whiteT, whiteL, whiteR, world.ox, world.oy);
           // Front sharp points
-          models.drawBox(ctx, jx - 0.24, jy + 0.14, 0.22 + bob, 0.20, 0.16, 0.18, whiteT, whiteL, whiteR, world.ox, world.oy);
-          models.drawBox(ctx, jx + 0.04, jy + 0.14, 0.22 + bob, 0.20, 0.16, 0.18, whiteT, whiteL, whiteR, world.ox, world.oy);
+          pr.box(ctx, jx - 0.24, jy + 0.14, 0.22 + bob, 0.20, 0.16, 0.18, whiteT, whiteL, whiteR, world.ox, world.oy);
+          pr.box(ctx, jx + 0.04, jy + 0.14, 0.22 + bob, 0.20, 0.16, 0.18, whiteT, whiteL, whiteR, world.ox, world.oy);
 
           // 5. Voxel Head Cube
           const hx = jx - 0.22, hy = jy - 0.10, hz = 0.38 + bob, dx = 0.44, dy = 0.38, dz = 0.38;
-          models.drawBox(ctx, hx, hy, hz, dx, dy, dz, yelT, yelL, yelR, world.ox, world.oy);
+          pr.box(ctx, hx, hy, hz, dx, dy, dz, yelT, yelL, yelR, world.ox, world.oy);
 
           // 6. Tall Pointed Ears with Jet-Black Inner Cavities
           // Left Ear
-          models.drawBox(ctx, hx - 0.08, hy + 0.08, hz + dz - 0.02, 0.14, 0.14, 0.24, yelT, yelL, yelR, world.ox, world.oy);
-          models.drawBox(ctx, hx - 0.14, hy + 0.08, hz + dz + 0.20, 0.12, 0.12, 0.22, yelT, yelL, yelR, world.ox, world.oy);
-          models.drawBox(ctx, hx - 0.18, hy + 0.10, hz + dz + 0.40, 0.10, 0.10, 0.16, yelT, yelL, yelR, world.ox, world.oy);
-          drawFaceQuad(hx - 0.14, hy + 0.08, hz + dz + 0.12, 0.12, 0.12, 0.26, 0.20, 0.15, 0.85, 0.90, '#0f172a');
+          pr.box(ctx, hx - 0.08, hy + 0.08, hz + dz - 0.02, 0.14, 0.14, 0.24, yelT, yelL, yelR, world.ox, world.oy);
+          pr.box(ctx, hx - 0.14, hy + 0.08, hz + dz + 0.20, 0.12, 0.12, 0.22, yelT, yelL, yelR, world.ox, world.oy);
+          pr.box(ctx, hx - 0.18, hy + 0.10, hz + dz + 0.40, 0.10, 0.10, 0.16, yelT, yelL, yelR, world.ox, world.oy);
+          pr.face(hx - 0.14, hy + 0.08, hz + dz + 0.12, 0.12, 0.12, 0.26, 0.20, 0.15, 0.85, 0.90, '#0f172a');
 
           // Right Ear
-          models.drawBox(ctx, hx + dx - 0.06, hy + 0.08, hz + dz - 0.02, 0.14, 0.14, 0.24, yelT, yelL, yelR, world.ox, world.oy);
-          models.drawBox(ctx, hx + dx + 0.02, hy + 0.08, hz + dz + 0.20, 0.12, 0.12, 0.22, yelT, yelL, yelR, world.ox, world.oy);
-          models.drawBox(ctx, hx + dx + 0.08, hy + 0.10, hz + dz + 0.40, 0.10, 0.10, 0.16, yelT, yelL, yelR, world.ox, world.oy);
-          drawFaceQuad(hx + dx + 0.02, hy + 0.08, hz + dz + 0.12, 0.12, 0.12, 0.26, 0.15, 0.15, 0.80, 0.90, '#0f172a');
+          pr.box(ctx, hx + dx - 0.06, hy + 0.08, hz + dz - 0.02, 0.14, 0.14, 0.24, yelT, yelL, yelR, world.ox, world.oy);
+          pr.box(ctx, hx + dx + 0.02, hy + 0.08, hz + dz + 0.20, 0.12, 0.12, 0.22, yelT, yelL, yelR, world.ox, world.oy);
+          pr.box(ctx, hx + dx + 0.08, hy + 0.10, hz + dz + 0.40, 0.10, 0.10, 0.16, yelT, yelL, yelR, world.ox, world.oy);
+          pr.face(hx + dx + 0.02, hy + 0.08, hz + dz + 0.12, 0.12, 0.12, 0.26, 0.15, 0.15, 0.80, 0.90, '#0f172a');
 
           // 7. Determined Facial Features
-          drawFaceQuad(hx, hy, hz, dx, dy, dz, 0.15, 0.44, 0.41, 0.86, '#0f172a');
-          drawFaceQuad(hx, hy, hz, dx, dy, dz, 0.15, 0.44, 0.41, 0.58, '#ca8a04');
-          drawFaceQuad(hx, hy, hz, dx, dy, dz, 0.18, 0.68, 0.28, 0.84, '#ffffff');
+          pr.face(hx, hy, hz, dx, dy, dz, 0.15, 0.44, 0.41, 0.86, '#0f172a');
+          pr.face(hx, hy, hz, dx, dy, dz, 0.15, 0.44, 0.41, 0.58, '#ca8a04');
+          pr.face(hx, hy, hz, dx, dy, dz, 0.18, 0.68, 0.28, 0.84, '#ffffff');
 
-          drawFaceQuad(hx, hy, hz, dx, dy, dz, 0.59, 0.44, 0.85, 0.86, '#0f172a');
-          drawFaceQuad(hx, hy, hz, dx, dy, dz, 0.59, 0.44, 0.85, 0.58, '#ca8a04');
-          drawFaceQuad(hx, hy, hz, dx, dy, dz, 0.62, 0.68, 0.72, 0.84, '#ffffff');
+          pr.face(hx, hy, hz, dx, dy, dz, 0.59, 0.44, 0.85, 0.86, '#0f172a');
+          pr.face(hx, hy, hz, dx, dy, dz, 0.59, 0.44, 0.85, 0.58, '#ca8a04');
+          pr.face(hx, hy, hz, dx, dy, dz, 0.62, 0.68, 0.72, 0.84, '#ffffff');
 
-          drawFaceQuad(hx, hy, hz, dx, dy, dz, 0.47, 0.42, 0.53, 0.48, '#0f172a');
+          pr.face(hx, hy, hz, dx, dy, dz, 0.47, 0.42, 0.53, 0.48, '#0f172a');
 
-          drawFaceQuad(hx, hy, hz, dx, dy, dz, 0.41, 0.20, 0.59, 0.36, '#4c0519');
-          drawFaceQuad(hx, hy, hz, dx, dy, dz, 0.43, 0.20, 0.57, 0.27, '#fb7185');
+          pr.face(hx, hy, hz, dx, dy, dz, 0.41, 0.20, 0.59, 0.36, '#4c0519');
+          pr.face(hx, hy, hz, dx, dy, dz, 0.43, 0.20, 0.57, 0.27, '#fb7185');
+
+          pr.flush();
 
           // Electric Spark Particle
           if (Math.sin(tNow * 3.5) > 0.5) {
@@ -2680,6 +2719,7 @@
           updateWanderingPokemon(fla, { minX: 39.0, maxX: 47.0, minY: 99.5, maxY: 108.5 }, 1.20);
 
           const fx = fla.x, fy = fla.y;
+          const pr = beginPokemonFacing(fla);
           const tNow = performance.now() * 0.0035;
           const bob = Math.sin(tNow * 1.8) * 0.015 + (fla.state === 'walking' ? Math.abs(Math.sin(fla.hopPhase)) * 0.12 : 0);
 
@@ -2701,65 +2741,67 @@
 
           // 1. 4 Orange Voxel Legs
           const legW = 0.12, legH = 0.18;
-          models.drawBox(ctx, fx - 0.18, fy - 0.14, 0, legW, legW, legH, orgT, orgL, orgR, world.ox, world.oy);
-          models.drawBox(ctx, fx + 0.06, fy - 0.14, 0, legW, legW, legH, orgT, orgL, orgR, world.ox, world.oy);
-          models.drawBox(ctx, fx - 0.18, fy + 0.06, 0, legW, legW, legH, orgT, orgL, orgR, world.ox, world.oy);
-          models.drawBox(ctx, fx + 0.06, fy + 0.06, 0, legW, legW, legH, orgT, orgL, orgR, world.ox, world.oy);
+          pr.box(ctx, fx - 0.18, fy - 0.14, 0, legW, legW, legH, orgT, orgL, orgR, world.ox, world.oy);
+          pr.box(ctx, fx + 0.06, fy - 0.14, 0, legW, legW, legH, orgT, orgL, orgR, world.ox, world.oy);
+          pr.box(ctx, fx - 0.18, fy + 0.06, 0, legW, legW, legH, orgT, orgL, orgR, world.ox, world.oy);
+          pr.box(ctx, fx + 0.06, fy + 0.06, 0, legW, legW, legH, orgT, orgL, orgR, world.ox, world.oy);
 
           // 2. Orange Voxel Body
-          models.drawBox(ctx, fx - 0.18, fy - 0.18, 0.14 + bob, 0.36, 0.34, 0.26, orgT, orgL, orgR, world.ox, world.oy);
+          pr.box(ctx, fx - 0.18, fy - 0.18, 0.14 + bob, 0.36, 0.34, 0.26, orgT, orgL, orgR, world.ox, world.oy);
 
           // 3. Giant Fluffy Flame Cloud Tail (Warm Golden Yellow curling up high)
-          models.drawBox(ctx, fx - 0.14, fy - 0.34, 0.22 + bob, 0.28, 0.22, 0.24, flameT, flameL, flameR, world.ox, world.oy);
-          models.drawBox(ctx, fx - 0.20, fy - 0.48, 0.36 + bob, 0.40, 0.26, 0.32, flameT, flameL, flameR, world.ox, world.oy);
-          models.drawBox(ctx, fx - 0.16, fy - 0.44, 0.64 + bob, 0.32, 0.22, 0.28, flameT, flameL, flameR, world.ox, world.oy);
-          models.drawBox(ctx, fx - 0.11, fy - 0.38, 0.86 + bob, 0.22, 0.18, 0.20, flameT, flameL, flameR, world.ox, world.oy);
+          pr.box(ctx, fx - 0.14, fy - 0.34, 0.22 + bob, 0.28, 0.22, 0.24, flameT, flameL, flameR, world.ox, world.oy);
+          pr.box(ctx, fx - 0.20, fy - 0.48, 0.36 + bob, 0.40, 0.26, 0.32, flameT, flameL, flameR, world.ox, world.oy);
+          pr.box(ctx, fx - 0.16, fy - 0.44, 0.64 + bob, 0.32, 0.22, 0.28, flameT, flameL, flameR, world.ox, world.oy);
+          pr.box(ctx, fx - 0.11, fy - 0.38, 0.86 + bob, 0.22, 0.18, 0.20, flameT, flameL, flameR, world.ox, world.oy);
 
           // 4. Massive Billowing Fluffy Golden Cloud Mane (Surrounding neck and puffing in front)
           // Front chest puffs
-          models.drawBox(ctx, fx - 0.20, fy + 0.06, 0.16 + bob, 0.40, 0.24, 0.30, flameT, flameL, flameR, world.ox, world.oy);
-          models.drawBox(ctx, fx - 0.15, fy + 0.18, 0.18 + bob, 0.30, 0.14, 0.24, flameT, flameL, flameR, world.ox, world.oy);
+          pr.box(ctx, fx - 0.20, fy + 0.06, 0.16 + bob, 0.40, 0.24, 0.30, flameT, flameL, flameR, world.ox, world.oy);
+          pr.box(ctx, fx - 0.15, fy + 0.18, 0.18 + bob, 0.30, 0.14, 0.24, flameT, flameL, flameR, world.ox, world.oy);
           // Left & right shoulder puffs
-          models.drawBox(ctx, fx - 0.30, fy - 0.08, 0.18 + bob, 0.18, 0.26, 0.26, flameT, flameL, flameR, world.ox, world.oy);
-          models.drawBox(ctx, fx + 0.12, fy - 0.08, 0.18 + bob, 0.18, 0.26, 0.26, flameT, flameL, flameR, world.ox, world.oy);
+          pr.box(ctx, fx - 0.30, fy - 0.08, 0.18 + bob, 0.18, 0.26, 0.26, flameT, flameL, flameR, world.ox, world.oy);
+          pr.box(ctx, fx + 0.12, fy - 0.08, 0.18 + bob, 0.18, 0.26, 0.26, flameT, flameL, flameR, world.ox, world.oy);
           // Back neck ruff
-          models.drawBox(ctx, fx - 0.24, fy - 0.18, 0.22 + bob, 0.48, 0.16, 0.22, flameT, flameL, flameR, world.ox, world.oy);
+          pr.box(ctx, fx - 0.24, fy - 0.18, 0.22 + bob, 0.48, 0.16, 0.22, flameT, flameL, flameR, world.ox, world.oy);
 
           // 5. Voxel Head Cube
           const hx = fx - 0.22, fyHead = fy - 0.10, hz = 0.38 + bob, dx = 0.44, dy = 0.38, dz = 0.38;
-          models.drawBox(ctx, hx, fyHead, hz, dx, dy, dz, orgT, orgL, orgR, world.ox, world.oy);
+          pr.box(ctx, hx, fyHead, hz, dx, dy, dz, orgT, orgL, orgR, world.ox, world.oy);
 
           // 6. Upright Sleek Fox Ears with Charcoal Inner Cavities (Rendered on top-back corners of head)
           // Left Ear
-          models.drawBox(ctx, hx - 0.02, fyHead + 0.08, hz + dz - 0.02, 0.14, 0.14, 0.22, orgT, orgL, orgR, world.ox, world.oy);
-          models.drawBox(ctx, hx - 0.06, fyHead + 0.08, hz + dz + 0.18, 0.12, 0.12, 0.22, orgT, orgL, orgR, world.ox, world.oy);
-          models.drawBox(ctx, hx - 0.09, fyHead + 0.10, hz + dz + 0.38, 0.10, 0.10, 0.16, orgT, orgL, orgR, world.ox, world.oy);
-          drawFaceQuad(hx - 0.06, fyHead + 0.08, hz + dz + 0.16, 0.12, 0.12, 0.22, 0.18, 0.12, 0.82, 0.88, '#1e293b');
+          pr.box(ctx, hx - 0.02, fyHead + 0.08, hz + dz - 0.02, 0.14, 0.14, 0.22, orgT, orgL, orgR, world.ox, world.oy);
+          pr.box(ctx, hx - 0.06, fyHead + 0.08, hz + dz + 0.18, 0.12, 0.12, 0.22, orgT, orgL, orgR, world.ox, world.oy);
+          pr.box(ctx, hx - 0.09, fyHead + 0.10, hz + dz + 0.38, 0.10, 0.10, 0.16, orgT, orgL, orgR, world.ox, world.oy);
+          pr.face(hx - 0.06, fyHead + 0.08, hz + dz + 0.16, 0.12, 0.12, 0.22, 0.18, 0.12, 0.82, 0.88, '#1e293b');
 
           // Right Ear
-          models.drawBox(ctx, hx + dx - 0.12, fyHead + 0.08, hz + dz - 0.02, 0.14, 0.14, 0.22, orgT, orgL, orgR, world.ox, world.oy);
-          models.drawBox(ctx, hx + dx - 0.06, fyHead + 0.08, hz + dz + 0.18, 0.12, 0.12, 0.22, orgT, orgL, orgR, world.ox, world.oy);
-          models.drawBox(ctx, hx + dx - 0.01, fyHead + 0.10, hz + dz + 0.38, 0.10, 0.10, 0.16, orgT, orgL, orgR, world.ox, world.oy);
-          drawFaceQuad(hx + dx - 0.06, fyHead + 0.08, hz + dz + 0.16, 0.12, 0.12, 0.22, 0.18, 0.12, 0.82, 0.88, '#1e293b');
+          pr.box(ctx, hx + dx - 0.12, fyHead + 0.08, hz + dz - 0.02, 0.14, 0.14, 0.22, orgT, orgL, orgR, world.ox, world.oy);
+          pr.box(ctx, hx + dx - 0.06, fyHead + 0.08, hz + dz + 0.18, 0.12, 0.12, 0.22, orgT, orgL, orgR, world.ox, world.oy);
+          pr.box(ctx, hx + dx - 0.01, fyHead + 0.10, hz + dz + 0.38, 0.10, 0.10, 0.16, orgT, orgL, orgR, world.ox, world.oy);
+          pr.face(hx + dx - 0.06, fyHead + 0.08, hz + dz + 0.16, 0.12, 0.12, 0.22, 0.18, 0.12, 0.82, 0.88, '#1e293b');
 
           // 7. Fluffy Golden Cloud Head Crest (Flame Pompadour Tuft between & in front of ears)
-          models.drawBox(ctx, fx - 0.14, fyHead + 0.12, hz + dz - 0.02, 0.28, 0.20, 0.18, flameT, flameL, flameR, world.ox, world.oy);
-          models.drawBox(ctx, fx - 0.11, fyHead + 0.22, hz + dz + 0.02, 0.22, 0.14, 0.18, flameT, flameL, flameR, world.ox, world.oy);
-          models.drawBox(ctx, fx - 0.07, fyHead + 0.16, hz + dz + 0.16, 0.14, 0.14, 0.14, flameT, flameL, flameR, world.ox, world.oy);
+          pr.box(ctx, fx - 0.14, fyHead + 0.12, hz + dz - 0.02, 0.28, 0.20, 0.18, flameT, flameL, flameR, world.ox, world.oy);
+          pr.box(ctx, fx - 0.11, fyHead + 0.22, hz + dz + 0.02, 0.22, 0.14, 0.18, flameT, flameL, flameR, world.ox, world.oy);
+          pr.box(ctx, fx - 0.07, fyHead + 0.16, hz + dz + 0.16, 0.14, 0.14, 0.14, flameT, flameL, flameR, world.ox, world.oy);
 
           // 8. Facial Features (3-tone warm amber eyes)
-          drawFaceQuad(hx, fyHead, hz, dx, dy, dz, 0.15, 0.44, 0.41, 0.86, '#3b1104');
-          drawFaceQuad(hx, fyHead, hz, dx, dy, dz, 0.15, 0.44, 0.41, 0.58, '#d97706');
-          drawFaceQuad(hx, fyHead, hz, dx, dy, dz, 0.18, 0.68, 0.28, 0.84, '#ffffff');
+          pr.face(hx, fyHead, hz, dx, dy, dz, 0.15, 0.44, 0.41, 0.86, '#3b1104');
+          pr.face(hx, fyHead, hz, dx, dy, dz, 0.15, 0.44, 0.41, 0.58, '#d97706');
+          pr.face(hx, fyHead, hz, dx, dy, dz, 0.18, 0.68, 0.28, 0.84, '#ffffff');
 
-          drawFaceQuad(hx, fyHead, hz, dx, dy, dz, 0.59, 0.44, 0.85, 0.86, '#3b1104');
-          drawFaceQuad(hx, fyHead, hz, dx, dy, dz, 0.59, 0.44, 0.85, 0.58, '#d97706');
-          drawFaceQuad(hx, fyHead, hz, dx, dy, dz, 0.62, 0.68, 0.72, 0.84, '#ffffff');
+          pr.face(hx, fyHead, hz, dx, dy, dz, 0.59, 0.44, 0.85, 0.86, '#3b1104');
+          pr.face(hx, fyHead, hz, dx, dy, dz, 0.59, 0.44, 0.85, 0.58, '#d97706');
+          pr.face(hx, fyHead, hz, dx, dy, dz, 0.62, 0.68, 0.72, 0.84, '#ffffff');
 
-          drawFaceQuad(hx, fyHead, hz, dx, dy, dz, 0.47, 0.42, 0.53, 0.48, '#291006');
+          pr.face(hx, fyHead, hz, dx, dy, dz, 0.47, 0.42, 0.53, 0.48, '#291006');
 
-          drawFaceQuad(hx, fyHead, hz, dx, dy, dz, 0.41, 0.20, 0.59, 0.36, '#4c0519');
-          drawFaceQuad(hx, fyHead, hz, dx, dy, dz, 0.43, 0.20, 0.57, 0.27, '#fb7185');
+          pr.face(hx, fyHead, hz, dx, dy, dz, 0.41, 0.20, 0.59, 0.36, '#4c0519');
+          pr.face(hx, fyHead, hz, dx, dy, dz, 0.43, 0.20, 0.57, 0.27, '#fb7185');
+
+          pr.flush();
 
           // Warm Ember Particle
           if (Math.sin(tNow * 4.0) > 0.6) {
