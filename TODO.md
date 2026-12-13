@@ -27,6 +27,16 @@
 
 ## Author-driven
 
+- [ ] [P2] 將右上／角落指南針升級為互動式小地圖（Minimap）
+  - **Context:** 地圖已擴展至 `70 × 112`（西翼、東翼一至三期與南境三大島嶼），僅靠指南針方向較難一眼掌握全圖分區與角色位置。
+  - **Decision needed:** 決定小地圖形態（常駐角落縮圖 vs. 點擊展開全圖視窗）、是否顯示各分區名稱與 NPC 位置點，以及點擊地圖分區要「自動尋路走過去」還是「直接傳送」。
+  - **Acceptance:** 以 Canvas 或 SVG 實作符合玻璃擬態與 `--space-accent` 色盤契約之互動地圖，支援中英單語切換並通過 `node --check` 與 `unittest`。
+
+- [ ] [P2] 深化中央大學教室（`university_classroom`）的逼真度與細節設計
+  - **Context:** 目前已完成白色地磚、多扇鋁框窗戶與捲簾、投影幕及課桌椅的基礎版本，但整體氛圍與真實中央大學教室仍有差距。
+  - **Decision needed:** 確認欲還原的具體系館／教室記憶細節（例如講台配置、課桌椅樣式、天花板日光燈／投影機、電腦教室或一般講堂風格、海報或公佈欄等裝飾）。
+  - **Acceptance:** 依據確認後的參考樣式更新 `js/world.js`（及視需要 `js/models.js`）與 `docs/world-map-spec.md`，維持等軸測牆面剪切與無閉環深度排序契約，並通過 `node --check` 與 `unittest`。
+
 - [ ] [P2] 設計卡啦 OK 專屬群體互動 Event
   - **Context:** 卡啦 OK（`karaoke`）為公共區域，目前 `chenxin`、`weihao`、`baisen`、`yifan`、`ludwig` 已設定會逛到該區。
   - **Decision needed:** 設計他們在星光 KTV 唱歌、點歌、搶麥克風的群體互動台詞與觸發組合（`requiredZone: "karaoke"`）。

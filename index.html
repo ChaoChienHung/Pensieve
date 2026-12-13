@@ -86,6 +86,9 @@
       <button type="button" class="hud-btn" data-audio="ambient" title="環境白噪音與自然水聲">
         <i class="fa-solid fa-water"></i>
       </button>
+      <button type="button" class="hud-btn" id="btn-bike-toggle" title="腳踏車（僅限戶外）">
+        <i class="fa-solid fa-bicycle"></i>
+      </button>
       <button type="button" class="hud-btn" id="btn-citation" title="開源引用與技術致謝">
         <i class="fa-solid fa-book-bookmark"></i>
         <span class="d-none d-md-inline" id="citation-label">致謝</span>
@@ -166,6 +169,7 @@
       <div id="tip-move"><span class="key-badge">W</span><span class="key-badge">A</span><span class="key-badge">S</span><span class="key-badge">D</span> 或 <span class="key-badge">方向鍵</span> 移動</div>
       <div id="tip-talk"><span class="key-badge">空白鍵</span> 對話</div>
       <div id="tip-interact"><span class="key-badge">E</span> 上床 / 坐下</div>
+      <div id="tip-bike"><span class="key-badge">B</span> 腳踏車</div>
       <div id="tip-path"><span class="key-badge">點擊地面</span> 尋路</div>
     </div>
   </div>
@@ -315,6 +319,10 @@
       });
 
       // Citations Modal
+      document.getElementById('btn-bike-toggle')?.addEventListener('click', () => {
+        world.toggleBicycle();
+      });
+
       const modalCitation = document.getElementById('modal-citation');
       document.getElementById('btn-citation')?.addEventListener('click', () => {
         modalCitation.classList.add('open');
@@ -368,6 +376,7 @@
         const tipMove = document.getElementById('tip-move');
         const tipTalk = document.getElementById('tip-talk');
         const tipInteract = document.getElementById('tip-interact');
+        const tipBike = document.getElementById('tip-bike');
         const tipPath = document.getElementById('tip-path');
         if (tipMove) {
           tipMove.innerHTML = normalized === 'en'
@@ -384,6 +393,13 @@
             ? '<span class="key-badge">E</span> Rest / Bed'
             : '<span class="key-badge">E</span> 上床 / 坐下';
         }
+        if (tipBike) {
+          tipBike.innerHTML = normalized === 'en'
+            ? '<span class="key-badge">B</span> Bike'
+            : '<span class="key-badge">B</span> 腳踏車';
+        }
+        const btnBike = document.getElementById('btn-bike-toggle');
+        if (btnBike) btnBike.title = normalized === 'en' ? 'Bicycle (Outdoors only)' : '腳踏車（僅限戶外）';
         if (tipPath) {
           tipPath.innerHTML = normalized === 'en'
             ? '<span class="key-badge">Click ground</span> Pathfind'

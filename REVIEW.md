@@ -2,6 +2,11 @@
 
 ## Awaiting review
 
+- [ ] 確認戶外腳踏車切換鍵（`B` 鍵／HUD 鈕，2 倍移動速度）
+  - **Delivered:** 在 `index.html`、`js/world.js` 與 `js/characters.js` 實作戶外限定腳踏車（`B` 鍵或右上按鈕切換、2 倍移動速度＋兩段碰撞細分、進入室內自動下車、純 Canvas 2D 雙輪旋轉腳踏車與騎姿渲染）。
+  - **Evidence:** `node --check js/world.js && node --check js/characters.js` 與 `python3 -m unittest discover -s tests`（5/5 通過）。
+  - **Review focus:** 實機試騎手感、進出室內自動下車體驗、車身大小與配色。
+
 - [ ] 確認媽媽（`yully`）與 Ludwig 一日三通關心電話互動對話
   - **Delivered:** 在 `data/interactions/family.json` 新增 3 段 `yully` ↔ `ludwig` 中英雙語互動（`〔09:00 來電〕` 5 句、`〔17:00 來電〕` 8 句、`〔21:00 來電〕` 11 句，並修正原文兩處錯字「看起→看你」、「知道媽→知道嗎」），已編譯至 `data/characters.json`。
   - **Evidence:** `python3 tools/build_pensieve_data.py --check` 與 `python3 -m unittest discover -s tests`（5/5 通過）。

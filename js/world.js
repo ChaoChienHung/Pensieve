@@ -95,6 +95,11 @@
       this.douyinGateMessage = '';
       this.douyinGateBlocked = true;
 
+      // Outdoor Bicycle State
+      this.isInsideAnyHouse = true;
+      this.bikeNoticeTimer = 0;
+      this.bikeNoticeText = '';
+
       // Dynamic Wandering Snow Poros on Howling Abyss Bridge
       this.initPoros();
 
@@ -172,6 +177,37 @@
     clearCinematicFocus() {
       this.cinematicTarget = null;
       this.cinematicZoomBoost = 0.0;
+    }
+
+    syncBikeButton() {
+      const btn = document.getElementById('btn-bike-toggle');
+      if (!btn) return;
+      const onBike = !!this.charManager?.player?.onBike;
+      btn.classList.toggle('active', onBike);
+      btn.style.opacity = (this.isInsideAnyHouse && !onBike) ? '0.45' : '';
+    }
+
+    toggleBicycle() {
+      const player = this.charManager?.player;
+      if (!player) return;
+      if (player.onBike) {
+        player.onBike = false;
+        this.syncBikeButton();
+        return;
+      }
+      if (this.isInsideAnyHouse) {
+        this.bikeNoticeTimer = 1.8;
+        this.bikeNoticeText = (this.lang === 'en')
+          ? '🚲 Bicycles are for outdoors only!'
+          : '🚲 腳踏車僅限戶外騎乘！';
+        this.syncBikeButton();
+        return;
+      }
+      if (player.furniture) {
+        this.charManager.leaveFurniture(player);
+      }
+      player.onBike = true;
+      this.syncBikeButton();
     }
 
     requestNpcPath(char, targetX, targetY) {
@@ -650,6 +686,13 @@
           }
         }
 
+        // Key B for Outdoor Bicycle Toggle (2x speed, outdoors only)
+        if (e.key === 'b' || e.key === 'B' || e.code === 'KeyB') {
+          e.preventDefault();
+          if (e.repeat) return;
+          this.toggleBicycle();
+        }
+
         // If player moves while on furniture, automatically stand up
         if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', 'w', 'a', 's', 'd'].includes(k) ||
             ['arrowup', 'arrowdown', 'arrowleft', 'arrowright', 'keyw', 'keya', 'keys', 'keyd'].includes(c)) {
@@ -1068,6 +1111,11 @@
       }
 
       this.currentZone = currentZone;
+      this.isInsideAnyHouse = isInsideAnyHouse;
+      if (player.onBike && isInsideAnyHouse) {
+        player.onBike = false;
+      }
+      this.syncBikeButton();
       this.targetOutsideAlpha = isInsideAnyHouse ? 0.35 : 1.0;
 
       // Smooth outside ambience transition (zoom is purely user-controlled via baseZoom)
@@ -1257,6 +1305,11 @@
         statusMessage = isEn ? `Douyin Office · ${this.douyinGateMessage}` : `抖音辦公室 · ${this.douyinGateMessage}`;
       }
 
+      if (this.bikeNoticeTimer > 0) {
+        this.bikeNoticeTimer = Math.max(0, this.bikeNoticeTimer - dt);
+        if (this.bikeNoticeText) statusMessage = this.bikeNoticeText;
+      }
+
       // Status text
       const statusEl = document.getElementById('status-text');
       if (statusEl) setTextIfChanged(statusEl, statusMessage);
@@ -1314,6 +1367,8 @@
         ngW.classList.toggle('active', kx < 0);
       }
 
+      const effectiveSpeed = player.speed * (player.onBike ? 2.0 : 1.0);
+
       if (kx !== 0 || ky !== 0) {
         // If player is sitting or lying down, immediately stand up upon movement input
         if (player.furniture && this.charManager) {
@@ -1322,58 +1377,63 @@
 
         player.path = [];
         const len = Math.hypot(kx, ky);
-        const step = (player.speed * dt) / len;
-        const nx = player.x + kx * step;
-        const ny = player.y + ky * step;
-
+        const subSteps = player.onBike ? 2 : 1;
+        const step = (effectiveSpeed * dt) / (len * subSteps);
         const r = 0.16;
-        if (this.nav.isWalkableRadius(nx, ny, r)) {
-          player.x = nx;
-          player.y = ny;
-          player.facing = kx >= ky ? 1 : -1;
-          playerActuallyMoved = true;
-        } else if (this.nav.isWalkableRadius(nx, player.y, r)) {
-          // Smooth slide along X axis
-          player.x = nx;
-          player.facing = kx >= 0 ? 1 : -1;
-          playerActuallyMoved = true;
-        } else if (this.nav.isWalkableRadius(player.x, ny, r)) {
-          // Smooth slide along Y axis
-          player.y = ny;
-          player.facing = ky >= 0 ? 1 : -1;
-          playerActuallyMoved = true;
-        } else if (!this.nav.isWalkable(player.x, player.y)) {
-          // Robust Unstuck Escape: ONLY active if player is already trapped inside an invalid/blocked tile
-          let popped = false;
-          for (let dist = 0.08; dist <= 1.6; dist += 0.08) {
-            const px = player.x + (kx / len) * dist;
-            const py = player.y + (ky / len) * dist;
-            if (this.nav.isWalkable(px, py)) {
-              player.x = px;
-              player.y = py;
-              player.facing = kx >= ky ? 1 : -1;
-              playerActuallyMoved = true;
-              popped = true;
-              break;
-            }
-          }
-          if (!popped) {
-            // Radial omnidirectional escape if completely enclosed
-            const angles = [0, Math.PI / 2, Math.PI, -Math.PI / 2, Math.PI / 4, -Math.PI / 4, 3 * Math.PI / 4, -3 * Math.PI / 4];
-            for (let dist = 0.15; dist <= 1.6; dist += 0.15) {
-              for (const ang of angles) {
-                const px = player.x + Math.cos(ang) * dist;
-                const py = player.y + Math.sin(ang) * dist;
-                if (this.nav.isWalkable(px, py)) {
-                  player.x = px;
-                  player.y = py;
-                  playerActuallyMoved = true;
-                  popped = true;
-                  break;
-                }
+
+        for (let s = 0; s < subSteps; s++) {
+          const nx = player.x + kx * step;
+          const ny = player.y + ky * step;
+
+          if (this.nav.isWalkableRadius(nx, ny, r)) {
+            player.x = nx;
+            player.y = ny;
+            player.facing = kx >= ky ? 1 : -1;
+            playerActuallyMoved = true;
+          } else if (this.nav.isWalkableRadius(nx, player.y, r)) {
+            // Smooth slide along X axis
+            player.x = nx;
+            player.facing = kx >= 0 ? 1 : -1;
+            playerActuallyMoved = true;
+          } else if (this.nav.isWalkableRadius(player.x, ny, r)) {
+            // Smooth slide along Y axis
+            player.y = ny;
+            player.facing = ky >= 0 ? 1 : -1;
+            playerActuallyMoved = true;
+          } else if (!this.nav.isWalkable(player.x, player.y)) {
+            // Robust Unstuck Escape: ONLY active if player is already trapped inside an invalid/blocked tile
+            let popped = false;
+            for (let dist = 0.08; dist <= 1.6; dist += 0.08) {
+              const px = player.x + (kx / len) * dist;
+              const py = player.y + (ky / len) * dist;
+              if (this.nav.isWalkable(px, py)) {
+                player.x = px;
+                player.y = py;
+                player.facing = kx >= ky ? 1 : -1;
+                playerActuallyMoved = true;
+                popped = true;
+                break;
               }
-              if (popped) break;
             }
+            if (!popped) {
+              // Radial omnidirectional escape if completely enclosed
+              const angles = [0, Math.PI / 2, Math.PI, -Math.PI / 2, Math.PI / 4, -Math.PI / 4, 3 * Math.PI / 4, -3 * Math.PI / 4];
+              for (let dist = 0.15; dist <= 1.6; dist += 0.15) {
+                for (const ang of angles) {
+                  const px = player.x + Math.cos(ang) * dist;
+                  const py = player.y + Math.sin(ang) * dist;
+                  if (this.nav.isWalkable(px, py)) {
+                    player.x = px;
+                    player.y = py;
+                    playerActuallyMoved = true;
+                    popped = true;
+                    break;
+                  }
+                }
+                if (popped) break;
+              }
+            }
+            break;
           }
         }
       } else if (player.path && player.path.length > 0) {
@@ -1381,7 +1441,7 @@
         const dx = next.x - player.x;
         const dy = next.y - player.y;
         const dist = Math.hypot(dx, dy);
-        const step = player.speed * dt;
+        const step = effectiveSpeed * dt;
 
         if (dist <= step) {
           player.x = next.x;
@@ -1653,7 +1713,7 @@
               ];
 
               const cafeAnchors = [
-                { x: 38.68, y: 5.25 }, // Indoor Cafe Lounge Armchair (cafe_chair)
+                { x: 37.55, y: 5.25 }, // Approach point for Indoor Cafe Lounge Armchair (cafe_chair)
                 { x: 40.5, y: 3.5 },   // Barista Counter Order Spot
                 { x: 41.0, y: 5.5 },   // Indoor Reading Nook & Bookshelf
                 { x: 39.0, y: 7.0 },   // Window-Facing Sunlit Lounge
@@ -2099,8 +2159,8 @@
         // Starlight Karaoke Lounge — Plush Dark Indigo Acoustic Carpet
         color = (x + y) % 2 === 0 ? '#1e1b4b' : '#272058';
       } else if (isUni) {
-        // National Central University Classroom — Deep Maroon Acoustic Carpet
-        color = (x + y) % 2 === 0 ? '#6b1d2f' : '#5c1828';
+        // National Central University Classroom — Bright White Floor Tiles
+        color = (x + y) % 2 === 0 ? '#f8fafc' : '#eef2f6';
       } else if (isCyber) {
         // Cyber LAN Lounge — High-Tech Carbon Soundproof Carpet
         color = (x + y) % 2 === 0 ? '#0b0f19' : '#020617';
@@ -5027,12 +5087,51 @@
         }
       });
 
-      // East Wall (x = 65, y: 2..10)
+      // East Wall with 3 Sunlit Window Bays & Light-Gray Roller Blinds (x = 65, y: 2..10)
       list.push({
         xMin: 64.9, xMax: 65.3, yMin: 2.0, yMax: 10.1,
         draw: () => {
           this.ctx.save();
-          this.models.drawBox(this.ctx, 65.0, 2.0, 0, 0.25, 8.0, 2.7, '#e5e7eb', '#d1d5db', '#9ca3af', this.ox, this.oy);
+          // Lower plinth & upper header
+          this.models.drawBox(this.ctx, 65.0, 2.0, 0, 0.25, 8.0, 0.75, '#f1f5f9', '#d1d5db', '#9ca3af', this.ox, this.oy);
+          this.models.drawBox(this.ctx, 65.0, 2.0, 2.35, 0.25, 8.0, 0.35, '#f1f5f9', '#d1d5db', '#9ca3af', this.ox, this.oy);
+          // Solid wall piers between the 3 window bays
+          [[2.0, 0.7], [4.5, 0.6], [6.9, 0.6], [9.3, 0.7]].forEach(([py, plen]) => {
+            this.models.drawBox(this.ctx, 65.0, py, 0.75, 0.25, plen, 1.60, '#f1f5f9', '#d1d5db', '#9ca3af', this.ox, this.oy);
+          });
+          // 3 aluminum-framed window bays with light-gray roller blinds
+          [[2.7, 4.5], [5.1, 6.9], [7.5, 9.3]].forEach(([y0, y1]) => {
+            const g0 = isoToScreen(65.12, y0, 0.75, this.ox, this.oy);
+            const g1 = isoToScreen(65.12, y1, 0.75, this.ox, this.oy);
+            const g2 = isoToScreen(65.12, y1, 2.35, this.ox, this.oy);
+            const g3 = isoToScreen(65.12, y0, 2.35, this.ox, this.oy);
+            this.ctx.fillStyle = 'rgba(224, 242, 254, 0.55)';
+            this.ctx.beginPath();
+            this.ctx.moveTo(g0.x, g0.y); this.ctx.lineTo(g1.x, g1.y); this.ctx.lineTo(g2.x, g2.y); this.ctx.lineTo(g3.x, g3.y);
+            this.ctx.closePath();
+            this.ctx.fill();
+            this.ctx.strokeStyle = '#94a3b8';
+            this.ctx.lineWidth = 1.2;
+            this.ctx.stroke();
+
+            const ym = (y0 + y1) / 2;
+            const m0 = isoToScreen(65.12, ym, 0.75, this.ox, this.oy);
+            const m1 = isoToScreen(65.12, ym, 2.35, this.ox, this.oy);
+            this.ctx.beginPath(); this.ctx.moveTo(m0.x, m0.y); this.ctx.lineTo(m1.x, m1.y); this.ctx.stroke();
+
+            // Light-gray roller blind at top of window
+            const b0 = isoToScreen(65.10, y0, 1.95, this.ox, this.oy);
+            const b1 = isoToScreen(65.10, y1, 1.95, this.ox, this.oy);
+            const b2 = isoToScreen(65.10, y1, 2.35, this.ox, this.oy);
+            const b3 = isoToScreen(65.10, y0, 2.35, this.ox, this.oy);
+            this.ctx.fillStyle = '#cbd5e1';
+            this.ctx.beginPath();
+            this.ctx.moveTo(b0.x, b0.y); this.ctx.lineTo(b1.x, b1.y); this.ctx.lineTo(b2.x, b2.y); this.ctx.lineTo(b3.x, b3.y);
+            this.ctx.closePath();
+            this.ctx.fill();
+            this.ctx.strokeStyle = '#94a3b8';
+            this.ctx.beginPath(); this.ctx.moveTo(b0.x, b0.y); this.ctx.lineTo(b1.x, b1.y); this.ctx.stroke();
+          });
           this.ctx.restore();
         }
       });
@@ -5077,7 +5176,7 @@
         });
       });
 
-      // South Wall with Panoramic Campus Window & Dark-Teal Curtains (y = 10, x: 55..65)
+      // South Wall with 4 Aluminum-Framed Sunlit Windows & Light-Gray Roller Blinds (y = 10, x: 55..65)
       list.push({
         xMin: 54.9, xMax: 65.1, yMin: 9.85, yMax: 10.3,
         draw: () => {
@@ -5085,46 +5184,81 @@
           if (this.wallAlphaUni < 0.99) this.ctx.globalAlpha = this.wallAlphaUni;
           this.models.drawBox(this.ctx, 55.0, 10.0, 0, 10.2, 0.25, 0.65, '#f1f5f9', '#cbd5e1', '#94a3b8', this.ox, this.oy);
           this.models.drawBox(this.ctx, 55.0, 10.0, 2.40, 10.2, 0.25, 0.30, '#f1f5f9', '#cbd5e1', '#94a3b8', this.ox, this.oy);
-          const g0 = isoToScreen(55.6, 10.12, 0.65, this.ox, this.oy);
-          const g1 = isoToScreen(64.4, 10.12, 0.65, this.ox, this.oy);
-          const g2 = isoToScreen(64.4, 10.12, 2.40, this.ox, this.oy);
-          const g3 = isoToScreen(55.6, 10.12, 2.40, this.ox, this.oy);
-          this.ctx.fillStyle = 'rgba(224, 242, 254, 0.40)';
-          this.ctx.beginPath();
-          this.ctx.moveTo(g0.x, g0.y); this.ctx.lineTo(g1.x, g1.y); this.ctx.lineTo(g2.x, g2.y); this.ctx.lineTo(g3.x, g3.y);
-          this.ctx.closePath();
-          this.ctx.fill();
-          this.ctx.strokeStyle = '#64748b';
-          this.ctx.lineWidth = 1.2;
-          this.ctx.stroke();
-
-          // Dark-teal window curtains (top valance + side drapes matching NCU classroom photo)
-          const drawCurtainQuad = (x0, x1, z0, z1, fill) => {
-            const c0 = isoToScreen(x0, 10.10, z0, this.ox, this.oy);
-            const c1 = isoToScreen(x1, 10.10, z0, this.ox, this.oy);
-            const c2 = isoToScreen(x1, 10.10, z1, this.ox, this.oy);
-            const c3 = isoToScreen(x0, 10.10, z1, this.ox, this.oy);
-            this.ctx.fillStyle = fill;
+          // Solid wall piers flanking the 4 window bays
+          [[55.0, 0.6], [57.5, 0.4], [59.8, 0.4], [62.1, 0.4], [64.4, 0.8]].forEach(([px, pw]) => {
+            this.models.drawBox(this.ctx, px, 10.0, 0.65, pw, 0.25, 1.75, '#f1f5f9', '#cbd5e1', '#94a3b8', this.ox, this.oy);
+          });
+          // 4 sunlit aluminum window bays + light-gray roller blinds
+          [[55.6, 57.5], [57.9, 59.8], [60.2, 62.1], [62.5, 64.4]].forEach(([x0, x1]) => {
+            const g0 = isoToScreen(x0, 10.12, 0.65, this.ox, this.oy);
+            const g1 = isoToScreen(x1, 10.12, 0.65, this.ox, this.oy);
+            const g2 = isoToScreen(x1, 10.12, 2.40, this.ox, this.oy);
+            const g3 = isoToScreen(x0, 10.12, 2.40, this.ox, this.oy);
+            this.ctx.fillStyle = 'rgba(224, 242, 254, 0.50)';
             this.ctx.beginPath();
-            this.ctx.moveTo(c0.x, c0.y); this.ctx.lineTo(c1.x, c1.y); this.ctx.lineTo(c2.x, c2.y); this.ctx.lineTo(c3.x, c3.y);
+            this.ctx.moveTo(g0.x, g0.y); this.ctx.lineTo(g1.x, g1.y); this.ctx.lineTo(g2.x, g2.y); this.ctx.lineTo(g3.x, g3.y);
             this.ctx.closePath();
             this.ctx.fill();
-          };
-          drawCurtainQuad(55.6, 64.4, 2.02, 2.40, '#1e4e5f');
-          drawCurtainQuad(55.6, 56.4, 0.65, 2.40, '#163b48');
-          drawCurtainQuad(63.6, 64.4, 0.65, 2.40, '#163b48');
-          drawCurtainQuad(59.6, 60.4, 0.65, 2.40, '#163b48');
-
-          [58.0, 62.0].forEach(mx => {
-            const m0 = isoToScreen(mx, 10.12, 0.65, this.ox, this.oy);
-            const m1 = isoToScreen(mx, 10.12, 2.02, this.ox, this.oy);
-            this.ctx.beginPath();
-            this.ctx.moveTo(m0.x, m0.y); this.ctx.lineTo(m1.x, m1.y);
+            this.ctx.strokeStyle = '#94a3b8';
+            this.ctx.lineWidth = 1.2;
             this.ctx.stroke();
+
+            const xm = (x0 + x1) / 2;
+            const m0 = isoToScreen(xm, 10.12, 0.65, this.ox, this.oy);
+            const m1 = isoToScreen(xm, 10.12, 2.40, this.ox, this.oy);
+            this.ctx.beginPath(); this.ctx.moveTo(m0.x, m0.y); this.ctx.lineTo(m1.x, m1.y); this.ctx.stroke();
+
+            // Light-gray roller blind pulled down at top
+            const b0 = isoToScreen(x0, 10.10, 2.00, this.ox, this.oy);
+            const b1 = isoToScreen(x1, 10.10, 2.00, this.ox, this.oy);
+            const b2 = isoToScreen(x1, 10.10, 2.40, this.ox, this.oy);
+            const b3 = isoToScreen(x0, 10.10, 2.40, this.ox, this.oy);
+            this.ctx.fillStyle = '#cbd5e1';
+            this.ctx.beginPath();
+            this.ctx.moveTo(b0.x, b0.y); this.ctx.lineTo(b1.x, b1.y); this.ctx.lineTo(b2.x, b2.y); this.ctx.lineTo(b3.x, b3.y);
+            this.ctx.closePath();
+            this.ctx.fill();
+            this.ctx.strokeStyle = '#94a3b8';
+            this.ctx.beginPath(); this.ctx.moveTo(b0.x, b0.y); this.ctx.lineTo(b1.x, b1.y); this.ctx.stroke();
           });
           this.ctx.restore();
         }
       });
+
+      // Helper for West Wall Windowed Segments (x = 55)
+      const drawWestUniWindowWall = (wyStart, wyLen, winY0, winY1) => {
+        this.models.drawBox(this.ctx, 55.0, wyStart, 0, 0.25, wyLen, 0.75, '#f8fafc', '#cbd5e1', '#94a3b8', this.ox, this.oy);
+        this.models.drawBox(this.ctx, 55.0, wyStart, 2.35, 0.25, wyLen, 0.35, '#f8fafc', '#cbd5e1', '#94a3b8', this.ox, this.oy);
+        this.models.drawBox(this.ctx, 55.0, wyStart, 0.75, 0.25, winY0 - wyStart, 1.60, '#f8fafc', '#cbd5e1', '#94a3b8', this.ox, this.oy);
+        this.models.drawBox(this.ctx, 55.0, winY1, 0.75, 0.25, (wyStart + wyLen) - winY1, 1.60, '#f8fafc', '#cbd5e1', '#94a3b8', this.ox, this.oy);
+        const g0 = isoToScreen(55.12, winY0, 0.75, this.ox, this.oy);
+        const g1 = isoToScreen(55.12, winY1, 0.75, this.ox, this.oy);
+        const g2 = isoToScreen(55.12, winY1, 2.35, this.ox, this.oy);
+        const g3 = isoToScreen(55.12, winY0, 2.35, this.ox, this.oy);
+        this.ctx.fillStyle = 'rgba(224, 242, 254, 0.50)';
+        this.ctx.beginPath();
+        this.ctx.moveTo(g0.x, g0.y); this.ctx.lineTo(g1.x, g1.y); this.ctx.lineTo(g2.x, g2.y); this.ctx.lineTo(g3.x, g3.y);
+        this.ctx.closePath();
+        this.ctx.fill();
+        this.ctx.strokeStyle = '#94a3b8';
+        this.ctx.lineWidth = 1.2;
+        this.ctx.stroke();
+        const ym = (winY0 + winY1) / 2;
+        const m0 = isoToScreen(55.12, ym, 0.75, this.ox, this.oy);
+        const m1 = isoToScreen(55.12, ym, 2.35, this.ox, this.oy);
+        this.ctx.beginPath(); this.ctx.moveTo(m0.x, m0.y); this.ctx.lineTo(m1.x, m1.y); this.ctx.stroke();
+        const b0 = isoToScreen(55.10, winY0, 1.95, this.ox, this.oy);
+        const b1 = isoToScreen(55.10, winY1, 1.95, this.ox, this.oy);
+        const b2 = isoToScreen(55.10, winY1, 2.35, this.ox, this.oy);
+        const b3 = isoToScreen(55.10, winY0, 2.35, this.ox, this.oy);
+        this.ctx.fillStyle = '#cbd5e1';
+        this.ctx.beginPath();
+        this.ctx.moveTo(b0.x, b0.y); this.ctx.lineTo(b1.x, b1.y); this.ctx.lineTo(b2.x, b2.y); this.ctx.lineTo(b3.x, b3.y);
+        this.ctx.closePath();
+        this.ctx.fill();
+        this.ctx.strokeStyle = '#94a3b8';
+        this.ctx.beginPath(); this.ctx.moveTo(b0.x, b0.y); this.ctx.lineTo(b1.x, b1.y); this.ctx.stroke();
+      };
 
       // West Facade Wall Top (x = 55, y: 2.0..4.8)
       list.push({
@@ -5132,7 +5266,7 @@
         draw: () => {
           this.ctx.save();
           if (this.wallAlphaUni < 0.99) this.ctx.globalAlpha = this.wallAlphaUni;
-          this.models.drawBox(this.ctx, 55.0, 2.0, 0, 0.25, 2.8, 2.7, '#f8fafc', '#cbd5e1', '#94a3b8', this.ox, this.oy);
+          drawWestUniWindowWall(2.0, 2.8, 2.5, 4.3);
           this.ctx.restore();
         }
       });
@@ -5142,7 +5276,7 @@
         draw: () => {
           this.ctx.save();
           if (this.wallAlphaUni < 0.99) this.ctx.globalAlpha = this.wallAlphaUni;
-          this.models.drawBox(this.ctx, 55.0, 6.8, 0, 0.25, 3.2, 2.7, '#f8fafc', '#cbd5e1', '#94a3b8', this.ox, this.oy);
+          drawWestUniWindowWall(6.8, 3.2, 7.3, 9.4);
           this.ctx.restore();
         }
       });

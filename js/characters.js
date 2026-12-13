@@ -43,7 +43,7 @@
         { id: 'market_stool', type: 'seat', zone: 'night_market', x: 35.0, y: 41.85, z: 0.35, facing: 1, exitOffset: { dx: -0.6, dy: 0 }, name: '傻師傅內用紅圓凳', labelZh: '坐下吃宵夜', labelEn: 'Sit Down' },
 
         // Ludwigia Indoor Specialty Cafe Lounge Chair (z = 0.38, exact armchair seat cushion center)
-        { id: 'cafe_chair', type: 'seat', zone: 'cafe', x: 38.68, y: 5.25, z: 0.38, facing: 1, exitOffset: { dx: -0.55, dy: 0 }, name: '室內文青咖啡椅', labelZh: '坐下品咖啡', labelEn: 'Sit & Sip Coffee' },
+        { id: 'cafe_chair', type: 'seat', zone: 'cafe', x: 38.22, y: 5.25, z: 0.38, facing: 1, exitOffset: { dx: -0.65, dy: 0 }, name: '室內文青咖啡椅', labelZh: '坐下品咖啡', labelEn: 'Sit & Sip Coffee' },
 
         // "How Are You Doing Today" Healing Lounge Sofa (z = 0.42, exact seat cushion center)
         { id: 'how_are_you_sofa', type: 'seat', zone: 'how_are_you', x: 38.2, y: 17.5, z: 0.42, facing: 1, exitOffset: { dx: 0.85, dy: 0 }, name: '心靈傾聽沙發', labelZh: '坐下傾聽心事', labelEn: 'Sit & Unwind' },
@@ -89,7 +89,7 @@
       if (spot.id === 'dorm_bed_kerry') return { x: 3.4, y: 25.2 };
       if (spot.id === 'dorm_bed_billy') return { x: 5.9, y: 25.2 };
       if (spot.id === 'ludwig_bed') return { x: 3.4, y: 2.0 };
-      if (spot.id === 'cafe_chair') return { x: 37.8, y: 5.25 };
+      if (spot.id === 'cafe_chair') return { x: 37.55, y: 5.25 };
       if (spot.id === 'how_are_you_sofa') return { x: 38.2, y: 18.5 };
       if (spot.id === 'market_stool') return { x: 34.4, y: 41.85 };
       if (spot.id === 'ramen_stool') return { x: 60.0, y: 19.7 };
@@ -127,6 +127,7 @@
 
       char.furniture = spot;
       char.targetFurniture = null;
+      char.onBike = false;
       char.state = (spot.type === 'bed') ? 'lying' : 'sitting';
       char.x = spot.x;
       char.y = spot.y;
@@ -541,7 +542,11 @@
       // 1. Soft Ambient Ground Drop Shadow
       ctx.fillStyle = 'rgba(0, 0, 0, 0.22)';
       ctx.beginPath();
-      ctx.ellipse(pos.x, pos.y, 8, 4, 0, 0, Math.PI * 2);
+      if (c.onBike && c.state !== 'lying' && c.state !== 'sitting') {
+        ctx.ellipse(pos.x, pos.y, 14, 5, 0, 0, Math.PI * 2);
+      } else {
+        ctx.ellipse(pos.x, pos.y, 8, 4, 0, 0, Math.PI * 2);
+      }
       ctx.fill();
 
       // 2. Specialized Cat Model (Mochi)
@@ -711,13 +716,98 @@
       );
       const isWalking = !!c.isWalking || (c.path && c.path.length > 0) || !!hasActiveInput || ((c.walkLingerTimer || 0) > 0);
       const animTime = isWalking ? performance.now() * 0.012 : 0;
-      const bob = isWalking ? Math.abs(Math.sin(animTime)) * -2.5 : 0;
+      const isRidingBike = !!c.onBike;
+
+      if (isRidingBike) {
+        const dir = (c.facing >= 0) ? 1 : -1;
+        const rearX = pos.x - 9 * dir;
+        const frontX = pos.x + 9 * dir;
+        const wheelY = pos.y - 5;
+        const spin = isWalking ? performance.now() * 0.018 * dir : 0;
+
+        ctx.save();
+        // Enlarge the bicycle around the character's ground contact point
+        const BIKE_SCALE = 1.4;
+        ctx.translate(pos.x, pos.y);
+        ctx.scale(BIKE_SCALE, BIKE_SCALE);
+        ctx.translate(-pos.x, -pos.y);
+        // Rear & Front Wheels with rotating spokes
+        [rearX, frontX].forEach(wx => {
+          ctx.strokeStyle = '#1e293b';
+          ctx.lineWidth = 2.2;
+          ctx.beginPath();
+          ctx.arc(wx, wheelY, 5.5, 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.strokeStyle = '#cbd5e1';
+          ctx.lineWidth = 1.0;
+          ctx.beginPath();
+          ctx.arc(wx, wheelY, 4.0, 0, Math.PI * 2);
+          ctx.stroke();
+
+          for (let s = 0; s < 2; s++) {
+            const ang = spin + (s * Math.PI) / 2;
+            ctx.beginPath();
+            ctx.moveTo(wx - Math.cos(ang) * 4, wheelY - Math.sin(ang) * 4);
+            ctx.lineTo(wx + Math.cos(ang) * 4, wheelY + Math.sin(ang) * 4);
+            ctx.stroke();
+          }
+        });
+
+        // Crimson Diamond Frame & Chrome Front Fork
+        const bbX = pos.x - 1 * dir;
+        const bbY = pos.y - 5;
+        const seatX = pos.x - 4 * dir;
+        const seatY = pos.y - 12;
+        const headX = pos.x + 6 * dir;
+        const headY = pos.y - 13;
+
+        ctx.strokeStyle = '#e11d48';
+        ctx.lineWidth = 2.0;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(rearX, wheelY); ctx.lineTo(bbX, bbY);
+        ctx.lineTo(seatX, seatY); ctx.lineTo(rearX, wheelY);
+        ctx.moveTo(bbX, bbY); ctx.lineTo(headX, headY);
+        ctx.lineTo(seatX, seatY);
+        ctx.stroke();
+
+        // Front fork & handlebars
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(frontX, wheelY); ctx.lineTo(headX, headY);
+        ctx.lineTo(headX - 1.5 * dir, headY - 3.5);
+        ctx.lineTo(headX - 4.0 * dir, headY - 4.0);
+        ctx.stroke();
+
+        // Saddle
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.moveTo(seatX - 2.5 * dir, seatY);
+        ctx.lineTo(seatX + 2.5 * dir, seatY);
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      const bob = isWalking ? (isRidingBike ? Math.sin(animTime * 1.4) * -1.0 : Math.abs(Math.sin(animTime)) * -2.5) : 0;
       const px = pos.x;
-      const py = pos.y + bob;
+      const py = pos.y + (isRidingBike ? -8 : 0) + bob;
 
       // Legs / Pants
       ctx.fillStyle = c.pants || '#1e293b';
-      if (isWalking) {
+      if (isRidingBike) {
+        const pedal = isWalking ? Math.sin(animTime * 1.6) * 2.2 : 0;
+        ctx.fillRect(px - 4.0, py - 10 + pedal, 3.5, 9);
+        ctx.fillRect(px + 0.5, py - 10 - pedal, 3.5, 9);
+
+        // Arms reaching forward toward handlebars
+        ctx.fillStyle = c.shirt || '#e06c43';
+        const reach = (c.facing >= 0) ? 1.5 : -1.5;
+        ctx.fillRect(px - 8.5 + reach, py - 22, 2.5, 9);
+        ctx.fillRect(px + 6.0 + reach, py - 22, 2.5, 9);
+      } else if (isWalking) {
         const swing = Math.sin(animTime) * 5.0;
         // Animated alternating leg stride with realistic vertical step lift
         const leftLift = Math.max(0, swing * 0.7);
@@ -820,7 +910,7 @@
       }
 
       // Character Name Tag Pill (Speech Bubble rendered in top-most overlay pass)
-      this.drawNameTag(ctx, pos.x, pos.y - 44, c);
+      this.drawNameTag(ctx, pos.x, pos.y - (isRidingBike ? 52 : 44), c);
     }
 
     // --- Adorable Studio Cat (Mochi) ---
