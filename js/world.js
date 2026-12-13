@@ -18,6 +18,7 @@
     HOW_ARE_YOU_MIN_X, HOW_ARE_YOU_MAX_X, HOW_ARE_YOU_MIN_Y, HOW_ARE_YOU_MAX_Y,
     RAMEN_MIN_X, RAMEN_MAX_X, RAMEN_MIN_Y, RAMEN_MAX_Y,
     KARAOKE_MIN_X, KARAOKE_MAX_X, KARAOKE_MIN_Y, KARAOKE_MAX_Y,
+    UNI_MIN_X, UNI_MAX_X, UNI_MIN_Y, UNI_MAX_Y,
     isoToScreen, screenToIso,
     NavGrid,
     sortIsometricEntities,
@@ -61,6 +62,7 @@
       this.wallAlphaHowAreYou = 1.0;
       this.wallAlphaRamen = 1.0;
       this.wallAlphaKaraoke = 1.0;
+      this.wallAlphaUni = 1.0;
       this.wallAlphaMinecraft = 1.0;
       this.wallAlphaCyber = 1.0;
       this.roofAlphaMinecraft = 1.0;
@@ -80,6 +82,7 @@
       this.doorHowAreYouOpen = 0.0;
       this.doorRamenOpen = 0.0;
       this.doorKaraokeOpen = 0.0;
+      this.doorUniOpen = 0.0;
       this.doorCyberNorthOpen = 0.0;
       this.doorCyberSouthOpen = 0.0;
       this.doorMinecraftNorthOpen = 0.0;
@@ -403,6 +406,18 @@
       this.nav.setBlock(59.2, 37.8, 2.6, 1.2, true);   // Center Glass Cocktail Table
       this.nav.setBlock(62.8, 36.2, 1.2, 4.2, true);   // East Velvet Sofa Wing
       this.nav.setBlock(58.2, 39.8, 4.6, 1.0, true);   // South Velvet Sofa Wing (keeps y=39 open for karaoke_sofa approach)
+
+      // 15. University Lecture Classroom Obstacles (大學專題教室 x: 55..65, y: 2..10 — West Entrance at x: 55, y: 4.8..6.8)
+      this.nav.setBlock(55.0, 2.0, 10.5, 0.8, true);   // North Wall (blocks row 2 from x=55 to 65)
+      this.nav.setBlock(65.0, 2.0, 0.8, 8.5, true);    // East Wall (blocks column 65 from y=2 to 10)
+      this.nav.setBlock(55.0, 10.0, 10.5, 0.8, true);  // South Wall (blocks row 10 from x=55 to 65)
+      this.nav.setBlock(55.0, 2.0, 0.8, 2.8, true);    // West Wall Top (blocks x=55, y=2..4)
+      this.nav.setBlock(55.0, 6.8, 0.8, 3.7, true);    // West Wall Bottom (blocks x=55, y=7..10; keeps doorway y=5..6 open)
+      this.nav.setBlock(59.0, 3.1, 2.2, 0.7, true);    // Professor Lecture Podium
+      this.nav.setBlock(56.8, 5.2, 2.4, 0.7, true);    // West Lecture Desk Row 1
+      this.nav.setBlock(56.8, 7.2, 2.4, 0.7, true);    // West Lecture Desk Row 2
+      this.nav.setBlock(61.2, 5.2, 2.4, 0.7, true);    // East Lecture Desk Row 1
+      this.nav.setBlock(61.2, 7.2, 2.4, 0.7, true);    // East Lecture Desk Row 2
 
       // 11. Gaming Dimension Modular Prefab (Cyber Cafe Walls, Howling Abyss Bridge, Minecraft Sanctuary)
       if (window.GamingDimensionPrefab) {
@@ -895,6 +910,7 @@
       if (x >= 36.0 && x <= 45.8 && y >= 15.0 && y <= 24.0) return 'how_are_you';
       if (x >= 55.0 && x <= 64.0 && y >= 15.0 && y <= 23.0) return 'ramen_shop';
       if (x >= 55.0 && x <= 65.0 && y >= 33.0 && y <= 42.0) return 'karaoke';
+      if (x >= 55.0 && x <= 65.0 && y >= 2.0 && y <= 10.0) return 'university_classroom';
       if (x >= 8.8 && x <= 19.0 && y >= 48.8 && y <= 57.0) return 'cyber_cafe';
       if (x >= 11.0 && x <= 17.0 && y >= 57.0 && y <= 93.0) return 'howling_abyss';
       if (x >= 6.0 && x <= 22.0 && y >= 93.0 && y <= 111.0) return 'minecraft_sanctuary';
@@ -1022,6 +1038,10 @@
         currentZone = 'karaoke';
         isInsideAnyHouse = true;
         statusMessage = "Starlight Karaoke • 星光包廂 KTV 🎤";
+      } else if (checkZone('university_classroom', 55.0, 65.0, 2.0, 10.0)) {
+        currentZone = 'university_classroom';
+        isInsideAnyHouse = true;
+        statusMessage = "University Lecture Hall • 大學專題教室 🎓";
       } else if (checkZone('cyber_cafe', 8.8, 19.0, 48.8, 57.0)) {
         currentZone = 'cyber_cafe';
         isInsideAnyHouse = true;
@@ -1086,6 +1106,9 @@
       const targetWallKaraoke = (this.currentZone === 'karaoke') ? 0.32 : 1.0;
       this.wallAlphaKaraoke += (targetWallKaraoke - this.wallAlphaKaraoke) * Math.min(1.0, dt * 6.0);
 
+      const targetWallUni = (this.currentZone === 'university_classroom') ? 0.32 : 1.0;
+      this.wallAlphaUni += (targetWallUni - this.wallAlphaUni) * Math.min(1.0, dt * 6.0);
+
       const targetWallCyber = (this.currentZone === 'cyber_cafe') ? 0.32 : 1.0;
       if (this.wallAlphaCyber === undefined) this.wallAlphaCyber = 1.0;
       this.wallAlphaCyber += (targetWallCyber - this.wallAlphaCyber) * Math.min(1.0, dt * 6.0);
@@ -1138,6 +1161,9 @@
 
       const nearKaraokeDoor = this.charManager.characters.some(c => Math.hypot(c.x - 55.0, c.y - 37.8) < 2.4);
       this.doorKaraokeOpen += ((nearKaraokeDoor ? 1.0 : 0.0) - this.doorKaraokeOpen) * Math.min(1.0, dt * 5.0);
+
+      const nearUniDoor = this.charManager.characters.some(c => Math.hypot(c.x - 55.0, c.y - 5.8) < 2.4);
+      this.doorUniOpen += ((nearUniDoor ? 1.0 : 0.0) - this.doorUniOpen) * Math.min(1.0, dt * 5.0);
 
       // Cyber Cafe North Entrance Automatic Sliding Glass Door (x: 14.0, y: 48.8)
       const nearCyberNorthDoor = this.charManager.characters.some(c => Math.hypot(c.x - 14.0, c.y - 48.8) < 2.6);
@@ -1467,16 +1493,16 @@
         }
 
         if (c.timer <= 0) {
+          const isGathering = this.charManager.activeGathering &&
+            this.charManager.activeGathering.pair.participants.includes(c.id);
+          const isSpeaking = !!c.speechBubble || this.charManager.dialogueQueue.some(d => d.speakerId === c.id);
+          if (isGathering || isSpeaking) {
+            c.timer = 2.0;
+            return;
+          }
           if (c.furniture) {
-            const isGathering = this.charManager.activeGathering &&
-              this.charManager.activeGathering.pair.participants.includes(c.id);
-            const isSpeaking = !!c.speechBubble || this.charManager.dialogueQueue.some(d => d.speakerId === c.id);
-            if (isGathering || isSpeaking) {
-              c.timer = 5.0;
-            } else {
-              this.charManager.leaveFurniture(c);
-              c.timer = 1.5 + Math.random() * 2.5;
-            }
+            this.charManager.leaveFurniture(c);
+            c.timer = 1.5 + Math.random() * 2.5;
           }
           c.timer = 1.5 + Math.random() * 2.5;
           if (c.isCat) {
@@ -1655,6 +1681,13 @@
                 { x: 58.5, y: 36.5 }   // Near Standing Mic & Kiosk
               ];
 
+              const uniAnchors = [
+                { x: 57.5, y: 6.4 }, // West Desk Row Aisle
+                { x: 60.0, y: 6.4 }, // Center Lecture Aisle
+                { x: 62.5, y: 6.4 }, // East Desk Row Aisle
+                { x: 60.0, y: 8.5 }  // Back Lecture Aisle
+              ];
+
               const cyberAnchors = [
                 { x: 14.0, y: 51.5 }, // Central North Corridor
                 { x: 11.5, y: 52.0 }, // Blue Side Gaming Station
@@ -1714,6 +1747,7 @@
                 how_are_you: howAreYouAnchors,
                 ramen_shop: ramenAnchors,
                 karaoke: karaokeAnchors,
+                university_classroom: uniAnchors,
                 cyber_cafe: cyberAnchors,
                 cyber: cyberAnchors,
                 howling_abyss: abyssAnchors,
@@ -1896,6 +1930,7 @@
       const isHowAreYou = (x >= HOW_ARE_YOU_MIN_X && x <= HOW_ARE_YOU_MAX_X && y >= HOW_ARE_YOU_MIN_Y && y <= HOW_ARE_YOU_MAX_Y);
       const isRamen = (x >= RAMEN_MIN_X && x <= RAMEN_MAX_X && y >= RAMEN_MIN_Y && y <= RAMEN_MAX_Y);
       const isKaraoke = (x >= KARAOKE_MIN_X && x <= KARAOKE_MAX_X && y >= KARAOKE_MIN_Y && y <= KARAOKE_MAX_Y);
+      const isUni = (x >= UNI_MIN_X && x <= UNI_MAX_X && y >= UNI_MIN_Y && y <= UNI_MAX_Y);
       const isCyber = (x >= 9 && x <= 19 && y >= 49 && y <= 57);
       const isAbyssBridge = (x >= 11 && x <= 17 && y >= 57 && y <= 92);
       const isMinecraft = (x >= 6 && x <= 22 && y >= 93 && y <= 111);
@@ -1911,7 +1946,7 @@
         (isPokemon && x >= 26 && x <= 34 && y >= 99 && y <= 101) ||
         (isPokemon && x >= 37 && x <= 39 && y >= 98 && y <= 100)
       );
-      const isInsideBuilding = isLudwig || isDorm || isAi || isLib || isSchool || isDouyin || isCyber || isCafe || isHowAreYou || isRamen || isKaraoke || isMinecraftCabinFloor || isPokeCenterFloor;
+      const isInsideBuilding = isLudwig || isDorm || isAi || isLib || isSchool || isDouyin || isCyber || isCafe || isHowAreYou || isRamen || isKaraoke || isUni || isMinecraftCabinFloor || isPokeCenterFloor;
 
       // Orthogonal Grid Pathway Network connecting all buildings, courtyards and attractions
       const isMainNorthSouthSpine = (x >= 12 && x <= 15 && y >= 0 && y <= 45); // Central Boulevard (width 4)
@@ -1938,9 +1973,10 @@
       const isCafeDoorSpur = (x >= 31 && x <= 36 && y >= 5 && y <= 6);         // Cafe West Entrance
       const isHowAreYouDoorSpur = (x >= 31 && x <= 36 && y >= 19 && y <= 20);   // "How Are You" West Entrance
 
-      // East Wing Phase 3 Promenade & Connectors (Ramen Shop & Karaoke Lounge)
-      const isEastPhase3Spine = (x >= 51 && x <= 52 && y >= 19 && y <= 38);     // East Phase 3 North-South Promenade (x: 51..52)
+      // East Wing Phase 3 Promenade & Connectors (University Classroom, Ramen Shop & Karaoke Lounge)
+      const isEastPhase3Spine = (x >= 51 && x <= 52 && y >= 6 && y <= 38);      // East Phase 3 North-South Promenade (x: 51..52)
       const isEastPhase3Connector = (x >= 36 && x <= 52 && y >= 28 && y <= 30); // East Connector between Main Path (x:36) and Phase 3 Spine (x:52)
+      const isUniDoorSpur = (x >= 52 && x <= 55 && y >= 5 && y <= 6);         // University Classroom West Entrance
       const isRamenDoorSpur = (x >= 52 && x <= 55 && y >= 19 && y <= 20);       // Ramen Shop West Entrance
       const isKaraokeDoorSpur = (x >= 52 && x <= 55 && y >= 37 && y <= 38);     // Karaoke Lounge West Entrance
 
@@ -1974,6 +2010,7 @@
         isHowAreYouDoorSpur ||
         isEastPhase3Spine ||
         isEastPhase3Connector ||
+        isUniDoorSpur ||
         isRamenDoorSpur ||
         isKaraokeDoorSpur
       );
@@ -2006,6 +2043,7 @@
       else if (isHowAreYou) group = 'how_are_you';
       else if (isRamen) group = 'ramen_shop';
       else if (isKaraoke) group = 'karaoke';
+      else if (isUni) group = 'university_classroom';
       else if (isCyber) group = 'cyber_cafe';
       else if (isPokeCenterFloor) group = 'pokemon_center';
 
@@ -2059,6 +2097,9 @@
       } else if (isKaraoke) {
         // Starlight Karaoke Lounge — Plush Dark Indigo Acoustic Carpet
         color = (x + y) % 2 === 0 ? '#1e1b4b' : '#272058';
+      } else if (isUni) {
+        // University Lecture Classroom — Bright Warm Maple Wood Flooring
+        color = (x + y) % 2 === 0 ? '#e7d7c1' : '#dcc7ad';
       } else if (isCyber) {
         // Cyber LAN Lounge — High-Tech Carbon Soundproof Carpet
         color = (x + y) % 2 === 0 ? '#0b0f19' : '#020617';
@@ -2192,7 +2233,7 @@
       // part of that zone's interior is drawn at outsideAlpha (same semantics as before).
       const dimZones = this._terrainDimZones || (this._terrainDimZones = new Set([
         'ludwig_house', 'dorm_211', 'ai_studio', 'library', 'sanmin_school',
-        'douyin_office', 'cafe', 'how_are_you', 'ramen_shop', 'karaoke', 'cyber_cafe', 'pokemon_center'
+        'douyin_office', 'cafe', 'how_are_you', 'ramen_shop', 'karaoke', 'university_classroom', 'cyber_cafe', 'pokemon_center'
       ]));
       const dimming = dimZones.has(this.currentZone);
       const activeGroup = dimming ? T.groups.indexOf(this.currentZone) : -1;
@@ -4910,6 +4951,180 @@
           this.ctx.textAlign = 'center';
           this.ctx.textBaseline = 'middle';
           this.ctx.fillText('🎤 星光 KTV · KARAOKE', 0, 0.5);
+          this.ctx.restore();
+          this.ctx.restore();
+        }
+      });
+
+      // === 12D. UNIVERSITY LECTURE CLASSROOM (大學專題教室 x: 55..65, y: 2..10 — West Entrance at x: 55) ===
+      // North Wall (y = 2, x: 55..65) with X-axis Sheared Whiteboard & Projector Screen
+      list.push({
+        xMin: 54.9, xMax: 65.1, yMin: 2.0, yMax: 2.3,
+        draw: () => {
+          this.ctx.save();
+          this.models.drawBox(this.ctx, 55.0, 2.0, 0, 10.2, 0.25, 2.7, '#f8fafc', '#e2e8f0', '#cbd5e1', this.ox, this.oy);
+          // Sheared X-axis Whiteboard & Lecture Banner
+          const wb = isoToScreen(60.1, 2.28, 1.55, this.ox, this.oy);
+          this.ctx.save();
+          this.ctx.translate(wb.x, wb.y);
+          this.ctx.transform(1, 0.5, 0, 1, 0, 0);
+          this.ctx.fillStyle = '#ffffff';
+          this.ctx.fillRect(-62, -19, 124, 38);
+          this.ctx.strokeStyle = '#64748b';
+          this.ctx.lineWidth = 1.6;
+          this.ctx.strokeRect(-62, -19, 124, 38);
+          this.ctx.fillStyle = '#0f172a';
+          this.ctx.font = 'bold 8.5px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", sans-serif';
+          this.ctx.textAlign = 'center';
+          this.ctx.textBaseline = 'middle';
+          this.ctx.fillText('大學專題教室 · LECTURE HALL', 0, -5);
+          this.ctx.fillStyle = '#0284c7';
+          this.ctx.font = '7px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+          this.ctx.fillText('CS / AI · SEMINAR & PROJECT', 0, 8);
+          this.ctx.restore();
+          this.ctx.restore();
+        }
+      });
+
+      // East Wall (x = 65, y: 2..10)
+      list.push({
+        xMin: 64.9, xMax: 65.3, yMin: 2.0, yMax: 10.1,
+        draw: () => {
+          this.ctx.save();
+          this.models.drawBox(this.ctx, 65.0, 2.0, 0, 0.25, 8.0, 2.7, '#e2e8f0', '#cbd5e1', '#94a3b8', this.ox, this.oy);
+          this.ctx.restore();
+        }
+      });
+
+      // Professor Lecture Podium & Laptop (x: 59.0..61.2, y: 3.1..3.8)
+      list.push({
+        xMin: 58.9, xMax: 61.3, yMin: 3.0, yMax: 3.9,
+        draw: () => {
+          this.ctx.save();
+          this.models.drawBox(this.ctx, 59.0, 3.1, 0, 2.2, 0.70, 0.92, '#b45309', '#92400e', '#78350f', this.ox, this.oy);
+          this.models.drawBox(this.ctx, 59.75, 3.25, 0.92, 0.55, 0.40, 0.06, '#334155', '#1e293b', '#0f172a', this.ox, this.oy);
+          this.models.drawBox(this.ctx, 59.75, 3.25, 0.98, 0.55, 0.05, 0.34, '#38bdf8', '#0284c7', '#0f172a', this.ox, this.oy);
+          this.ctx.restore();
+        }
+      });
+
+      // 4 University Lecture Desks & Chairs (2 rows x 2 banks)
+      [
+        { x: 56.8, y: 5.2, id: 'uni_desk' },
+        { x: 61.2, y: 5.2, id: null },
+        { x: 56.8, y: 7.2, id: null },
+        { x: 61.2, y: 7.2, id: null }
+      ].forEach(d => {
+        list.push({
+          ...(d.id ? { furnitureId: d.id } : {}),
+          xMin: d.x - 0.1, xMax: d.x + 2.5, yMin: d.y - 0.1, yMax: d.y + 1.0,
+          draw: () => {
+            this.ctx.save();
+            // Long maple lecture desk
+            this.models.drawBox(this.ctx, d.x, d.y, 0.62, 2.4, 0.68, 0.08, '#f3d2a2', '#d6a870', '#b47d44', this.ox, this.oy);
+            this.models.drawBox(this.ctx, d.x + 0.08, d.y + 0.08, 0, 0.14, 0.52, 0.62, '#475569', '#334155', '#1e293b', this.ox, this.oy);
+            this.models.drawBox(this.ctx, d.x + 2.18, d.y + 0.08, 0, 0.14, 0.52, 0.62, '#475569', '#334155', '#1e293b', this.ox, this.oy);
+            // Two student chairs tucked behind desk
+            [d.x + 0.45, d.x + 1.55].forEach(cx => {
+              this.models.drawBox(this.ctx, cx, d.y + 0.68, 0, 0.42, 0.36, 0.38, '#0284c7', '#0369a1', '#075985', this.ox, this.oy);
+            });
+            this.ctx.restore();
+          }
+        });
+      });
+
+      // South Wall with Panoramic Campus Window (y = 10, x: 55..65)
+      list.push({
+        xMin: 54.9, xMax: 65.1, yMin: 9.85, yMax: 10.3,
+        draw: () => {
+          this.ctx.save();
+          if (this.wallAlphaUni < 0.99) this.ctx.globalAlpha = this.wallAlphaUni;
+          this.models.drawBox(this.ctx, 55.0, 10.0, 0, 10.2, 0.25, 0.65, '#f8fafc', '#cbd5e1', '#94a3b8', this.ox, this.oy);
+          this.models.drawBox(this.ctx, 55.0, 10.0, 2.40, 10.2, 0.25, 0.30, '#f8fafc', '#cbd5e1', '#94a3b8', this.ox, this.oy);
+          const g0 = isoToScreen(55.6, 10.12, 0.65, this.ox, this.oy);
+          const g1 = isoToScreen(64.4, 10.12, 0.65, this.ox, this.oy);
+          const g2 = isoToScreen(64.4, 10.12, 2.40, this.ox, this.oy);
+          const g3 = isoToScreen(55.6, 10.12, 2.40, this.ox, this.oy);
+          this.ctx.fillStyle = 'rgba(224, 242, 254, 0.40)';
+          this.ctx.beginPath();
+          this.ctx.moveTo(g0.x, g0.y); this.ctx.lineTo(g1.x, g1.y); this.ctx.lineTo(g2.x, g2.y); this.ctx.lineTo(g3.x, g3.y);
+          this.ctx.closePath();
+          this.ctx.fill();
+          this.ctx.strokeStyle = '#64748b';
+          this.ctx.lineWidth = 1.2;
+          this.ctx.stroke();
+          [58.0, 60.5, 63.0].forEach(mx => {
+            const m0 = isoToScreen(mx, 10.12, 0.65, this.ox, this.oy);
+            const m1 = isoToScreen(mx, 10.12, 2.40, this.ox, this.oy);
+            this.ctx.beginPath();
+            this.ctx.moveTo(m0.x, m0.y); this.ctx.lineTo(m1.x, m1.y);
+            this.ctx.stroke();
+          });
+          this.ctx.restore();
+        }
+      });
+
+      // West Facade Wall Top (x = 55, y: 2.0..4.8)
+      list.push({
+        xMin: 54.85, xMax: 55.3, yMin: 2.0, yMax: 4.8,
+        draw: () => {
+          this.ctx.save();
+          if (this.wallAlphaUni < 0.99) this.ctx.globalAlpha = this.wallAlphaUni;
+          this.models.drawBox(this.ctx, 55.0, 2.0, 0, 0.25, 2.8, 2.7, '#f8fafc', '#cbd5e1', '#94a3b8', this.ox, this.oy);
+          this.ctx.restore();
+        }
+      });
+      // West Facade Wall Bottom (x = 55, y: 6.8..10.0)
+      list.push({
+        xMin: 54.85, xMax: 55.3, yMin: 6.8, yMax: 10.1,
+        draw: () => {
+          this.ctx.save();
+          if (this.wallAlphaUni < 0.99) this.ctx.globalAlpha = this.wallAlphaUni;
+          this.models.drawBox(this.ctx, 55.0, 6.8, 0, 0.25, 3.2, 2.7, '#f8fafc', '#cbd5e1', '#94a3b8', this.ox, this.oy);
+          this.ctx.restore();
+        }
+      });
+      // Double Swinging Doors (x = 55.0, y: 4.8..6.8)
+      const uniDoorW = 0.92;
+      list.push({
+        xMin: 54.85, xMax: 55.85, yMin: 4.75, yMax: 6.85,
+        draw: () => {
+          const angle = (this.doorUniOpen || 0) * 1.35;
+          const unTipX = 55.0 + Math.sin(angle) * uniDoorW;
+          const unTipY = 4.8 + Math.cos(angle) * uniDoorW;
+          const usTipX = 55.0 + Math.sin(angle) * uniDoorW;
+          const usTipY = 6.8 - Math.cos(angle) * uniDoorW;
+          this.ctx.save();
+          if (this.wallAlphaUni < 0.99) this.ctx.globalAlpha = this.wallAlphaUni;
+          this.drawDoorLeaf(55.0, 4.8, unTipX, unTipY, this.ox, this.oy);
+          this.drawDoorLeaf(55.0, 6.8, usTipX, usTipY, this.ox, this.oy);
+          this.ctx.restore();
+        }
+      });
+      // West Entrance Lintel & Y-Sheared Signboard
+      list.push({
+        xMin: 54.75, xMax: 55.35, yMin: 4.7, yMax: 6.9,
+        z: 2.15,
+        draw: () => {
+          this.ctx.save();
+          if (this.wallAlphaUni < 0.99) this.ctx.globalAlpha = this.wallAlphaUni;
+          this.models.drawBox(this.ctx, 55.0, 4.8, 2.15, 0.25, 2.0, 0.55, '#cbd5e1', false, '#94a3b8', this.ox, this.oy);
+          const plq = isoToScreen(54.95, 5.8, 2.50, this.ox, this.oy);
+          this.ctx.save();
+          this.ctx.translate(plq.x, plq.y);
+          this.ctx.transform(1, -0.5, 0, 1, 0, 0);
+          const W = 104;
+          const H = 20;
+          this.ctx.fillStyle = '#0f172a';
+          this.ctx.fillRect(-W / 2, -H / 2, W, H);
+          this.ctx.strokeStyle = '#38bdf8';
+          this.ctx.lineWidth = 1.5;
+          this.ctx.strokeRect(-W / 2, -H / 2, W, H);
+          this.ctx.fillStyle = '#e0f2fe';
+          this.ctx.font = 'bold 8.5px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", sans-serif';
+          this.ctx.textAlign = 'center';
+          this.ctx.textBaseline = 'middle';
+          this.ctx.fillText('🎓 大學教室 · LECTURE HALL', 0, 0.5);
           this.ctx.restore();
           this.ctx.restore();
         }

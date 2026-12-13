@@ -27,6 +27,16 @@
 
 ## Author-driven
 
+- [ ] [P2] 設計卡啦 OK 專屬群體互動 Event
+  - **Context:** 卡啦 OK（`karaoke`）為公共區域，目前 `chenxin`、`weihao`、`baisen`、`yifan`、`ludwig` 已設定會逛到該區。
+  - **Decision needed:** 設計他們在星光 KTV 唱歌、點歌、搶麥克風的群體互動台詞與觸發組合（`requiredZone: "karaoke"`）。
+  - **Acceptance:** 新增對應中英雙語對話至 `data/interactions/`，經 `python3 tools/build_pensieve_data.py` 重新編譯並通過 `unittest`。
+
+- [ ] [P2] 設計拉麵店專屬互動 Event
+  - **Context:** 深夜日式拉麵屋（`ramen_shop`）為公共區域，目前 `ruby` 與 `ludwig` 已設定會前往吃麵。
+  - **Decision needed:** 設計 Ruby 與 Ludwig 在拉麵店吃拉麵、點餐或聊天的專屬雙語互動台詞（`requiredZone: "ramen_shop"`）。
+  - **Acceptance:** 新增對應中英雙語對話至 `data/interactions/`，經 `python3 tools/build_pensieve_data.py` 重新編譯並通過 `unittest`。
+
 - [ ] [P2] 補寫字節跳動研發中心同事互動對話
   - **Context:** `data/interactions/douyin.json` 目前為空陣列（0 筆），該分區角色尚未有互聊內容。
   - **Decision needed:** 決定要收錄哪些實習時期的真實互動片段、參與角色與語氣。

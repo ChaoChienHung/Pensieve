@@ -54,6 +54,9 @@
         // Starlight Karaoke Velvet Sofa (z = 0.42, facing north toward lyrics screen)
         { id: 'karaoke_sofa', type: 'seat', zone: 'karaoke', x: 60.5, y: 40.1, z: 0.42, facing: -1, exitOffset: { dx: 0, dy: -0.95 }, name: '星光包廂絨布沙發', labelZh: '坐下點歌歡唱', labelEn: 'Sit & Sing' },
 
+        // University Lecture Classroom Desk Seat (z = 0.38, facing north toward podium)
+        { id: 'uni_desk', type: 'seat', zone: 'university_classroom', x: 58.0, y: 5.95, z: 0.38, facing: -1, exitOffset: { dx: 0, dy: 0.55 }, name: '大學教室座位', labelZh: '坐下聽課', labelEn: 'Sit in Lecture' },
+
         // Campus Basketball Court Sideline Rest Bench (z = 0.42, exact seat center)
         { id: 'basketball_bench', type: 'seat', zone: 'basketball_court', x: 41.8, y: 34.55, z: 0.42, facing: 1, exitOffset: { dx: 0, dy: 1.1 }, name: '球場休息長椅', labelZh: '坐下看球', labelEn: 'Sit & Watch Game' },
 
@@ -91,6 +94,7 @@
       if (spot.id === 'market_stool') return { x: 34.4, y: 41.85 };
       if (spot.id === 'ramen_stool') return { x: 60.0, y: 19.7 };
       if (spot.id === 'karaoke_sofa') return { x: 60.5, y: 39.15 };
+      if (spot.id === 'uni_desk') return { x: 58.0, y: 6.5 };
       if (spot.exitOffset) {
         return { x: spot.x + (spot.exitOffset.dx || 0), y: spot.y + (spot.exitOffset.dy || 0) };
       }
@@ -99,6 +103,9 @@
 
     walkNpcToFurniture(char, spot) {
       if (!char || char.isPlayer || !spot) return;
+      if (char.furniture && char.furniture.id !== spot.id) {
+        this.leaveFurniture(char);
+      }
       char.targetFurniture = spot;
       const pt = this.getFurnitureApproachPoint(spot);
       if (this.world && this.world.requestNpcPath) {
@@ -957,6 +964,23 @@
           const pair = this.activeGathering.pair;
           this.activeGathering = null;
           this.startNpcDialogue(pair, this.getLangKey());
+        } else if (this.activeGathering.pair.requiredZone &&
+                   now - (this.activeGathering.lastRepathTime || 0) >= 3000) {
+          this.activeGathering.lastRepathTime = now;
+          const pair = this.activeGathering.pair;
+          const anchors = this.getZoneAnchors(pair.requiredZone);
+          pair.participants.forEach((id, idx) => {
+            const c = this.characters.find(ch => ch.id === id);
+            if (!c || c.isPlayer) return;
+            const anchor = anchors[idx % anchors.length];
+            const isIdle = !c.isWalking && (!c.path || c.path.length === 0);
+            if (isIdle && (!this.isCharInZone(c, pair.requiredZone) || Math.hypot(c.x - anchor.x, c.y - anchor.y) > 2.5)) {
+              if (c.furniture) this.leaveFurniture(c);
+              if (this.world && this.world.requestNpcPath) {
+                this.world.requestNpcPath(c, anchor.x, anchor.y);
+              }
+            }
+          });
         }
       }
 
@@ -1028,6 +1052,8 @@
           return [{ x: 60.0, y: 19.7 }, { x: 57.5, y: 20.5 }, { x: 58.2, y: 19.2 }];
         case 'karaoke':
           return [{ x: 60.5, y: 39.15 }, { x: 57.5, y: 37.8 }, { x: 58.5, y: 36.5 }];
+        case 'university_classroom':
+          return [{ x: 57.5, y: 6.4 }, { x: 60.0, y: 6.4 }, { x: 62.5, y: 6.4 }, { x: 60.0, y: 8.5 }];
         case 'ludwig_house':
         case 'house':
           return [{ x: 4.5, y: 4.5 }, { x: 5.5, y: 5.5 }, { x: 4.0, y: 6.0 }];
@@ -1125,8 +1151,9 @@
         const anchors = this.getZoneAnchors(pair.requiredZone);
         group.forEach((c, idx) => {
           if (c.isPlayer) return;
-          if (!this.isCharInZone(c, pair.requiredZone)) {
-            const anchor = anchors[idx % anchors.length];
+          if (c.furniture) this.leaveFurniture(c);
+          const anchor = anchors[idx % anchors.length];
+          if (!this.isCharInZone(c, pair.requiredZone) || Math.hypot(c.x - anchor.x, c.y - anchor.y) > 2.0) {
             if (this.world && this.world.requestNpcPath) {
               this.world.requestNpcPath(c, anchor.x, anchor.y);
             }
@@ -1148,7 +1175,8 @@
       this.activeGathering = {
         pair,
         startTime: now,
-        timeout: 45000 // 45 seconds timeout protection
+        lastRepathTime: now,
+        timeout: 90000 // 90 seconds so cross-campus walks finish cleanly without teleporting
       };
       return true;
     }

@@ -10,10 +10,10 @@
     "en": "Friend"
   },
   "avatar": "🍜",
-  "zone": "ramen_shop",
+  "zone": "university_classroom",
   "spawn": {
-    "x": 58.2,
-    "y": 19.6
+    "x": 57.5,
+    "y": 6.4
   },
   "nameColor": "#fb7185",
   "appearance": {
@@ -34,6 +34,10 @@
     }
   },
   "visitedZones": [
-    "ramen_shop"
+    "university_classroom",
+    "ramen_shop",
+    "cafe",
+    "library",
+    "plaza"
   ]
 }

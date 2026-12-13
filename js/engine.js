@@ -76,6 +76,12 @@
   const KARAOKE_MIN_Y = 33;
   const KARAOKE_MAX_Y = 42;
 
+  // Zone 12: University Lecture Classroom (East Wing Phase 3 North: x: 55..65, y: 2..10 — West Entrance at x: 55)
+  const UNI_MIN_X = 55;
+  const UNI_MAX_X = 65;
+  const UNI_MIN_Y = 2;
+  const UNI_MAX_Y = 10;
+
   // --- Axonometric Coordinate Projections ---
   function isoToScreen(gx, gy, gz = 0, ox = 0, oy = 0) {
     return {
@@ -574,6 +580,7 @@
     HOW_ARE_YOU_MIN_X, HOW_ARE_YOU_MAX_X, HOW_ARE_YOU_MIN_Y, HOW_ARE_YOU_MAX_Y,
     RAMEN_MIN_X, RAMEN_MAX_X, RAMEN_MIN_Y, RAMEN_MAX_Y,
     KARAOKE_MIN_X, KARAOKE_MAX_X, KARAOKE_MIN_Y, KARAOKE_MAX_Y,
+    UNI_MIN_X, UNI_MAX_X, UNI_MIN_Y, UNI_MAX_Y,
     isoToScreen, screenToIso,
     NavGrid,
     sortIsometricEntities,
