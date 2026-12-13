@@ -4677,12 +4677,12 @@
     }
 
     // --- Main Render Frame Loop ---
-    // True while a full-screen blurred overlay (cipher gate, modal) covers the canvas.
+    // True while a full-screen blurred modal covers the canvas.
     // Re-checked a few times per second instead of per frame.
     isCanvasCovered(now) {
       if (!this._coverCheckAt || now - this._coverCheckAt > 250) {
         this._coverCheckAt = now;
-        this._covered = !!document.querySelector('.cipher-lock-overlay:not(.unlocked), .space-modal-backdrop.open');
+        this._covered = !!document.querySelector('.space-modal-backdrop.open');
       }
       return this._covered;
     }

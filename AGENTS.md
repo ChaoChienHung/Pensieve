@@ -16,7 +16,8 @@ python3 -m http.server 8000                    # 本機預覽 http://localhost:8
 - **自包含**：`index.html` 裡的相對連結只能指向本 repo 內的檔案（`tests/test_pensieve_data.py` 守門），不得再引用 `../../../` 之類的 Ludwigia 路徑。
 - **生成物**：`data/characters.json` 是編譯快取但必須 commit（Pages 直接讀它），不得手改。
 - **色盤副本**：`assets/site/palette-tokens.css` 是 Ludwigia `assets/css/site/palette-tokens.css` 的副本；Ludwigia 新增或修改色盤時要同步複製過來。
-- **偏好不跨網域**：主題、色盤、語言與密語模式都存在 `localStorage`，GitHub Pages 與 Ludwigia 是不同網域，彼此讀不到對方的設定；這裡的預設值必須自己就能用。
+- **偏好共用同一網域**：Pensieve（`chaochienhung.github.io/Pensieve/`）與 Ludwigia（`chaochienhung.github.io/Ludwigia/`）都在 GitHub Pages 的同一個網域，主題、色盤與語言的 `localStorage` 兩邊共用；左上角返回鍵固定連回 Ludwigia 的 Portals。
+- **沒有密語鎖**：要不要讓人看到 Pensieve 由 Ludwigia 決定（密語模式開啟後 Portals 才顯示入口）；這裡進來後只請訪客取名。
 - **規格文件**：引擎與幾何見 `docs/isometric-world-spec.md`，地圖分區見 `docs/world-map-spec.md`，效能見 `docs/performance-spec.md`。
 
 ## 不可退化契約

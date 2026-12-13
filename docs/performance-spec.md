@@ -9,7 +9,7 @@ Pensieve 是常駐動畫頁面。之後加入更多建築與角色時，每幀�
 - **一律做視口裁剪**：主迴圈每幀算一次 `world.viewRect`（縮放前的螢幕座標），地形、地面貼花（TikTok 標誌、心靈星球、籃球場線）、浮島崖壁與雲海、靜態實體、粒子都用它裁剪。靜態實體以 footprint 的投影外框判斷可見，不再用中點判斷，避免長牆端點在畫面內卻整面消失。新增大型貼花或沿地圖周邊繪製的效果時，必須先檢查 `isGroundRectVisible()` 或 `viewRect`。
 - **每幀不得無條件寫 DOM**：HUD 文字一律經 `setTextIfChanged()` / `setHtmlIfChanged()` 寫入；CSS 變數（例如 abyss halo）只在數值改變時才寫。每幀 `innerHTML` 或 `style.setProperty` 會讓瀏覽器每幀重算樣式與版面。
 - **Backing-store DPR 上限**：桌面最多 2×，觸控裝置最多 1.75×。手機回報的 3× DPR 會讓每次 fill 多處理 2.25 倍像素，但這種插畫風格看不出差別。所有座標仍以 CSS px 計算，點擊逆投影不受影響。
-- **被遮住時降頻**：通關密語遮罩或 modal 的全螢幕模糊背景蓋住 canvas 時，主迴圈降到約 20 fps（每 250 ms 檢查一次遮罩狀態）。
+- **被遮住時降頻**：modal 的全螢幕模糊背景蓋住 canvas 時，主迴圈降到約 20 fps（每 250 ms 檢查一次遮罩狀態）。
 - **`prefers-reduced-motion`**：不繪製純裝飾的漂浮花瓣粒子與深淵飄雪。
 - **觸控裝置不在 HUD 上做即時 backdrop blur**：在 `@media (pointer: coarse)` 下，玻璃面板改用 `--space-surface-solid` 的實色表面。底色仍來自 theme / palette token，不另外維護色碼（色盤聯動契約不變）。
 

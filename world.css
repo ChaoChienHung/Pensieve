@@ -583,8 +583,38 @@ body.space-body {
 }
 
 .btn-primary-action:hover {
-  filter: brightness(1.12);
-  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+
+/* Entrance: a plain card, no icon or gradient; it only asks for a name */
+.entrance-modal {
+  max-width: 420px;
+  padding: 28px;
+}
+.entrance-title {
+  margin: 0 0 10px;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--space-text-primary);
+}
+.entrance-text {
+  margin: 0 0 20px;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--space-text-secondary);
+}
+.entrance-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.entrance-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--space-text-primary);
+}
+.entrance-form .name-form-input {
+  margin: 0 0 6px;
 }
 
 .citation-box {
@@ -633,120 +663,6 @@ body.space-body {
   .dialogue-key-hint {
     display: none;
   }
-}
-
-/* --- Cipher Easter Egg Secret Lock Overlay --- */
-.cipher-lock-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(15, 23, 42, 0.88);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  transition: opacity 0.6s ease, visibility 0.6s ease;
-}
-
-.cipher-lock-overlay.unlocked {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-
-.cipher-lock-card {
-  max-width: 420px;
-  width: 90%;
-  padding: 32px 28px;
-  border-radius: 24px;
-  background: rgba(30, 41, 59, 0.75);
-  border: 1px solid rgba(244, 114, 182, 0.35);
-  box-shadow: 0 16px 45px rgba(0, 0, 0, 0.5), 0 0 35px rgba(236, 72, 153, 0.25);
-  text-align: center;
-  color: #f8fafc;
-}
-
-.cipher-lock-icon {
-  width: 58px;
-  height: 58px;
-  margin: 0 auto 16px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #ec4899, #8b5cf6);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 24px;
-  color: #fff;
-  box-shadow: 0 0 20px rgba(236, 72, 153, 0.4);
-}
-
-.cipher-lock-card h2 {
-  font-size: 1.35rem;
-  font-weight: 700;
-  margin-bottom: 8px;
-  background: linear-gradient(135deg, #fbcfe8, #f472b6, #c084fc);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.cipher-lock-desc {
-  font-size: 0.9rem;
-  color: #cbd5e1;
-  line-height: 1.5;
-  margin-bottom: 20px;
-}
-
-.cipher-lock-form {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-
-.cipher-lock-form input {
-  flex: 1;
-  padding: 10px 14px;
-  border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  background: rgba(15, 23, 42, 0.6);
-  color: #fff;
-  font-size: 0.95rem;
-  outline: none;
-  transition: border-color 0.2s, box-shadow 0.2s;
-}
-
-.cipher-lock-form input:focus {
-  border-color: #ec4899;
-  box-shadow: 0 0 12px rgba(236, 72, 153, 0.35);
-}
-
-.cipher-lock-btn {
-  padding: 10px 18px;
-  border-radius: 12px;
-  border: none;
-  background: linear-gradient(135deg, #ec4899, #8b5cf6);
-  color: #fff;
-  font-weight: 600;
-  font-size: 0.9rem;
-  cursor: pointer;
-  transition: transform 0.15s, opacity 0.15s;
-}
-
-.cipher-lock-btn:hover {
-  opacity: 0.92;
-  transform: translateY(-1px);
-}
-
-.cipher-lock-error {
-  min-height: 20px;
-  font-size: 0.82rem;
-  color: #f87171;
-  margin-bottom: 6px;
-}
-
-.cipher-lock-hint {
-  font-size: 0.78rem;
-  color: #94a3b8;
 }
 
 /* ============================================================

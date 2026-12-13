@@ -39,26 +39,6 @@
 </head>
 <body class="space-body">
 
-  <!-- Cipher Easter Egg Secret Lock Overlay -->
-  <div id="cipher-lock-overlay" class="cipher-lock-overlay">
-    <div class="cipher-lock-card">
-      <div class="cipher-lock-icon">
-        <i class="fa-solid fa-wand-magic-sparkles"></i>
-      </div>
-      <h2>Pensieve · 儲思盆</h2>
-      <p class="cipher-lock-desc">
-        這是一座由彩蛋密語守護的儲思盆，安放著記憶與生活片段。<br>
-        請鍵入通關密語以解鎖次元大門：
-      </p>
-      <form id="cipher-lock-form" class="cipher-lock-form">
-        <input type="text" id="cipher-lock-input" placeholder="鍵入名字以解鎖..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
-        <button type="submit" class="cipher-lock-btn"><i class="fa-solid fa-key"></i> 解鎖</button>
-      </form>
-      <div id="cipher-lock-error" class="cipher-lock-error"></div>
-      <div class="cipher-lock-hint">提示：輸入站長的名（你早已熟知於心）</div>
-    </div>
-  </div>
-
   <!-- Fullscreen Interactive Canvas Viewport -->
   <div class="space-viewport">
     <canvas id="space-canvas"></canvas>
@@ -67,7 +47,7 @@
   <!-- Top Navigation & Controls HUD -->
   <div class="hud-layer hud-topbar">
     <div class="hud-glass-panel">
-      <a href="https://github.com/ChaoChienHung/Ludwigia" class="hud-brand" id="hud-back-link" title="返回 Portals 傳送門大廳">
+      <a href="https://chaochienhung.github.io/Ludwigia/portals/index.html" class="hud-brand" title="返回 Ludwigia 的 Portals 傳送門大廳">
         <i class="fa-solid fa-arrow-left"></i>
         <span class="brand-text">Portals</span>
       </a>
@@ -220,27 +200,16 @@
     </div>
   </div>
 
-  <!-- WELCOME POPUP: Visitor Name Selection -->
+  <!-- Entrance: the only step before walking in is choosing what you are called -->
   <div class="space-modal-backdrop" id="modal-welcome-name">
-    <div class="space-modal">
-      <div class="space-modal-header">
-        <div class="space-modal-title">
-          <i class="fa-solid fa-house-chimney-user text-accent"></i>
-          <span>歡迎走進 Ludwig 的儲思盆（Pensieve）！</span>
-        </div>
-      </div>
-      <div class="space-modal-body">
-        <p>這裡安放著跨越不同人生階段的記憶與生活片段——Ludwig 的家、男11 211 寢室、三民高中教室、AI 研究室、藏書閣與職場日常，你可以自由漫步並與大家交談。</p>
-        <p style="margin-top: 10px; font-weight: 600;">請告訴我們該怎麼稱呼你？</p>
-
-        <form id="form-set-name">
-          <input type="text" id="visitor-name-input" class="name-form-input" placeholder="例如：Traveler、訪客或你的名字" maxlength="16" autofocus required>
-          <button type="submit" class="btn-primary-action">
-            <i class="fa-solid fa-person-walking-arrow-right"></i>
-            <span>步入儲思盆開始探索</span>
-          </button>
-        </form>
-      </div>
+    <div class="space-modal entrance-modal" role="dialog" aria-modal="true" aria-labelledby="entrance-title">
+      <h2 class="entrance-title" id="entrance-title">儲思盆</h2>
+      <p class="entrance-text">這裡收著 Ludwig 不同時期的地方和人：家、宿舍、高中教室、研究室、圖書館和公司。可以四處走走，和遇到的人聊聊。</p>
+      <form id="form-set-name" class="entrance-form">
+        <label class="entrance-label" for="visitor-name-input">大家要怎麼稱呼你？</label>
+        <input type="text" id="visitor-name-input" class="name-form-input" placeholder="你的名字" maxlength="16" autocomplete="nickname" required>
+        <button type="submit" class="btn-primary-action">進去</button>
+      </form>
     </div>
   </div>
 
@@ -439,90 +408,6 @@
         applyLanguage(next);
         window.dispatchEvent(new CustomEvent('ludwig-language-changed', { detail: { lang: next } }));
       });
-
-      // Back link: Pensieve is its own site now, so return to whatever page opened it
-      // (normally the Ludwigia Portals hall); with no history, follow the href.
-      document.getElementById('hud-back-link')?.addEventListener('click', (e) => {
-        if (document.referrer && window.history.length > 1) {
-          e.preventDefault();
-          window.history.back();
-        }
-      });
-
-      // Cipher Mode Easter Egg Gate
-      (() => {
-        const checkUnlocked = () => {
-          try {
-            return sessionStorage.getItem('ludwig_cipher_mode_v1') === '1' ||
-                   localStorage.getItem('ludwig_cipher_mode_v1') === '1';
-          } catch (e) {
-            return false;
-          }
-        };
-
-        const overlay = document.getElementById('cipher-lock-overlay');
-        if (!overlay) return;
-        if (checkUnlocked()) {
-          overlay.classList.add('unlocked');
-          return;
-        }
-        const form = document.getElementById('cipher-lock-form');
-        const input = document.getElementById('cipher-lock-input');
-        const errEl = document.getElementById('cipher-lock-error');
-
-        const unlock = () => {
-          try {
-            sessionStorage.setItem('ludwig_cipher_mode_v1', '1');
-            localStorage.setItem('ludwig_cipher_mode_v1', '1');
-          } catch (e) {}
-          overlay.classList.add('unlocked');
-        };
-
-        const isMatch = (val) => {
-          const v = String(val || '').trim().toLowerCase();
-          return v === 'ludwig' || v === '趙健宏' || v === '健宏';
-        };
-
-        if (input) {
-          input.addEventListener('input', () => {
-            if (isMatch(input.value)) {
-              unlock();
-            }
-          });
-        }
-
-        if (form) {
-          form.addEventListener('submit', (e) => {
-            e.preventDefault();
-            if (isMatch(input?.value)) {
-              unlock();
-            } else {
-              if (errEl) errEl.textContent = '密語不正確，請再試一次。';
-            }
-          });
-        }
-
-        // Background key listener for "ludwig" (case-insensitive + IME code fallback)
-        let buffer = '';
-        window.addEventListener('keydown', (e) => {
-          if (overlay.classList.contains('unlocked')) return;
-          if (e.target === input) return;
-          if (e.ctrlKey || e.metaKey || e.altKey) return;
-
-          let char = '';
-          if (e.key && e.key.length === 1 && /[a-z]/i.test(e.key)) {
-            char = e.key.toLowerCase();
-          } else if (e.code && /^Key[A-Z]$/i.test(e.code)) {
-            char = e.code.slice(3).toLowerCase();
-          }
-          if (char) {
-            buffer = (buffer + char).slice(-6);
-            if (buffer === 'ludwig') {
-              unlock();
-            }
-          }
-        });
-      })();
 
       const applyThemePalette = window.LudwigWorldAppearance.apply;
 
