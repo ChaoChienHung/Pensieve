@@ -94,7 +94,7 @@
   </div>
 
   <!-- Isometric HUD Compass Widget -->
-  <div class="hud-layer hud-compass-wrapper" id="hud-compass" title="全景等軸測指南針 (Isometric Compass)">
+  <div class="hud-layer hud-compass-wrapper" id="hud-compass" title="全景等軸測指南針">
     <div class="hud-glass-panel hud-compass-panel">
       <div class="compass-header">
         <i class="fa-solid fa-compass text-accent"></i>
@@ -133,10 +133,10 @@
         <circle cx="40" cy="40" r="1.5" class="compass-pivot-dot" />
 
         <!-- Cardinal Labels -->
-        <text x="68" y="24" class="compass-label label-n" id="compass-lbl-n">北 N</text>
-        <text x="68" y="58" class="compass-label label-e" id="compass-lbl-e">東 E</text>
-        <text x="12" y="58" class="compass-label label-s" id="compass-lbl-s">南 S</text>
-        <text x="12" y="24" class="compass-label label-w" id="compass-lbl-w">西 W</text>
+        <text x="68" y="24" class="compass-label label-n" id="compass-lbl-n">北</text>
+        <text x="68" y="58" class="compass-label label-e" id="compass-lbl-e">東</text>
+        <text x="12" y="58" class="compass-label label-s" id="compass-lbl-s">南</text>
+        <text x="12" y="24" class="compass-label label-w" id="compass-lbl-w">西</text>
       </svg>
       <div class="compass-coords" id="compass-coords">X: 0 · Y: 0</div>
     </div>
@@ -219,7 +219,7 @@
       <div class="space-modal-header">
         <div class="space-modal-title">
           <i class="fa-solid fa-book-bookmark text-accent"></i>
-          <span>關於儲思盆與開源致謝（About Pensieve & Credits）</span>
+          <span id="citation-modal-title">關於儲思盆與開源致謝</span>
         </div>
         <button type="button" class="space-modal-close" aria-label="Close">
           <i class="fa-solid fa-xmark"></i>
@@ -350,6 +350,10 @@
         if (citationLabel) {
           citationLabel.textContent = normalized === 'en' ? 'Credits' : '致謝';
         }
+        const citationModalTitle = document.getElementById('citation-modal-title');
+        if (citationModalTitle) {
+          citationModalTitle.textContent = normalized === 'en' ? 'About Pensieve & Credits' : '關於儲思盆與開源致謝';
+        }
 
         const promptText = document.getElementById('proximity-prompt-text');
         if (promptText) {
@@ -386,16 +390,18 @@
             : '<span class="key-badge">點擊地面</span> 尋路';
         }
 
+        const hudCompass = document.getElementById('hud-compass');
+        if (hudCompass) hudCompass.title = normalized === 'en' ? 'Isometric Compass' : '全景等軸測指南針';
         const compassTitle = document.getElementById('compass-title');
         if (compassTitle) compassTitle.textContent = normalized === 'en' ? 'Compass' : '指南針';
         const lblN = document.getElementById('compass-lbl-n');
         const lblE = document.getElementById('compass-lbl-e');
         const lblS = document.getElementById('compass-lbl-s');
         const lblW = document.getElementById('compass-lbl-w');
-        if (lblN) lblN.textContent = normalized === 'en' ? 'N' : '北 N';
-        if (lblE) lblE.textContent = normalized === 'en' ? 'E' : '東 E';
-        if (lblS) lblS.textContent = normalized === 'en' ? 'S' : '南 S';
-        if (lblW) lblW.textContent = normalized === 'en' ? 'W' : '西 W';
+        if (lblN) lblN.textContent = normalized === 'en' ? 'N' : '北';
+        if (lblE) lblE.textContent = normalized === 'en' ? 'E' : '東';
+        if (lblS) lblS.textContent = normalized === 'en' ? 'S' : '南';
+        if (lblW) lblW.textContent = normalized === 'en' ? 'W' : '西';
       };
 
       const initialLang = localStorage.getItem('site_lang_v1') || 'zh-TW';

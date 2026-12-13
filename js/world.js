@@ -973,7 +973,8 @@
       const prevZone = this.currentZone || 'plaza';
       let currentZone = 'plaza';
       let isInsideAnyHouse = false;
-      let statusMessage = "Courtyard Plaza • 綠意花園與社交廣場";
+      const isEn = (this.lang === 'en');
+      let statusMessage = isEn ? "Courtyard Plaza · Garden & Social Square" : "中庭廣場 · 綠意花園與社交廣場";
 
       // Helper function to check rectangular zone with hysteresis
       const checkZone = (zoneId, minX, maxX, minY, maxY) => {
@@ -989,81 +990,81 @@
       if (checkZone('ludwig_house', 0, 9.8, 0, 9.8)) {
         currentZone = 'ludwig_house';
         isInsideAnyHouse = true;
-        statusMessage = "Ludwig's Home • 溫馨客廳與起居室";
+        statusMessage = isEn ? "Ludwig's Home · Living Room & Study" : "Ludwig 家宅 · 溫馨客廳與起居室";
       } else if (checkZone('garden_terrace', 0, 9.8, 10.0, 16.8)) {
         currentZone = 'garden_terrace';
         isInsideAnyHouse = false;
-        statusMessage = "Garden Terrace • 露天花園與石雕棋盤";
+        statusMessage = isEn ? "Garden Terrace · Open-Air Patio & Xiangqi" : "花園露台 · 露天花園與石雕棋盤";
       } else if (checkZone('dorm_211', 0, 9.8, 17.0, 26.8)) {
         currentZone = 'dorm_211';
         isInsideAnyHouse = true;
-        statusMessage = "男11 211 宿舍 • 青春熱血的大學生活";
+        statusMessage = isEn ? "Dorm 11 Room 211 · College Memories" : "男11 211 宿舍 · 青春熱血的大學生活";
       } else if (checkZone('ai_studio', 18.0, 27.8, 0, 9.8)) {
         currentZone = 'ai_studio';
         isInsideAnyHouse = true;
-        statusMessage = "AI Studio • Ludwigia 智慧研究室";
+        statusMessage = isEn ? "AI Studio · Research Lab" : "AI 研究工作室 · 智慧研究室";
       } else if (checkZone('library', 18.0, 27.8, 17.0, 26.8)) {
         currentZone = 'library';
         isInsideAnyHouse = true;
-        statusMessage = "Central Library • 知識藏書閣與典雅閱覽室";
+        statusMessage = isEn ? "Central Library · Grand Reading Hall" : "總圖書館 · 知識藏書閣與典雅閱覽室";
       } else if (checkZone('sanmin_school', 0, 9.8, 33.0, 42.8)) {
         currentZone = 'sanmin_school';
         isInsideAnyHouse = true;
-        statusMessage = "Sanmin High School • 青春回憶與三民高中教室";
+        statusMessage = isEn ? "Sanmin High School · Senior Classroom" : "三民高中 · 青春回憶與高三教室";
       } else if (checkZone('douyin_office', 18.0, 27.8, 33.0, 42.8)) {
         currentZone = 'douyin_office';
         isInsideAnyHouse = true;
-        statusMessage = "Douyin Office • 抖音演算法研發辦公室";
+        statusMessage = isEn ? "Douyin Office · Algorithm R&D Center" : "抖音辦公室 · 演算法研發中心";
       } else if (checkZone('basketball_court', 38.0, 49.0, 33.8, 43.1)) {
         currentZone = 'basketball_court';
         isInsideAnyHouse = false;
-        statusMessage = "Campus Basketball Court • 青春熱血的陽光運動場 🏀";
+        statusMessage = isEn ? "Campus Basketball Court · Sunny Pickup Games 🏀" : "校園籃球場 · 青春熱血的陽光運動場 🏀";
       } else if (checkZone('night_market', 29.8, 36.8, 33.0, 44.5)) {
         currentZone = 'night_market';
         isInsideAnyHouse = false;
-        statusMessage = "中央宵夜街 • NCU Midnight Snack Street 🏮";
+        statusMessage = isEn ? "NCU Midnight Snack Street · Late-Night Eats 🏮" : "中央宵夜街 · 深夜美食與夜市攤販 🏮";
       } else if (checkZone('cafe', 36.0, 42.8, 2.0, 8.0)) {
         currentZone = 'cafe';
         isInsideAnyHouse = true;
-        statusMessage = "Ludwigia Cafe • 溫馨文青的室內精品咖啡館 ☕";
+        statusMessage = isEn ? "Indoor Cafe · Cozy Specialty Coffee ☕" : "獨立咖啡廳 · 溫馨文青的室內精品咖啡館 ☕";
       } else if (checkZone('how_are_you', 36.0, 45.8, 15.0, 24.0)) {
         currentZone = 'how_are_you';
         isInsideAnyHouse = true;
-        statusMessage = "你今天過得好嗎 • 溫暖傾聽心靈小屋 💖";
+        statusMessage = isEn ? "How Are You Doing Today · Listening Sanctuary 💖" : "你今天過得好嗎 · 溫暖傾聽心靈小屋 💖";
       } else if (checkZone('ramen_shop', 55.0, 64.0, 15.0, 23.0)) {
         currentZone = 'ramen_shop';
         isInsideAnyHouse = true;
-        statusMessage = "Midnight Ramen • 深夜日式拉麵屋 🍜";
+        statusMessage = isEn ? "Midnight Ramen · Late-Night Ramen Bar 🍜" : "深夜日式拉麵屋 · 暖心拉麵吧台 🍜";
       } else if (checkZone('karaoke', 55.0, 65.0, 33.0, 42.0)) {
         currentZone = 'karaoke';
         isInsideAnyHouse = true;
-        statusMessage = "Starlight Karaoke • 星光包廂 KTV 🎤";
+        statusMessage = isEn ? "Starlight Karaoke · Private KTV Lounge 🎤" : "星光包廂 KTV · 霓虹歡唱空間 🎤";
       } else if (checkZone('university_classroom', 55.0, 65.0, 2.0, 10.0)) {
         currentZone = 'university_classroom';
         isInsideAnyHouse = true;
-        statusMessage = "University Lecture Hall • 大學專題教室 🎓";
+        statusMessage = isEn ? "University Lecture Hall · Seminar Classroom 🎓" : "大學專題教室 · 研討與課堂空間 🎓";
       } else if (checkZone('cyber_cafe', 8.8, 19.0, 48.8, 57.0)) {
         currentZone = 'cyber_cafe';
         isInsideAnyHouse = true;
-        statusMessage = "Gaming Portal • 電玩傳送門 ⚡🕹️";
+        statusMessage = isEn ? "Gaming Portal · Esports LAN Lounge ⚡🕹️" : "電玩傳送門 · 電競網咖對戰室 ⚡🕹️";
       } else if (checkZone('howling_abyss', 11.0, 17.0, 57.0, 93.0)) {
         currentZone = 'howling_abyss';
         isInsideAnyHouse = false;
-        statusMessage = "The Howling Abyss • 冰封咆哮深淵長橋 ❄️";
+        statusMessage = isEn ? "The Howling Abyss · Frozen ARAM Bridge ❄️" : "咆哮深淵 · 冰封長橋與極地風景 ❄️";
       } else if (checkZone('minecraft_sanctuary', 6.0, 22.0, 93.0, 111.0)) {
         currentZone = 'minecraft_sanctuary';
         isInsideAnyHouse = playerInMinecraftCabin;
-        statusMessage = playerInMinecraftCabin ? "Minecraft Cabin • 溫馨橡木小屋與大紅床 🛏️" : "Minecraft Sanctuary • 麥塊方塊生息之地 🟩";
+        statusMessage = playerInMinecraftCabin
+          ? (isEn ? "Minecraft Cabin · Cozy Oak Cabin & Red Bed 🛏️" : "麥塊橡木小屋 · 溫馨原木屋與大紅床 🛏️")
+          : (isEn ? "Minecraft Sanctuary · Blocky Frontier 🟩" : "麥塊生息地 · 方塊世界與農田 🟩");
       } else if (checkZone('pokemon_center', 34.0, 42.0, 94.0, 98.5)) {
         currentZone = 'pokemon_center';
         isInsideAnyHouse = true;
-        const isEn = (window.LudwigiaI18n?.currentLang === 'en');
-        statusMessage = isEn ? "Pokémon Center • Rest and heal your Pokémon! 🏥⚡" : "寶可夢中心 • 歡迎來到寶可夢中心！要讓寶可夢休息一下嗎？💖🏥";
+        statusMessage = isEn ? "Pokémon Center · Rest and heal your Pokémon! 🏥⚡" : "寶可夢中心 · 要讓寶可夢休息一下嗎？💖🏥";
       } else if (checkZone('pokemon_sanctuary', 25.0, 50.0, 93.0, 111.0)) {
         currentZone = 'pokemon_sanctuary';
         isInsideAnyHouse = false;
-        const isEn = (window.LudwigiaI18n?.currentLang === 'en');
-        statusMessage = isEn ? "Pokémon Sanctuary • Poké Ball Plaza & Wild Friends ⚡🔴" : "寶可夢生態區 • 寶貝球紀念廣場與寶可夢夥伴 ⚡🔴";
+        statusMessage = isEn ? "Pokémon Sanctuary · Poké Ball Plaza & Wild Friends ⚡🔴" : "寶可夢生態區 · 寶貝球紀念廣場與寶可夢夥伴 ⚡🔴";
       }
 
       this.currentZone = currentZone;
@@ -1253,7 +1254,7 @@
       }
 
       if (playerNearDouyin && this.douyinGateMessage) {
-        statusMessage = `Douyin Office • ${this.douyinGateMessage}`;
+        statusMessage = isEn ? `Douyin Office · ${this.douyinGateMessage}` : `抖音辦公室 · ${this.douyinGateMessage}`;
       }
 
       // Status text
