@@ -33,8 +33,8 @@
   - **Acceptance:** 新增對應中英雙語對話至 `data/interactions/`，經 `python3 tools/build_pensieve_data.py` 重新編譯並通過 `unittest`。
 
 - [ ] [P2] 設計拉麵店專屬互動 Event
-  - **Context:** 深夜日式拉麵屋（`ramen_shop`）為公共區域，目前 `ruby` 與 `ludwig` 已設定會前往吃麵。
-  - **Decision needed:** 設計 Ruby 與 Ludwig 在拉麵店吃拉麵、點餐或聊天的專屬雙語互動台詞（`requiredZone: "ramen_shop"`）。
+  - **Context:** 深夜日式拉麵屋（`ramen_shop`）為公共區域，目前 `ruby`、`clark` 與 `ludwig` 已設定會前往吃麵。
+  - **Decision needed:** 設計兩組拉麵店專屬雙語互動台詞（`requiredZone: "ramen_shop"`）：一組為 Ruby 與 Ludwig，另一組為 Clark 與 Ludwig。
   - **Acceptance:** 新增對應中英雙語對話至 `data/interactions/`，經 `python3 tools/build_pensieve_data.py` 重新編譯並通過 `unittest`。
 
 - [ ] [P2] 補寫字節跳動研發中心同事互動對話

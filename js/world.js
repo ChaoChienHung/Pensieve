@@ -407,13 +407,13 @@
       this.nav.setBlock(62.8, 36.2, 1.2, 4.2, true);   // East Velvet Sofa Wing
       this.nav.setBlock(58.2, 39.8, 4.6, 1.0, true);   // South Velvet Sofa Wing (keeps y=39 open for karaoke_sofa approach)
 
-      // 15. University Lecture Classroom Obstacles (大學專題教室 x: 55..65, y: 2..10 — West Entrance at x: 55, y: 4.8..6.8)
+      // 15. National Central University Classroom Obstacles (中央大學教室 x: 55..65, y: 2..10 — West Entrance at x: 55, y: 4.8..6.8)
       this.nav.setBlock(55.0, 2.0, 10.5, 0.8, true);   // North Wall (blocks row 2 from x=55 to 65)
       this.nav.setBlock(65.0, 2.0, 0.8, 8.5, true);    // East Wall (blocks column 65 from y=2 to 10)
       this.nav.setBlock(55.0, 10.0, 10.5, 0.8, true);  // South Wall (blocks row 10 from x=55 to 65)
       this.nav.setBlock(55.0, 2.0, 0.8, 2.8, true);    // West Wall Top (blocks x=55, y=2..4)
       this.nav.setBlock(55.0, 6.8, 0.8, 3.7, true);    // West Wall Bottom (blocks x=55, y=7..10; keeps doorway y=5..6 open)
-      this.nav.setBlock(59.0, 3.1, 2.2, 0.7, true);    // Professor Lecture Podium
+      this.nav.setBlock(56.6, 3.1, 1.6, 0.7, true);    // Left-Front Black Lecture Podium
       this.nav.setBlock(56.8, 5.2, 2.4, 0.7, true);    // West Lecture Desk Row 1
       this.nav.setBlock(56.8, 7.2, 2.4, 0.7, true);    // West Lecture Desk Row 2
       this.nav.setBlock(61.2, 5.2, 2.4, 0.7, true);    // East Lecture Desk Row 1
@@ -1042,7 +1042,7 @@
       } else if (checkZone('university_classroom', 55.0, 65.0, 2.0, 10.0)) {
         currentZone = 'university_classroom';
         isInsideAnyHouse = true;
-        statusMessage = isEn ? "University Lecture Hall · Seminar Classroom 🎓" : "大學專題教室 · 研討與課堂空間 🎓";
+        statusMessage = isEn ? "National Central University · Lecture Classroom 🎓" : "中央大學 · 專題講堂教室 🎓";
       } else if (checkZone('cyber_cafe', 8.8, 19.0, 48.8, 57.0)) {
         currentZone = 'cyber_cafe';
         isInsideAnyHouse = true;
@@ -1712,7 +1712,7 @@
                 { x: 14.0, y: 95.0 }, // Welcome Signboard
                 { x: 12.0, y: 99.0 }, // Oak Cabin Living Room
                 { x: 11.5, y: 101.5 }, // Near Minecraft Red Bed
-                { x: 19.5, y: 99.0 }, // Farmland Crops
+                { x: 19.5, y: 107.0 }, // Farmland Crops
                 { x: 10.0, y: 106.0 }, // Under Giant Oak Tree
                 { x: 13.0, y: 106.0 }  // Back Campfire & Sheep
               ];
@@ -1936,8 +1936,8 @@
       const isAbyssBridge = (x >= 11 && x <= 17 && y >= 57 && y <= 92);
       const isMinecraft = (x >= 6 && x <= 22 && y >= 93 && y <= 111);
       const isMinecraftCabinFloor = (x >= 9 && x <= 14 && y >= 97 && y <= 102);
-      const isMinecraftWater = (x === 18 && y === 99);
-      const isMinecraftFarmland = (x >= 17 && x <= 19 && y >= 98 && y <= 100 && !isMinecraftWater);
+      const isMinecraftWater = (x === 18 && y === 107);
+      const isMinecraftFarmland = (x >= 17 && x <= 19 && y >= 106 && y <= 108 && !isMinecraftWater);
       const isPokeBridge = (x >= 22 && x <= 26 && y >= 99 && y <= 101);
       const isPokemon = (x >= 26 && x <= 49 && y >= 93 && y <= 111);
       const isPokeCenterFloor = (x >= 34 && x <= 41 && y >= 94 && y <= 98);
@@ -2099,8 +2099,8 @@
         // Starlight Karaoke Lounge — Plush Dark Indigo Acoustic Carpet
         color = (x + y) % 2 === 0 ? '#1e1b4b' : '#272058';
       } else if (isUni) {
-        // University Lecture Classroom — Bright Warm Maple Wood Flooring
-        color = (x + y) % 2 === 0 ? '#e7d7c1' : '#dcc7ad';
+        // National Central University Classroom — Deep Maroon Acoustic Carpet
+        color = (x + y) % 2 === 0 ? '#6b1d2f' : '#5c1828';
       } else if (isCyber) {
         // Cyber LAN Lounge — High-Tech Carbon Soundproof Carpet
         color = (x + y) % 2 === 0 ? '#0b0f19' : '#020617';
@@ -4533,24 +4533,21 @@
         draw: () => {
           this.ctx.save();
           this.models.drawBox(this.ctx, 55.0, 15.0, 0, 9.2, 0.25, 2.7, '#78350f', '#5c280b', '#3f1a06', this.ox, this.oy);
-          // Sheared X-axis Wooden Menu Board (豚骨拉麵 • 味噌 • 叉燒飯)
+          // Sheared X-axis Wooden Menu Plaque (拉麵 / RAMEN)
           const mp = isoToScreen(59.8, 15.28, 1.85, this.ox, this.oy);
           this.ctx.save();
           this.ctx.translate(mp.x, mp.y);
           this.ctx.transform(1, 0.5, 0, 1, 0, 0);
           this.ctx.fillStyle = '#fef3c7';
-          this.ctx.fillRect(-52, -13, 104, 26);
+          this.ctx.fillRect(-24, -11, 48, 22);
           this.ctx.strokeStyle = '#92400e';
           this.ctx.lineWidth = 1.6;
-          this.ctx.strokeRect(-52, -13, 104, 26);
+          this.ctx.strokeRect(-24, -11, 48, 22);
           this.ctx.fillStyle = '#78350f';
-          this.ctx.font = 'bold 8.5px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", sans-serif';
+          this.ctx.font = 'bold 11px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", sans-serif';
           this.ctx.textAlign = 'center';
           this.ctx.textBaseline = 'middle';
-          this.ctx.fillText('豚骨拉麵 • 味噌 • 叉燒飯', 0, -3);
-          this.ctx.fillStyle = '#b45309';
-          this.ctx.font = '6.5px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-          this.ctx.fillText('TONKOTSU · MISO · CHASHU', 0, 7);
+          this.ctx.fillText(this.lang === 'en' ? 'RAMEN' : '拉麵', 0, 0.5);
           this.ctx.restore();
           this.ctx.restore();
         }
@@ -4957,32 +4954,75 @@
         }
       });
 
-      // === 12D. UNIVERSITY LECTURE CLASSROOM (大學專題教室 x: 55..65, y: 2..10 — West Entrance at x: 55) ===
-      // North Wall (y = 2, x: 55..65) with X-axis Sheared Whiteboard & Projector Screen
+      // === 12D. NATIONAL CENTRAL UNIVERSITY CLASSROOM (中央大學教室 x: 55..65, y: 2..10 — West Entrance at x: 55) ===
+      // North Wall (y = 2, x: 55..65) with Twin Whiteboards, Pull-down NCU Screen & Speakers
       list.push({
         xMin: 54.9, xMax: 65.1, yMin: 2.0, yMax: 2.3,
         draw: () => {
           this.ctx.save();
-          this.models.drawBox(this.ctx, 55.0, 2.0, 0, 10.2, 0.25, 2.7, '#f8fafc', '#e2e8f0', '#cbd5e1', this.ox, this.oy);
-          // Sheared X-axis Whiteboard & Lecture Banner
-          const wb = isoToScreen(60.1, 2.28, 1.55, this.ox, this.oy);
-          this.ctx.save();
-          this.ctx.translate(wb.x, wb.y);
-          this.ctx.transform(1, 0.5, 0, 1, 0, 0);
-          this.ctx.fillStyle = '#ffffff';
-          this.ctx.fillRect(-62, -19, 124, 38);
-          this.ctx.strokeStyle = '#64748b';
-          this.ctx.lineWidth = 1.6;
-          this.ctx.strokeRect(-62, -19, 124, 38);
-          this.ctx.fillStyle = '#0f172a';
-          this.ctx.font = 'bold 8.5px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", sans-serif';
-          this.ctx.textAlign = 'center';
-          this.ctx.textBaseline = 'middle';
-          this.ctx.fillText('大學專題教室 · LECTURE HALL', 0, -5);
-          this.ctx.fillStyle = '#0284c7';
-          this.ctx.font = '7px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-          this.ctx.fillText('CS / AI · SEMINAR & PROJECT', 0, 8);
-          this.ctx.restore();
+          this.models.drawBox(this.ctx, 55.0, 2.0, 0, 10.2, 0.25, 2.7, '#f1f5f9', '#e5e7eb', '#cbd5e1', this.ox, this.oy);
+
+          const drawNorthPanel = (gx, gz, drawFn) => {
+            const p = isoToScreen(gx, 2.28, gz, this.ox, this.oy);
+            this.ctx.save();
+            this.ctx.translate(p.x, p.y);
+            this.ctx.transform(1, 0.5, 0, 1, 0, 0);
+            drawFn();
+            this.ctx.restore();
+          };
+
+          // Left & Right Whiteboards flanking the projection screen
+          drawNorthPanel(57.3, 1.45, () => {
+            this.ctx.fillStyle = '#f8fafc';
+            this.ctx.fillRect(-25, -14, 50, 28);
+            this.ctx.strokeStyle = '#94a3b8';
+            this.ctx.lineWidth = 1.4;
+            this.ctx.strokeRect(-25, -14, 50, 28);
+          });
+          drawNorthPanel(63.3, 1.45, () => {
+            this.ctx.fillStyle = '#f8fafc';
+            this.ctx.fillRect(-24, -14, 48, 28);
+            this.ctx.strokeStyle = '#94a3b8';
+            this.ctx.lineWidth = 1.4;
+            this.ctx.strokeRect(-24, -14, 48, 28);
+          });
+
+          // Twin Black Wall-Mounted Speakers above screen flanks
+          [58.5, 62.2].forEach(sx => {
+            drawNorthPanel(sx, 2.20, () => {
+              this.ctx.fillStyle = '#1e293b';
+              this.ctx.fillRect(-7, -5, 14, 10);
+              this.ctx.strokeStyle = '#0f172a';
+              this.ctx.lineWidth = 1;
+              this.ctx.strokeRect(-7, -5, 14, 10);
+            });
+          });
+
+          // Center Pull-Down Projection Screen (NCU Slide Theme)
+          drawNorthPanel(60.4, 1.50, () => {
+            // Pull-down housing bar
+            this.ctx.fillStyle = '#0f172a';
+            this.ctx.fillRect(-43, -25, 86, 4);
+            // Screen surface
+            this.ctx.fillStyle = '#f8fafc';
+            this.ctx.fillRect(-42, -21, 84, 43);
+            // Warm amber slide header band (inspired by NCU EMI slide layout)
+            this.ctx.fillStyle = '#fde68a';
+            this.ctx.fillRect(-42, -21, 84, 12);
+            this.ctx.strokeStyle = '#1e293b';
+            this.ctx.lineWidth = 1.5;
+            this.ctx.strokeRect(-42, -21, 84, 43);
+
+            this.ctx.textAlign = 'center';
+            this.ctx.textBaseline = 'middle';
+            this.ctx.fillStyle = '#0f172a';
+            this.ctx.font = 'bold 9.5px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", sans-serif';
+            this.ctx.fillText(this.lang === 'en' ? 'NCU' : '國立中央大學', 0, -2);
+            this.ctx.fillStyle = '#0f766e';
+            this.ctx.font = '7px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", sans-serif';
+            this.ctx.fillText(this.lang === 'en' ? 'National Central Univ.' : '中央大學教室', 0, 11);
+          });
+
           this.ctx.restore();
         }
       });
@@ -4992,24 +5032,24 @@
         xMin: 64.9, xMax: 65.3, yMin: 2.0, yMax: 10.1,
         draw: () => {
           this.ctx.save();
-          this.models.drawBox(this.ctx, 65.0, 2.0, 0, 0.25, 8.0, 2.7, '#e2e8f0', '#cbd5e1', '#94a3b8', this.ox, this.oy);
+          this.models.drawBox(this.ctx, 65.0, 2.0, 0, 0.25, 8.0, 2.7, '#e5e7eb', '#d1d5db', '#9ca3af', this.ox, this.oy);
           this.ctx.restore();
         }
       });
 
-      // Professor Lecture Podium & Laptop (x: 59.0..61.2, y: 3.1..3.8)
+      // Left-Front Black Lecture Podium & Laptop (x: 56.6..58.2, y: 3.1..3.8)
       list.push({
-        xMin: 58.9, xMax: 61.3, yMin: 3.0, yMax: 3.9,
+        xMin: 56.5, xMax: 58.3, yMin: 3.0, yMax: 3.9,
         draw: () => {
           this.ctx.save();
-          this.models.drawBox(this.ctx, 59.0, 3.1, 0, 2.2, 0.70, 0.92, '#b45309', '#92400e', '#78350f', this.ox, this.oy);
-          this.models.drawBox(this.ctx, 59.75, 3.25, 0.92, 0.55, 0.40, 0.06, '#334155', '#1e293b', '#0f172a', this.ox, this.oy);
-          this.models.drawBox(this.ctx, 59.75, 3.25, 0.98, 0.55, 0.05, 0.34, '#38bdf8', '#0284c7', '#0f172a', this.ox, this.oy);
+          this.models.drawBox(this.ctx, 56.6, 3.1, 0, 1.6, 0.70, 0.94, '#1e293b', '#0f172a', '#020617', this.ox, this.oy);
+          this.models.drawBox(this.ctx, 57.15, 3.25, 0.94, 0.50, 0.36, 0.05, '#94a3b8', '#475569', '#334155', this.ox, this.oy);
+          this.models.drawBox(this.ctx, 57.15, 3.25, 0.99, 0.50, 0.05, 0.30, '#38bdf8', '#0284c7', '#0f172a', this.ox, this.oy);
           this.ctx.restore();
         }
       });
 
-      // 4 University Lecture Desks & Chairs (2 rows x 2 banks)
+      // 4 NCU Classroom Desk Banks (Light-Gray Laminate Desks + Teal-Green Molded Chairs)
       [
         { x: 56.8, y: 5.2, id: 'uni_desk' },
         { x: 61.2, y: 5.2, id: null },
@@ -5018,30 +5058,33 @@
       ].forEach(d => {
         list.push({
           ...(d.id ? { furnitureId: d.id } : {}),
-          xMin: d.x - 0.1, xMax: d.x + 2.5, yMin: d.y - 0.1, yMax: d.y + 1.0,
+          xMin: d.x - 0.1, xMax: d.x + 2.5, yMin: d.y - 0.1, yMax: d.y + 1.1,
           draw: () => {
             this.ctx.save();
-            // Long maple lecture desk
-            this.models.drawBox(this.ctx, d.x, d.y, 0.62, 2.4, 0.68, 0.08, '#f3d2a2', '#d6a870', '#b47d44', this.ox, this.oy);
-            this.models.drawBox(this.ctx, d.x + 0.08, d.y + 0.08, 0, 0.14, 0.52, 0.62, '#475569', '#334155', '#1e293b', this.ox, this.oy);
-            this.models.drawBox(this.ctx, d.x + 2.18, d.y + 0.08, 0, 0.14, 0.52, 0.62, '#475569', '#334155', '#1e293b', this.ox, this.oy);
-            // Two student chairs tucked behind desk
+            // Light-gray laminate lecture desk with slim steel legs
+            this.models.drawBox(this.ctx, d.x, d.y, 0.62, 2.4, 0.68, 0.07, '#f8fafc', '#e2e8f0', '#cbd5e1', this.ox, this.oy);
+            this.models.drawBox(this.ctx, d.x + 0.08, d.y + 0.08, 0, 0.12, 0.52, 0.62, '#94a3b8', '#64748b', '#475569', this.ox, this.oy);
+            this.models.drawBox(this.ctx, d.x + 2.20, d.y + 0.08, 0, 0.12, 0.52, 0.62, '#94a3b8', '#64748b', '#475569', this.ox, this.oy);
+            // Two NCU teal-green molded chairs behind each desk
             [d.x + 0.45, d.x + 1.55].forEach(cx => {
-              this.models.drawBox(this.ctx, cx, d.y + 0.68, 0, 0.42, 0.36, 0.38, '#0284c7', '#0369a1', '#075985', this.ox, this.oy);
+              // Chair legs + teal-green seat + curved backrest
+              this.models.drawBox(this.ctx, cx + 0.06, d.y + 0.72, 0, 0.30, 0.28, 0.30, '#94a3b8', '#64748b', '#475569', this.ox, this.oy);
+              this.models.drawBox(this.ctx, cx, d.y + 0.68, 0.30, 0.44, 0.36, 0.08, '#14b8a6', '#0d9488', '#0f766e', this.ox, this.oy);
+              this.models.drawBox(this.ctx, cx + 0.02, d.y + 0.96, 0.38, 0.40, 0.08, 0.34, '#14b8a6', '#0d9488', '#0f766e', this.ox, this.oy);
             });
             this.ctx.restore();
           }
         });
       });
 
-      // South Wall with Panoramic Campus Window (y = 10, x: 55..65)
+      // South Wall with Panoramic Campus Window & Dark-Teal Curtains (y = 10, x: 55..65)
       list.push({
         xMin: 54.9, xMax: 65.1, yMin: 9.85, yMax: 10.3,
         draw: () => {
           this.ctx.save();
           if (this.wallAlphaUni < 0.99) this.ctx.globalAlpha = this.wallAlphaUni;
-          this.models.drawBox(this.ctx, 55.0, 10.0, 0, 10.2, 0.25, 0.65, '#f8fafc', '#cbd5e1', '#94a3b8', this.ox, this.oy);
-          this.models.drawBox(this.ctx, 55.0, 10.0, 2.40, 10.2, 0.25, 0.30, '#f8fafc', '#cbd5e1', '#94a3b8', this.ox, this.oy);
+          this.models.drawBox(this.ctx, 55.0, 10.0, 0, 10.2, 0.25, 0.65, '#f1f5f9', '#cbd5e1', '#94a3b8', this.ox, this.oy);
+          this.models.drawBox(this.ctx, 55.0, 10.0, 2.40, 10.2, 0.25, 0.30, '#f1f5f9', '#cbd5e1', '#94a3b8', this.ox, this.oy);
           const g0 = isoToScreen(55.6, 10.12, 0.65, this.ox, this.oy);
           const g1 = isoToScreen(64.4, 10.12, 0.65, this.ox, this.oy);
           const g2 = isoToScreen(64.4, 10.12, 2.40, this.ox, this.oy);
@@ -5054,9 +5097,27 @@
           this.ctx.strokeStyle = '#64748b';
           this.ctx.lineWidth = 1.2;
           this.ctx.stroke();
-          [58.0, 60.5, 63.0].forEach(mx => {
+
+          // Dark-teal window curtains (top valance + side drapes matching NCU classroom photo)
+          const drawCurtainQuad = (x0, x1, z0, z1, fill) => {
+            const c0 = isoToScreen(x0, 10.10, z0, this.ox, this.oy);
+            const c1 = isoToScreen(x1, 10.10, z0, this.ox, this.oy);
+            const c2 = isoToScreen(x1, 10.10, z1, this.ox, this.oy);
+            const c3 = isoToScreen(x0, 10.10, z1, this.ox, this.oy);
+            this.ctx.fillStyle = fill;
+            this.ctx.beginPath();
+            this.ctx.moveTo(c0.x, c0.y); this.ctx.lineTo(c1.x, c1.y); this.ctx.lineTo(c2.x, c2.y); this.ctx.lineTo(c3.x, c3.y);
+            this.ctx.closePath();
+            this.ctx.fill();
+          };
+          drawCurtainQuad(55.6, 64.4, 2.02, 2.40, '#1e4e5f');
+          drawCurtainQuad(55.6, 56.4, 0.65, 2.40, '#163b48');
+          drawCurtainQuad(63.6, 64.4, 0.65, 2.40, '#163b48');
+          drawCurtainQuad(59.6, 60.4, 0.65, 2.40, '#163b48');
+
+          [58.0, 62.0].forEach(mx => {
             const m0 = isoToScreen(mx, 10.12, 0.65, this.ox, this.oy);
-            const m1 = isoToScreen(mx, 10.12, 2.40, this.ox, this.oy);
+            const m1 = isoToScreen(mx, 10.12, 2.02, this.ox, this.oy);
             this.ctx.beginPath();
             this.ctx.moveTo(m0.x, m0.y); this.ctx.lineTo(m1.x, m1.y);
             this.ctx.stroke();
@@ -5114,18 +5175,18 @@
           this.ctx.save();
           this.ctx.translate(plq.x, plq.y);
           this.ctx.transform(1, -0.5, 0, 1, 0, 0);
-          const W = 104;
+          const W = 92;
           const H = 20;
           this.ctx.fillStyle = '#0f172a';
           this.ctx.fillRect(-W / 2, -H / 2, W, H);
-          this.ctx.strokeStyle = '#38bdf8';
+          this.ctx.strokeStyle = '#eab308';
           this.ctx.lineWidth = 1.5;
           this.ctx.strokeRect(-W / 2, -H / 2, W, H);
-          this.ctx.fillStyle = '#e0f2fe';
-          this.ctx.font = 'bold 8.5px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", sans-serif';
+          this.ctx.fillStyle = '#fef3c7';
+          this.ctx.font = 'bold 9px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", sans-serif';
           this.ctx.textAlign = 'center';
           this.ctx.textBaseline = 'middle';
-          this.ctx.fillText('🎓 大學教室 · LECTURE HALL', 0, 0.5);
+          this.ctx.fillText(this.lang === 'en' ? '🎓 NCU Classroom' : '🎓 中央大學教室', 0, 0.5);
           this.ctx.restore();
           this.ctx.restore();
         }

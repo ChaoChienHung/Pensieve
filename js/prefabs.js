@@ -111,25 +111,25 @@
       nav.setBlock(11.5, 97.5, 0.9, 0.9, true);   // Furnace (x: 11.6)
       nav.setBlock(9.6, 99.3, 1.4, 2.1, true);    // Minecraft Red Bed (x: 9.8, y: 99.5)
 
-      // Farmland Fences placed neatly at x: 16.0..20.0 (each segment overlaps its target tile >= 0.4 >= 0.28 threshold; x=21 remains open to skybridge)
-      nav.setBlock(16.0, 96.4, 4.4, 0.4, true);   // North Fence (blocks ix=16..20, iy=96)
-      nav.setBlock(20.0, 96.6, 0.4, 5.0, true);   // East Fence (blocks ix=20, iy=96..101)
-      nav.setBlock(16.0, 101.4, 4.4, 0.4, true);  // South Fence (blocks ix=16..20, iy=101)
-      nav.setBlock(16.0, 96.6, 0.4, 1.4, true);   // West Fence Top (blocks ix=16, iy=96..97)
-      nav.setBlock(16.0, 100.0, 0.4, 1.4, true);  // West Fence Bottom (blocks ix=16, iy=100..101; 2-tile gate open at iy=98..99)
+      // Farmland Fences placed neatly in SE corner at x: 16.0..20.0, y: 104.6..109.4
+      nav.setBlock(16.0, 104.4, 4.4, 0.4, true);   // North Fence (blocks ix=16..20, iy=104)
+      nav.setBlock(20.0, 104.6, 0.4, 5.0, true);   // East Fence (blocks ix=20, iy=104..109)
+      nav.setBlock(16.0, 109.4, 4.4, 0.4, true);   // South Fence (blocks ix=16..20, iy=109)
+      nav.setBlock(16.0, 104.6, 0.4, 1.4, true);   // West Fence Top (blocks ix=16, iy=104..105)
+      nav.setBlock(16.0, 108.0, 0.4, 1.4, true);   // West Fence Bottom (blocks ix=16, iy=108..109; 2-tile gate open at iy=106..107)
 
       // Oak Tree Trunk (placed on west fringe leaving central lawn unobstructed)
       nav.setBlock(6.8, 106.5, 1.0, 1.0, true);
 
       // ======================================================================
-      // E. POKÉMON SANCTUARY & CENTER (x: 25.8..49.2, y: 93..111)
+      // E. POKÉMON SANCTUARY & CENTER (x: 26.0..49.2, y: 93..111)
       // ======================================================================
       // 1. Perimeter Fences & Cliff Boundaries
-      nav.setBlock(25.8, 93.0, 23.4, 0.8, true);   // North Perimeter Fence (y = 93.0)
+      nav.setBlock(26.0, 93.0, 23.2, 0.8, true);   // North Perimeter Fence (y = 93.0)
       nav.setBlock(48.8, 93.0, 0.5, 18.2, true);   // East Perimeter Fence (x = 48.8..49.2)
-      nav.setBlock(25.8, 110.8, 23.4, 0.8, true);  // South Perimeter Fence (y = 110.8..111.2)
-      nav.setBlock(25.8, 93.0, 0.5, 6.0, true);    // West Perimeter Fence North (y: 93..99)
-      nav.setBlock(25.8, 101.0, 0.5, 10.0, true);  // West Perimeter Fence South (y: 101..111)
+      nav.setBlock(26.0, 110.8, 23.2, 0.8, true);  // South Perimeter Fence (y = 110.8..111.2)
+      nav.setBlock(26.0, 93.0, 0.5, 6.0, true);    // West Perimeter Fence North (y: 93..99)
+      nav.setBlock(26.0, 101.0, 0.5, 10.0, true);  // West Perimeter Fence South (y: 101..111)
 
       // 2. Pokémon Center Architectural Walls (x: 34..42, y: 94..98.5)
       nav.setBlock(34.0, 93.8, 8.0, 0.5, true);    // North Wall (y = 93.8..94.2)
@@ -146,9 +146,6 @@
 
       // 4. Pokémon Creatures Obstacles
       nav.setBlock(43.6, 103.5, 2.8, 2.0, true);   // Snoozing Snorlax on Eastern Lawn (Immense Body)
-      nav.setBlock(32.1, 100.6, 0.8, 0.8, true);   // Pokémon Quest Eevee on Western Lawn
-      nav.setBlock(34.1, 107.1, 0.8, 0.8, true);   // Pokémon Quest Jolteon on SW Lawn
-      nav.setBlock(42.6, 100.6, 0.8, 0.8, true);   // Pokémon Quest Flareon on East Lawn
     },
 
     // --- 2. Register Bed Furniture Spot for Minecraft Red Bed ---
@@ -1375,31 +1372,31 @@
         }
       });
 
-      // 3. Rectangular Minecraft Farmland (shifted to x: 16.0..20.0, y: 96.6..101.4)
+      // 3. Rectangular Minecraft Farmland (relocated to SE corner x: 16.0..20.0, y: 104.6..109.4)
       // Wide 2.0-tile avenue on east (x: 20.0..22.0) cleanly unblocks movement to the Skybridge!
-      // Farmland soil (x: 17..19, y: 98..100) has an authentic 1-tile grass buffer from the perimeter fence!
+      // Farmland soil (x: 17..19, y: 106..108) has an authentic 1-tile grass buffer from the perimeter fence!
 
       // 3A. North & East Back Perimeter Fences (x: 16.0..20.0)
       list.push({
-        xMin: 15.9, xMax: 20.1, yMin: 96.4, yMax: 96.8,
+        xMin: 15.9, xMax: 20.1, yMin: 104.4, yMax: 104.8,
         draw: () => {
           // North perimeter fence posts & rails
-          models.drawBox(ctx, 16.0, 96.6, 0, 0.18, 0.18, 0.75, '#85592e', '#603c19', '#49331e', world.ox, world.oy);
-          models.drawBox(ctx, 18.0, 96.6, 0, 0.18, 0.18, 0.75, '#85592e', '#603c19', '#49331e', world.ox, world.oy);
-          models.drawBox(ctx, 20.0, 96.6, 0, 0.18, 0.18, 0.75, '#85592e', '#603c19', '#49331e', world.ox, world.oy);
-          models.drawBox(ctx, 16.04, 96.64, 0.25, 3.96, 0.10, 0.10, '#85592e', '#603c19', '#49331e', world.ox, world.oy);
-          models.drawBox(ctx, 16.04, 96.64, 0.50, 3.96, 0.10, 0.10, '#85592e', '#603c19', '#49331e', world.ox, world.oy);
+          models.drawBox(ctx, 16.0, 104.6, 0, 0.18, 0.18, 0.75, '#85592e', '#603c19', '#49331e', world.ox, world.oy);
+          models.drawBox(ctx, 18.0, 104.6, 0, 0.18, 0.18, 0.75, '#85592e', '#603c19', '#49331e', world.ox, world.oy);
+          models.drawBox(ctx, 20.0, 104.6, 0, 0.18, 0.18, 0.75, '#85592e', '#603c19', '#49331e', world.ox, world.oy);
+          models.drawBox(ctx, 16.04, 104.64, 0.25, 3.96, 0.10, 0.10, '#85592e', '#603c19', '#49331e', world.ox, world.oy);
+          models.drawBox(ctx, 16.04, 104.64, 0.50, 3.96, 0.10, 0.10, '#85592e', '#603c19', '#49331e', world.ox, world.oy);
         }
       });
       list.push({
-        xMin: 19.8, xMax: 20.2, yMin: 96.6, yMax: 101.6,
+        xMin: 19.8, xMax: 20.2, yMin: 104.6, yMax: 109.6,
         draw: () => {
           // East perimeter fence posts & rails
-          models.drawBox(ctx, 20.0, 96.6, 0, 0.18, 0.18, 0.75, '#85592e', '#603c19', '#49331e', world.ox, world.oy);
-          models.drawBox(ctx, 20.0, 99.0, 0, 0.18, 0.18, 0.75, '#85592e', '#603c19', '#49331e', world.ox, world.oy);
-          models.drawBox(ctx, 20.0, 101.4, 0, 0.18, 0.18, 0.75, '#85592e', '#603c19', '#49331e', world.ox, world.oy);
-          models.drawBox(ctx, 20.04, 96.64, 0.25, 0.10, 4.76, 0.10, '#85592e', '#603c19', '#49331e', world.ox, world.oy);
-          models.drawBox(ctx, 20.04, 96.64, 0.50, 0.10, 4.76, 0.10, '#85592e', '#603c19', '#49331e', world.ox, world.oy);
+          models.drawBox(ctx, 20.0, 104.6, 0, 0.18, 0.18, 0.75, '#85592e', '#603c19', '#49331e', world.ox, world.oy);
+          models.drawBox(ctx, 20.0, 107.0, 0, 0.18, 0.18, 0.75, '#85592e', '#603c19', '#49331e', world.ox, world.oy);
+          models.drawBox(ctx, 20.0, 109.4, 0, 0.18, 0.18, 0.75, '#85592e', '#603c19', '#49331e', world.ox, world.oy);
+          models.drawBox(ctx, 20.04, 104.64, 0.25, 0.10, 4.76, 0.10, '#85592e', '#603c19', '#49331e', world.ox, world.oy);
+          models.drawBox(ctx, 20.04, 104.64, 0.50, 0.10, 4.76, 0.10, '#85592e', '#603c19', '#49331e', world.ox, world.oy);
         }
       });
 
@@ -1452,78 +1449,78 @@
         models.drawBox(ctx, gx - 0.22, gy - 0.22, gz, 0.44, 0.44, 0.32, '#22c55e', '#16a34a', '#15803d', world.ox, world.oy);
       };
 
-      // Crop Rows (Aligned to tilled soil tile centers x ∈ {17.5, 18.5, 19.5}, y ∈ {98.5, 99.5, 100.5}; water tile (18, 99) center (18.5, 99.5) kept clear)
-      // Row 1: y = 98.5
+      // Crop Rows (Aligned to tilled soil tile centers x ∈ {17.5, 18.5, 19.5}, y ∈ {106.5, 107.5, 108.5}; water tile (18, 107) center (18.5, 107.5) kept clear)
+      // Row 1: y = 106.5
       list.push({
-        xMin: 17.2, xMax: 19.8, yMin: 98.2, yMax: 98.8,
+        xMin: 17.2, xMax: 19.8, yMin: 106.2, yMax: 106.8,
         draw: () => {
-          drawMinecraftPumpkin(17.5, 98.5, 0.08, false);
-          drawWheat(18.5, 98.5, 0.08);
-          drawCarrot(19.5, 98.5, 0.08);
+          drawMinecraftPumpkin(17.5, 106.5, 0.08, false);
+          drawWheat(18.5, 106.5, 0.08);
+          drawCarrot(19.5, 106.5, 0.08);
         }
       });
 
-      // Row 2: y = 99.5 (Split around center water source block at tile (18, 99) -> center (18.5, 99.5))
+      // Row 2: y = 107.5 (Split around center water source block at tile (18, 107) -> center (18.5, 107.5))
       list.push({
-        xMin: 17.2, xMax: 17.8, yMin: 99.2, yMax: 99.8,
+        xMin: 17.2, xMax: 17.8, yMin: 107.2, yMax: 107.8,
         draw: () => {
-          drawCarrot(17.5, 99.5, 0.08);
+          drawCarrot(17.5, 107.5, 0.08);
         }
       });
       list.push({
-        xMin: 19.2, xMax: 19.8, yMin: 99.2, yMax: 99.8,
+        xMin: 19.2, xMax: 19.8, yMin: 107.2, yMax: 107.8,
         draw: () => {
-          drawMinecraftPumpkin(19.5, 99.5, 0.08, true);
-        }
-      });
-
-      // Row 3: y = 100.5
-      list.push({
-        xMin: 17.2, xMax: 19.8, yMin: 100.2, yMax: 100.8,
-        draw: () => {
-          drawWheat(17.5, 100.5, 0.08);
-          drawCarrot(18.5, 100.5, 0.08);
-          drawWheat(19.5, 100.5, 0.08);
+          drawMinecraftPumpkin(19.5, 107.5, 0.08, true);
         }
       });
 
-      // 3C. South & West Perimeter Fences (Placed at x: 16.0 & y: 101.4)
+      // Row 3: y = 108.5
       list.push({
-        xMin: 15.9, xMax: 20.1, yMin: 101.3, yMax: 101.7,
+        xMin: 17.2, xMax: 19.8, yMin: 108.2, yMax: 108.8,
+        draw: () => {
+          drawWheat(17.5, 108.5, 0.08);
+          drawCarrot(18.5, 108.5, 0.08);
+          drawWheat(19.5, 108.5, 0.08);
+        }
+      });
+
+      // 3C. South & West Perimeter Fences (Placed at x: 16.0 & y: 109.4)
+      list.push({
+        xMin: 15.9, xMax: 20.1, yMin: 109.3, yMax: 109.7,
         draw: () => {
           // South perimeter fence posts & rails
-          models.drawBox(ctx, 16.0, 101.4, 0, 0.18, 0.18, 0.75, '#85592e', '#603c19', '#49331e', world.ox, world.oy);
-          models.drawBox(ctx, 18.0, 101.4, 0, 0.18, 0.18, 0.75, '#85592e', '#603c19', '#49331e', world.ox, world.oy);
-          models.drawBox(ctx, 20.0, 101.4, 0, 0.18, 0.18, 0.75, '#85592e', '#603c19', '#49331e', world.ox, world.oy);
-          models.drawBox(ctx, 16.04, 101.44, 0.25, 3.96, 0.10, 0.10, '#85592e', '#603c19', '#49331e', world.ox, world.oy);
-          models.drawBox(ctx, 16.04, 101.44, 0.50, 3.96, 0.10, 0.10, '#85592e', '#603c19', '#49331e', world.ox, world.oy);
+          models.drawBox(ctx, 16.0, 109.4, 0, 0.18, 0.18, 0.75, '#85592e', '#603c19', '#49331e', world.ox, world.oy);
+          models.drawBox(ctx, 18.0, 109.4, 0, 0.18, 0.18, 0.75, '#85592e', '#603c19', '#49331e', world.ox, world.oy);
+          models.drawBox(ctx, 20.0, 109.4, 0, 0.18, 0.18, 0.75, '#85592e', '#603c19', '#49331e', world.ox, world.oy);
+          models.drawBox(ctx, 16.04, 109.44, 0.25, 3.96, 0.10, 0.10, '#85592e', '#603c19', '#49331e', world.ox, world.oy);
+          models.drawBox(ctx, 16.04, 109.44, 0.50, 3.96, 0.10, 0.10, '#85592e', '#603c19', '#49331e', world.ox, world.oy);
         }
       });
 
-      // West Perimeter Fence North Segment (x: 16.0, y: 96.6..98.0)
+      // West Perimeter Fence North Segment (x: 16.0, y: 104.6..106.0)
       list.push({
-        xMin: 15.8, xMax: 16.2, yMin: 96.5, yMax: 98.1,
+        xMin: 15.8, xMax: 16.2, yMin: 104.5, yMax: 106.1,
         draw: () => {
-          models.drawBox(ctx, 16.0, 96.6, 0, 0.18, 0.18, 0.75, '#85592e', '#603c19', '#49331e', world.ox, world.oy);
-          models.drawBox(ctx, 16.0, 98.0, 0, 0.18, 0.18, 0.75, '#85592e', '#603c19', '#49331e', world.ox, world.oy);
-          models.drawBox(ctx, 16.04, 96.64, 0.25, 0.10, 1.36, 0.10, '#85592e', '#603c19', '#49331e', world.ox, world.oy);
-          models.drawBox(ctx, 16.04, 96.64, 0.50, 0.10, 1.36, 0.10, '#85592e', '#603c19', '#49331e', world.ox, world.oy);
+          models.drawBox(ctx, 16.0, 104.6, 0, 0.18, 0.18, 0.75, '#85592e', '#603c19', '#49331e', world.ox, world.oy);
+          models.drawBox(ctx, 16.0, 106.0, 0, 0.18, 0.18, 0.75, '#85592e', '#603c19', '#49331e', world.ox, world.oy);
+          models.drawBox(ctx, 16.04, 104.64, 0.25, 0.10, 1.36, 0.10, '#85592e', '#603c19', '#49331e', world.ox, world.oy);
+          models.drawBox(ctx, 16.04, 104.64, 0.50, 0.10, 1.36, 0.10, '#85592e', '#603c19', '#49331e', world.ox, world.oy);
         }
       });
 
-      // West Perimeter Fence South Segment & Spacious Farm Gate (x: 16.0, y: 98.0..100.0, 2.0-tile wide entrance!)
+      // West Perimeter Fence South Segment & Spacious Farm Gate (x: 16.0, y: 106.0..108.0, 2.0-tile wide entrance!)
       list.push({
-        xMin: 15.8, xMax: 16.2, yMin: 97.9, yMax: 101.6,
+        xMin: 15.8, xMax: 16.2, yMin: 105.9, yMax: 109.6,
         draw: () => {
-          // Grand High-Clearance Gate Posts (Height 1.65, Width 2.0 tiles: y=98.0 to 100.0)
-          models.drawBox(ctx, 16.0, 98.0, 0, 0.22, 0.22, 1.65, oakLogRing, oakLogSide, oakLogBark, world.ox, world.oy);
-          models.drawBox(ctx, 16.0, 100.0, 0, 0.22, 0.22, 1.65, oakLogRing, oakLogSide, oakLogBark, world.ox, world.oy);
+          // Grand High-Clearance Gate Posts (Height 1.65, Width 2.0 tiles: y=106.0 to 108.0)
+          models.drawBox(ctx, 16.0, 106.0, 0, 0.22, 0.22, 1.65, oakLogRing, oakLogSide, oakLogBark, world.ox, world.oy);
+          models.drawBox(ctx, 16.0, 108.0, 0, 0.22, 0.22, 1.65, oakLogRing, oakLogSide, oakLogBark, world.ox, world.oy);
           // Overhead High Lintel (spanning across top at z = 1.65, plenty of headroom!)
-          models.drawBox(ctx, 16.0, 98.0, 1.65, 0.22, 2.22, 0.20, oakPlankTop, oakPlankLeft, oakPlankRight, world.ox, world.oy);
+          models.drawBox(ctx, 16.0, 106.0, 1.65, 0.22, 2.22, 0.20, oakPlankTop, oakPlankLeft, oakPlankRight, world.ox, world.oy);
 
           // Warm Flickering Torches on both gateposts!
-          const tpGate1 = isoToScreen(16.11, 98.11, 1.80, world.ox, world.oy);
-          const tpGate2 = isoToScreen(16.11, 100.11, 1.80, world.ox, world.oy);
+          const tpGate1 = isoToScreen(16.11, 106.11, 1.80, world.ox, world.oy);
+          const tpGate2 = isoToScreen(16.11, 108.11, 1.80, world.ox, world.oy);
           ctx.save();
           ctx.fillStyle = '#fbbf24';
           ctx.shadowColor = '#f59e0b';
@@ -1532,10 +1529,10 @@
           ctx.fillRect(tpGate2.x - 2, tpGate2.y - 2, 4, 4);
           ctx.restore();
 
-          // Fence post and rails towards south (y: 100.0..101.4)
-          models.drawBox(ctx, 16.0, 101.4, 0, 0.18, 0.18, 0.75, '#85592e', '#603c19', '#49331e', world.ox, world.oy);
-          models.drawBox(ctx, 16.04, 100.04, 0.25, 0.10, 1.36, 0.10, '#85592e', '#603c19', '#49331e', world.ox, world.oy);
-          models.drawBox(ctx, 16.04, 100.04, 0.50, 0.10, 1.36, 0.10, '#85592e', '#603c19', '#49331e', world.ox, world.oy);
+          // Fence post and rails towards south (y: 108.0..109.4)
+          models.drawBox(ctx, 16.0, 109.4, 0, 0.18, 0.18, 0.75, '#85592e', '#603c19', '#49331e', world.ox, world.oy);
+          models.drawBox(ctx, 16.04, 108.04, 0.25, 0.10, 1.36, 0.10, '#85592e', '#603c19', '#49331e', world.ox, world.oy);
+          models.drawBox(ctx, 16.04, 108.04, 0.50, 0.10, 1.36, 0.10, '#85592e', '#603c19', '#49331e', world.ox, world.oy);
         }
       });
 
@@ -1556,6 +1553,8 @@
               state: 'grazing', // 'grazing', 'idle', 'walking'
               timer: 3.5,
               facing: 'south_west',
+              facingBack: false,
+              flipX: false,
               walkTimer: 0,
               headAngle: 0.85,
               bubbleText: '',
@@ -1569,6 +1568,14 @@
           sheep.timer -= dt;
           if (sheep.bubbleTimer > 0) sheep.bubbleTimer -= dt;
 
+          const updateSheepHeading = (dx, dy) => {
+            const screenDx = dx - dy;
+            const screenDy = dx + dy;
+            sheep.facingBack = (screenDy < 0);
+            sheep.flipX = sheep.facingBack ? (screenDx < 0) : (screenDx > 0);
+            sheep.facing = screenDx > 0 ? 'south_east' : 'south_west';
+          };
+
           if (sheep.state === 'grazing') {
             sheep.headAngle += (1.0 - sheep.headAngle) * 0.1;
             if (sheep.timer <= 0) {
@@ -1576,7 +1583,7 @@
               if (sheep.state === 'walking') {
                 sheep.targetX = 11.2 + Math.random() * 2.2;
                 sheep.targetY = 104.5 + Math.random() * 2.2;
-                sheep.facing = (sheep.targetX - sheep.x > (sheep.targetY - sheep.y)) ? 'south_east' : 'south_west';
+                updateSheepHeading(sheep.targetX - sheep.x, sheep.targetY - sheep.y);
               }
               sheep.timer = 3.0 + Math.random() * 3.0;
             }
@@ -1586,7 +1593,7 @@
               sheep.state = 'walking';
               sheep.targetX = 11.2 + Math.random() * 2.2;
               sheep.targetY = 104.5 + Math.random() * 2.2;
-              sheep.facing = (sheep.targetX - sheep.x > (sheep.targetY - sheep.y)) ? 'south_east' : 'south_west';
+              updateSheepHeading(sheep.targetX - sheep.x, sheep.targetY - sheep.y);
               sheep.timer = 4.0;
             }
           } else if (sheep.state === 'walking') {
@@ -1595,6 +1602,7 @@
             const dy = sheep.targetY - sheep.y;
             const dist = Math.hypot(dx, dy);
             if (dist > 0.08) {
+              updateSheepHeading(dx, dy);
               const speed = 0.55 * dt;
               sheep.x += (dx / dist) * speed;
               sheep.y += (dy / dist) * speed;
@@ -1610,6 +1618,15 @@
           const isWalking = sheep.state === 'walking';
           const legSwing = isWalking ? Math.sin(sheep.walkTimer) * 0.08 : 0;
           const chewOffset = (sheep.state === 'grazing') ? Math.sin(performance.now() * 0.012) * 0.015 : 0;
+          const tailWag = Math.sin(performance.now() * 0.006) * 0.02;
+
+          ctx.save();
+          if (sheep.flipX) {
+            const pivot = isoToScreen(sx, sy, 0, world.ox, world.oy);
+            ctx.translate(pivot.x, pivot.y);
+            ctx.scale(-1, 1);
+            ctx.translate(-pivot.x, -pivot.y);
+          }
 
           // 1. Four Blocky Minecraft Sheep Legs (Tan skin with dark hooves)
           const legW = 0.16;
@@ -1631,167 +1648,192 @@
             models.drawBox(ctx, lx, curY, hoofH, legW, legW, legH - hoofH, legSkinT, legSkinL, legSkinR, world.ox, world.oy);
           };
 
-          // Back Legs
-          drawLeg(sx - 0.30, sy - 0.34, -legSwing); // Back-Left
-          drawLeg(sx + 0.14, sy - 0.34, legSwing);  // Back-Right
-
-          // Front Legs
-          drawLeg(sx - 0.30, sy + 0.20, legSwing);  // Front-Left
-          drawLeg(sx + 0.14, sy + 0.20, -legSwing); // Front-Right
-
-          // 2. Volumetric White Wool Body (0.78 x 1.00 x 0.66)
-          models.drawBox(ctx, sx - 0.39, sy - 0.50, 0.40, 0.78, 1.00, 0.66, '#f8fafc', '#e2e8f0', '#cbd5e1', world.ox, world.oy);
-
-          // Subtle Minecraft Pixelated Wool Shading (soft authentic blocky texture)
-          const woolPatch0 = isoToScreen(sx - 0.20, sy - 0.20, 1.06, world.ox, world.oy);
-          ctx.fillStyle = '#f1f5f9';
-          ctx.fillRect(woolPatch0.x - 5, woolPatch0.y - 2, 7, 5);
-          const woolPatch1 = isoToScreen(sx + 0.10, sy + 0.15, 1.06, world.ox, world.oy);
-          ctx.fillRect(woolPatch1.x - 3, woolPatch1.y - 2, 6, 4);
-
-          // Tiny Wool Tail at the Back Center
-          const tailWag = Math.sin(performance.now() * 0.006) * 0.02;
-          models.drawBox(ctx, sx - 0.07 + tailWag, sy - 0.54, 0.82, 0.14, 0.08, 0.14, '#f8fafc', '#e2e8f0', '#cbd5e1', world.ox, world.oy);
-
-          // 3. Authentic Minecraft Sheep Head & Wool Hood
-          // Dynamic Head Elevation: Held high and level when standing/walking; lowered to grass when grazing!
           const headZ = (0.68 * (1 - sheep.headAngle) + 0.16 * sheep.headAngle) + chewOffset;
-          const headY = sy + 0.32 + sheep.headAngle * 0.16;
           const headX = sx - 0.19;
           const hW = 0.38; // Width along X
           const hL = 0.44; // Length along Y
           const hH = 0.38; // Height along Z
 
-          // Base Head Box (Top face: White Wool Hood; Right face: shaded side; Left/Front: face base)
-          models.drawBox(
-            ctx, headX, headY, headZ,
-            hW, hL, hH,
-            '#f8fafc', // Top: 100% Authentic White Wool Hood!
-            '#c49c7d', // Left (+Y): Tan Skin Face Base
-            '#cbd5e1', // Right (+X): Wool Side Hood
-            world.ox, world.oy
-          );
+          if (sheep.facingBack) {
+            // Back-facing (-Y) Painter's Order: Head (far) -> Legs -> Body -> Wool Patches -> Tail (near)
+            const headY = sy - 0.72 - sheep.headAngle * 0.16;
+            models.drawBox(ctx, headX, headY, headZ, hW, hL, hH, '#f8fafc', '#e2e8f0', '#cbd5e1', world.ox, world.oy);
+            models.drawBox(ctx, headX + 0.04, headY + 0.02, headZ, hW - 0.08, 0.12, hH * 0.45, '#c49c7d', '#bfa085', '#ad8e75', world.ox, world.oy);
 
-          // Head Side Face (+X face): Front 40% is Tan Skin; Back 60% is White Wool Hood
-          const sideSkinY0 = headY + hL * 0.55;
-          const sideSkinY1 = headY + hL;
-          const sp0 = isoToScreen(headX + hW, sideSkinY0, headZ, world.ox, world.oy);
-          const sp1 = isoToScreen(headX + hW, sideSkinY1, headZ, world.ox, world.oy);
-          const sp2 = isoToScreen(headX + hW, sideSkinY1, headZ + hH * 0.65, world.ox, world.oy);
-          const sp3 = isoToScreen(headX + hW, sideSkinY0, headZ + hH * 0.65, world.ox, world.oy);
-          ctx.fillStyle = '#ad8e75'; // Tan skin on front half of side head
-          ctx.beginPath();
-          ctx.moveTo(sp0.x, sp0.y); ctx.lineTo(sp1.x, sp1.y);
-          ctx.lineTo(sp2.x, sp2.y); ctx.lineTo(sp3.x, sp3.y);
-          ctx.closePath();
-          ctx.fill();
+            drawLeg(sx - 0.30, sy - 0.34, legSwing);
+            drawLeg(sx + 0.14, sy - 0.34, -legSwing);
+            drawLeg(sx - 0.30, sy + 0.20, -legSwing);
+            drawLeg(sx + 0.14, sy + 0.20, legSwing);
 
-          // Side Eye Wrap (White sclera wraps around the +X corner)
-          const sew0 = isoToScreen(headX + hW, headY + hL * 0.84, headZ + hH * 0.44, world.ox, world.oy);
-          const sew1 = isoToScreen(headX + hW, sideSkinY1, headZ + hH * 0.44, world.ox, world.oy);
-          const sew2 = isoToScreen(headX + hW, sideSkinY1, headZ + hH * 0.66, world.ox, world.oy);
-          const sew3 = isoToScreen(headX + hW, headY + hL * 0.84, headZ + hH * 0.66, world.ox, world.oy);
-          ctx.fillStyle = '#ffffff';
-          ctx.beginPath();
-          ctx.moveTo(sew0.x, sew0.y); ctx.lineTo(sew1.x, sew1.y);
-          ctx.lineTo(sew2.x, sew2.y); ctx.lineTo(sew3.x, sew3.y);
-          ctx.closePath();
-          ctx.fill();
+            models.drawBox(ctx, sx - 0.39, sy - 0.50, 0.40, 0.78, 1.00, 0.66, '#f8fafc', '#e2e8f0', '#cbd5e1', world.ox, world.oy);
+            const woolPatch0 = isoToScreen(sx - 0.20, sy - 0.20, 1.06, world.ox, world.oy);
+            ctx.fillStyle = '#f1f5f9';
+            ctx.fillRect(woolPatch0.x - 5, woolPatch0.y - 2, 7, 5);
+            const woolPatch1 = isoToScreen(sx + 0.10, sy + 0.15, 1.06, world.ox, world.oy);
+            ctx.fillRect(woolPatch1.x - 3, woolPatch1.y - 2, 6, 4);
 
-          // Front Face (+Y face at fy = headY + hL, facing South-West directly toward the camera!)
-          const fy = headY + hL;
+            // Tiny Wool Tail at the South-West Rear (+Y, facing camera)
+            models.drawBox(ctx, sx - 0.07 + tailWag, sy + 0.48, 0.82, 0.14, 0.08, 0.14, '#f8fafc', '#e2e8f0', '#cbd5e1', world.ox, world.oy);
 
-          // 1. Forehead Wool Fringe (Top 35% of front face is thick white fleece)
-          const wfTopL = isoToScreen(headX, fy, headZ + hH, world.ox, world.oy);
-          const wfTopR = isoToScreen(headX + hW, fy, headZ + hH, world.ox, world.oy);
-          const wfBotR = isoToScreen(headX + hW, fy, headZ + hH * 0.65, world.ox, world.oy);
-          const wfBotL = isoToScreen(headX, fy, headZ + hH * 0.65, world.ox, world.oy);
-          ctx.fillStyle = '#f8fafc';
-          ctx.beginPath();
-          ctx.moveTo(wfTopL.x, wfTopL.y); ctx.lineTo(wfTopR.x, wfTopR.y);
-          ctx.lineTo(wfBotR.x, wfBotR.y); ctx.lineTo(wfBotL.x, wfBotL.y);
-          ctx.closePath();
-          ctx.fill();
+            if (sheep.state === 'grazing' && Math.sin(performance.now() * 0.01) > 0.3) {
+              const gp = isoToScreen(headX + hW * 0.5, headY - 0.06, headZ, world.ox, world.oy);
+              ctx.fillStyle = '#84cc16';
+              ctx.fillRect(gp.x - 2, gp.y - 1, 2.5, 2.5);
+              ctx.fillRect(gp.x + 3, gp.y - 3, 2, 2);
+            }
+          } else {
+            // Front-facing (+Y) Painter's Order: Back Legs -> Front Legs -> Body -> Rear Tail -> Head
+            drawLeg(sx - 0.30, sy - 0.34, -legSwing); // Back-Left
+            drawLeg(sx + 0.14, sy - 0.34, legSwing);  // Back-Right
+            drawLeg(sx - 0.30, sy + 0.20, legSwing);  // Front-Left
+            drawLeg(sx + 0.14, sy + 0.20, -legSwing); // Front-Right
 
-          // 2. Eyes (Positioned right at the two outer lateral edges, below forehead wool)
-          // Left Eye (-X corner): Outer white sclera + Inner black pupil
-          const leW0 = isoToScreen(headX, fy, headZ + hH * 0.44, world.ox, world.oy);
-          const leW1 = isoToScreen(headX + hW * 0.16, fy, headZ + hH * 0.44, world.ox, world.oy);
-          const leW2 = isoToScreen(headX + hW * 0.16, fy, headZ + hH * 0.66, world.ox, world.oy);
-          const leW3 = isoToScreen(headX, fy, headZ + hH * 0.66, world.ox, world.oy);
-          ctx.fillStyle = '#ffffff';
-          ctx.beginPath();
-          ctx.moveTo(leW0.x, leW0.y); ctx.lineTo(leW1.x, leW1.y);
-          ctx.lineTo(leW2.x, leW2.y); ctx.lineTo(leW3.x, leW3.y);
-          ctx.closePath();
-          ctx.fill();
+            // 2. Volumetric White Wool Body (0.78 x 1.00 x 0.66)
+            models.drawBox(ctx, sx - 0.39, sy - 0.50, 0.40, 0.78, 1.00, 0.66, '#f8fafc', '#e2e8f0', '#cbd5e1', world.ox, world.oy);
 
-          const leB0 = isoToScreen(headX + hW * 0.14, fy, headZ + hH * 0.44, world.ox, world.oy);
-          const leB1 = isoToScreen(headX + hW * 0.28, fy, headZ + hH * 0.44, world.ox, world.oy);
-          const leB2 = isoToScreen(headX + hW * 0.28, fy, headZ + hH * 0.66, world.ox, world.oy);
-          const leB3 = isoToScreen(headX + hW * 0.14, fy, headZ + hH * 0.66, world.ox, world.oy);
-          ctx.fillStyle = '#1e293b';
-          ctx.beginPath();
-          ctx.moveTo(leB0.x, leB0.y); ctx.lineTo(leB1.x, leB1.y);
-          ctx.lineTo(leB2.x, leB2.y); ctx.lineTo(leB3.x, leB3.y);
-          ctx.closePath();
-          ctx.fill();
+            // Subtle Minecraft Pixelated Wool Shading (soft authentic blocky texture)
+            const woolPatch0 = isoToScreen(sx - 0.20, sy - 0.20, 1.06, world.ox, world.oy);
+            ctx.fillStyle = '#f1f5f9';
+            ctx.fillRect(woolPatch0.x - 5, woolPatch0.y - 2, 7, 5);
+            const woolPatch1 = isoToScreen(sx + 0.10, sy + 0.15, 1.06, world.ox, world.oy);
+            ctx.fillRect(woolPatch1.x - 3, woolPatch1.y - 2, 6, 4);
 
-          // Right Eye (+X corner): Inner black pupil + Outer white sclera
-          const reB0 = isoToScreen(headX + hW * 0.72, fy, headZ + hH * 0.44, world.ox, world.oy);
-          const reB1 = isoToScreen(headX + hW * 0.86, fy, headZ + hH * 0.44, world.ox, world.oy);
-          const reB2 = isoToScreen(headX + hW * 0.86, fy, headZ + hH * 0.66, world.ox, world.oy);
-          const reB3 = isoToScreen(headX + hW * 0.72, fy, headZ + hH * 0.66, world.ox, world.oy);
-          ctx.fillStyle = '#1e293b';
-          ctx.beginPath();
-          ctx.moveTo(reB0.x, reB0.y); ctx.lineTo(reB1.x, reB1.y);
-          ctx.lineTo(reB2.x, reB2.y); ctx.lineTo(reB3.x, reB3.y);
-          ctx.closePath();
-          ctx.fill();
+            // Tiny Wool Tail at the Back Center
+            models.drawBox(ctx, sx - 0.07 + tailWag, sy - 0.54, 0.82, 0.14, 0.08, 0.14, '#f8fafc', '#e2e8f0', '#cbd5e1', world.ox, world.oy);
 
-          const reW0 = isoToScreen(headX + hW * 0.84, fy, headZ + hH * 0.44, world.ox, world.oy);
-          const reW1 = isoToScreen(headX + hW, fy, headZ + hH * 0.44, world.ox, world.oy);
-          const reW2 = isoToScreen(headX + hW, fy, headZ + hH * 0.66, world.ox, world.oy);
-          const reW3 = isoToScreen(headX + hW * 0.84, fy, headZ + hH * 0.66, world.ox, world.oy);
-          ctx.fillStyle = '#ffffff';
-          ctx.beginPath();
-          ctx.moveTo(reW0.x, reW0.y); ctx.lineTo(reW1.x, reW1.y);
-          ctx.lineTo(reW2.x, reW2.y); ctx.lineTo(reW3.x, reW3.y);
-          ctx.closePath();
-          ctx.fill();
+            // 3. Authentic Minecraft Sheep Head & Wool Hood
+            const headY = sy + 0.32 + sheep.headAngle * 0.16;
 
-          // 3. Pink Minecraft Sheep Snout / Nose (Centered on lower face)
-          const sntX0 = headX + hW * 0.32;
-          const sntX1 = headX + hW * 0.68;
-          const sntZ0 = headZ + hH * 0.10;
-          const sntZ1 = headZ + hH * 0.38;
-          const snt0 = isoToScreen(sntX0, fy, sntZ0, world.ox, world.oy);
-          const snt1 = isoToScreen(sntX1, fy, sntZ0, world.ox, world.oy);
-          const snt2 = isoToScreen(sntX1, fy, sntZ1, world.ox, world.oy);
-          const snt3 = isoToScreen(sntX0, fy, sntZ1, world.ox, world.oy);
-          ctx.fillStyle = '#c87582'; // Natural authentic Minecraft sheep nose pink
-          ctx.beginPath();
-          ctx.moveTo(snt0.x, snt0.y); ctx.lineTo(snt1.x, snt1.y);
-          ctx.lineTo(snt2.x, snt2.y); ctx.lineTo(snt3.x, snt3.y);
-          ctx.closePath();
-          ctx.fill();
+            // Base Head Box (Top face: White Wool Hood; Right face: shaded side; Left/Front: face base)
+            models.drawBox(
+              ctx, headX, headY, headZ,
+              hW, hL, hH,
+              '#f8fafc', // Top: 100% Authentic White Wool Hood!
+              '#c49c7d', // Left (+Y): Tan Skin Face Base
+              '#cbd5e1', // Right (+X): Wool Side Hood
+              world.ox, world.oy
+            );
 
-          // Subtle Nostril / Mouth Line
-          const mth0 = isoToScreen(headX + hW * 0.38, fy, headZ + hH * 0.12, world.ox, world.oy);
-          const mth1 = isoToScreen(headX + hW * 0.62, fy, headZ + hH * 0.12, world.ox, world.oy);
-          ctx.strokeStyle = '#834550';
-          ctx.lineWidth = 1.2;
-          ctx.beginPath();
-          ctx.moveTo(mth0.x, mth0.y); ctx.lineTo(mth1.x, mth1.y);
-          ctx.stroke();
+            // Head Side Face (+X face): Front 40% is Tan Skin; Back 60% is White Wool Hood
+            const sideSkinY0 = headY + hL * 0.55;
+            const sideSkinY1 = headY + hL;
+            const sp0 = isoToScreen(headX + hW, sideSkinY0, headZ, world.ox, world.oy);
+            const sp1 = isoToScreen(headX + hW, sideSkinY1, headZ, world.ox, world.oy);
+            const sp2 = isoToScreen(headX + hW, sideSkinY1, headZ + hH * 0.65, world.ox, world.oy);
+            const sp3 = isoToScreen(headX + hW, sideSkinY0, headZ + hH * 0.65, world.ox, world.oy);
+            ctx.fillStyle = '#ad8e75'; // Tan skin on front half of side head
+            ctx.beginPath();
+            ctx.moveTo(sp0.x, sp0.y); ctx.lineTo(sp1.x, sp1.y);
+            ctx.lineTo(sp2.x, sp2.y); ctx.lineTo(sp3.x, sp3.y);
+            ctx.closePath();
+            ctx.fill();
 
-          // Grazing Grass Particles (when actively eating grass)
-          if (sheep.state === 'grazing' && Math.sin(performance.now() * 0.01) > 0.3) {
-            const gp = isoToScreen(headX + hW * 0.5, fy + 0.06, headZ, world.ox, world.oy);
-            ctx.fillStyle = '#84cc16';
-            ctx.fillRect(gp.x - 2, gp.y - 1, 2.5, 2.5);
-            ctx.fillRect(gp.x + 3, gp.y - 3, 2, 2);
+            // Side Eye Wrap (White sclera wraps around the +X corner)
+            const sew0 = isoToScreen(headX + hW, headY + hL * 0.84, headZ + hH * 0.44, world.ox, world.oy);
+            const sew1 = isoToScreen(headX + hW, sideSkinY1, headZ + hH * 0.44, world.ox, world.oy);
+            const sew2 = isoToScreen(headX + hW, sideSkinY1, headZ + hH * 0.66, world.ox, world.oy);
+            const sew3 = isoToScreen(headX + hW, headY + hL * 0.84, headZ + hH * 0.66, world.ox, world.oy);
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.moveTo(sew0.x, sew0.y); ctx.lineTo(sew1.x, sew1.y);
+            ctx.lineTo(sew2.x, sew2.y); ctx.lineTo(sew3.x, sew3.y);
+            ctx.closePath();
+            ctx.fill();
+
+            // Front Face (+Y face at fy = headY + hL, facing South-West directly toward the camera!)
+            const fy = headY + hL;
+
+            // 1. Forehead Wool Fringe (Top 35% of front face is thick white fleece)
+            const wfTopL = isoToScreen(headX, fy, headZ + hH, world.ox, world.oy);
+            const wfTopR = isoToScreen(headX + hW, fy, headZ + hH, world.ox, world.oy);
+            const wfBotR = isoToScreen(headX + hW, fy, headZ + hH * 0.65, world.ox, world.oy);
+            const wfBotL = isoToScreen(headX, fy, headZ + hH * 0.65, world.ox, world.oy);
+            ctx.fillStyle = '#f8fafc';
+            ctx.beginPath();
+            ctx.moveTo(wfTopL.x, wfTopL.y); ctx.lineTo(wfTopR.x, wfTopR.y);
+            ctx.lineTo(wfBotR.x, wfBotR.y); ctx.lineTo(wfBotL.x, wfBotL.y);
+            ctx.closePath();
+            ctx.fill();
+
+            // 2. Eyes (Positioned right at the two outer lateral edges, below forehead wool)
+            const leW0 = isoToScreen(headX, fy, headZ + hH * 0.44, world.ox, world.oy);
+            const leW1 = isoToScreen(headX + hW * 0.16, fy, headZ + hH * 0.44, world.ox, world.oy);
+            const leW2 = isoToScreen(headX + hW * 0.16, fy, headZ + hH * 0.66, world.ox, world.oy);
+            const leW3 = isoToScreen(headX, fy, headZ + hH * 0.66, world.ox, world.oy);
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.moveTo(leW0.x, leW0.y); ctx.lineTo(leW1.x, leW1.y);
+            ctx.lineTo(leW2.x, leW2.y); ctx.lineTo(leW3.x, leW3.y);
+            ctx.closePath();
+            ctx.fill();
+
+            const leB0 = isoToScreen(headX + hW * 0.14, fy, headZ + hH * 0.44, world.ox, world.oy);
+            const leB1 = isoToScreen(headX + hW * 0.28, fy, headZ + hH * 0.44, world.ox, world.oy);
+            const leB2 = isoToScreen(headX + hW * 0.28, fy, headZ + hH * 0.66, world.ox, world.oy);
+            const leB3 = isoToScreen(headX + hW * 0.14, fy, headZ + hH * 0.66, world.ox, world.oy);
+            ctx.fillStyle = '#1e293b';
+            ctx.beginPath();
+            ctx.moveTo(leB0.x, leB0.y); ctx.lineTo(leB1.x, leB1.y);
+            ctx.lineTo(leB2.x, leB2.y); ctx.lineTo(leB3.x, leB3.y);
+            ctx.closePath();
+            ctx.fill();
+
+            const reB0 = isoToScreen(headX + hW * 0.72, fy, headZ + hH * 0.44, world.ox, world.oy);
+            const reB1 = isoToScreen(headX + hW * 0.86, fy, headZ + hH * 0.44, world.ox, world.oy);
+            const reB2 = isoToScreen(headX + hW * 0.86, fy, headZ + hH * 0.66, world.ox, world.oy);
+            const reB3 = isoToScreen(headX + hW * 0.72, fy, headZ + hH * 0.66, world.ox, world.oy);
+            ctx.fillStyle = '#1e293b';
+            ctx.beginPath();
+            ctx.moveTo(reB0.x, reB0.y); ctx.lineTo(reB1.x, reB1.y);
+            ctx.lineTo(reB2.x, reB2.y); ctx.lineTo(reB3.x, reB3.y);
+            ctx.closePath();
+            ctx.fill();
+
+            const reW0 = isoToScreen(headX + hW * 0.84, fy, headZ + hH * 0.44, world.ox, world.oy);
+            const reW1 = isoToScreen(headX + hW, fy, headZ + hH * 0.44, world.ox, world.oy);
+            const reW2 = isoToScreen(headX + hW, fy, headZ + hH * 0.66, world.ox, world.oy);
+            const reW3 = isoToScreen(headX + hW * 0.84, fy, headZ + hH * 0.66, world.ox, world.oy);
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.moveTo(reW0.x, reW0.y); ctx.lineTo(reW1.x, reW1.y);
+            ctx.lineTo(reW2.x, reW2.y); ctx.lineTo(reW3.x, reW3.y);
+            ctx.closePath();
+            ctx.fill();
+
+            // 3. Pink Minecraft Sheep Snout / Nose (Centered on lower face)
+            const sntX0 = headX + hW * 0.32;
+            const sntX1 = headX + hW * 0.68;
+            const sntZ0 = headZ + hH * 0.10;
+            const sntZ1 = headZ + hH * 0.38;
+            const snt0 = isoToScreen(sntX0, fy, sntZ0, world.ox, world.oy);
+            const snt1 = isoToScreen(sntX1, fy, sntZ0, world.ox, world.oy);
+            const snt2 = isoToScreen(sntX1, fy, sntZ1, world.ox, world.oy);
+            const snt3 = isoToScreen(sntX0, fy, sntZ1, world.ox, world.oy);
+            ctx.fillStyle = '#c87582'; // Natural authentic Minecraft sheep nose pink
+            ctx.beginPath();
+            ctx.moveTo(snt0.x, snt0.y); ctx.lineTo(snt1.x, snt1.y);
+            ctx.lineTo(snt2.x, snt2.y); ctx.lineTo(snt3.x, snt3.y);
+            ctx.closePath();
+            ctx.fill();
+
+            // Subtle Nostril / Mouth Line
+            const mth0 = isoToScreen(headX + hW * 0.38, fy, headZ + hH * 0.12, world.ox, world.oy);
+            const mth1 = isoToScreen(headX + hW * 0.62, fy, headZ + hH * 0.12, world.ox, world.oy);
+            ctx.strokeStyle = '#834550';
+            ctx.lineWidth = 1.2;
+            ctx.beginPath();
+            ctx.moveTo(mth0.x, mth0.y); ctx.lineTo(mth1.x, mth1.y);
+            ctx.stroke();
+
+            // Grazing Grass Particles (when actively eating grass)
+            if (sheep.state === 'grazing' && Math.sin(performance.now() * 0.01) > 0.3) {
+              const gp = isoToScreen(headX + hW * 0.5, fy + 0.06, headZ, world.ox, world.oy);
+              ctx.fillStyle = '#84cc16';
+              ctx.fillRect(gp.x - 2, gp.y - 1, 2.5, 2.5);
+              ctx.fillRect(gp.x + 3, gp.y - 3, 2, 2);
+            }
           }
+          ctx.restore();
 
           // Floating Speech Bubble when Bleating
           if (sheep.bubbleTimer > 0 && sheep.bubbleText) {
@@ -1868,13 +1910,13 @@
           ctx.fillRect(tp2.x - 2, tp2.y - 2, 4, 4);
           ctx.restore();
 
-          // Pokémon Sanctuary Bridgehead Archway (at x: 25.8)
-          models.drawBox(ctx, 25.8, 99.0, 0, 0.25, 0.25, 1.90, '#f8fafc', '#e2e8f0', '#cbd5e1', world.ox, world.oy);
-          models.drawBox(ctx, 25.8, 101.0, 0, 0.25, 0.25, 1.90, '#f8fafc', '#e2e8f0', '#cbd5e1', world.ox, world.oy);
-          models.drawBox(ctx, 25.8, 99.0, 1.90, 0.25, 2.25, 0.25, '#ef4444', '#dc2626', '#b91c1c', world.ox, world.oy);
+          // Pokémon Sanctuary Bridgehead Archway (at x: 26.05 on solid grass turf)
+          models.drawBox(ctx, 26.05, 99.0, 0, 0.25, 0.25, 1.90, '#f8fafc', '#e2e8f0', '#cbd5e1', world.ox, world.oy);
+          models.drawBox(ctx, 26.05, 101.0, 0, 0.25, 0.25, 1.90, '#f8fafc', '#e2e8f0', '#cbd5e1', world.ox, world.oy);
+          models.drawBox(ctx, 26.05, 99.0, 1.90, 0.25, 2.25, 0.25, '#ef4444', '#dc2626', '#b91c1c', world.ox, world.oy);
 
           // Miniature glowing Poké Ball on Pokémon Sanctuary entrance arch
-          const pbp = isoToScreen(25.9, 100.1, 2.05, world.ox, world.oy);
+          const pbp = isoToScreen(26.15, 100.1, 2.05, world.ox, world.oy);
           ctx.save();
           ctx.fillStyle = '#ef4444';
           ctx.beginPath(); ctx.arc(pbp.x, pbp.y, 6.5, Math.PI, 0); ctx.fill();
@@ -1907,27 +1949,27 @@
       };
 
       // ======================================================================
-      // G. POKÉMON SANCTUARY PERIMETER FENCES (x: 25.8..49.0, y: 93..111)
+      // G. POKÉMON SANCTUARY PERIMETER FENCES (x: 26.05..49.0, y: 93..111)
       // ======================================================================
       list.push({
-        xMin: 25.6, xMax: 49.2, yMin: 92.8, yMax: 93.2,
-        draw: () => drawWhiteFenceSegment(25.8, 49.0, 93.0)
+        xMin: 25.95, xMax: 49.2, yMin: 92.8, yMax: 93.2,
+        draw: () => drawWhiteFenceSegment(26.05, 49.0, 93.0)
       });
       list.push({
         xMin: 48.8, xMax: 49.3, yMin: 93.0, yMax: 111.0,
         draw: () => drawWhiteFenceSegmentY(49.0, 93.0, 111.0)
       });
       list.push({
-        xMin: 25.6, xMax: 49.2, yMin: 110.8, yMax: 111.2,
-        draw: () => drawWhiteFenceSegment(25.8, 49.0, 111.0)
+        xMin: 25.95, xMax: 49.2, yMin: 110.8, yMax: 111.2,
+        draw: () => drawWhiteFenceSegment(26.05, 49.0, 111.0)
       });
       list.push({
-        xMin: 25.6, xMax: 26.1, yMin: 93.0, yMax: 99.0,
-        draw: () => drawWhiteFenceSegmentY(25.8, 93.0, 99.0)
+        xMin: 25.95, xMax: 26.35, yMin: 93.0, yMax: 99.0,
+        draw: () => drawWhiteFenceSegmentY(26.05, 93.0, 99.0)
       });
       list.push({
-        xMin: 25.6, xMax: 26.1, yMin: 101.0, yMax: 111.0,
-        draw: () => drawWhiteFenceSegmentY(25.8, 101.0, 111.0)
+        xMin: 25.95, xMax: 26.35, yMin: 101.0, yMax: 111.0,
+        draw: () => drawWhiteFenceSegmentY(26.05, 101.0, 111.0)
       });
 
       // ======================================================================
@@ -2328,24 +2370,72 @@
         }
       });
 
+      const updateWanderingPokemon = (mon, bounds, speed) => {
+        const now = performance.now();
+        const dt = Math.min(0.05, Math.max(0.001, (now - (mon.lastTime || now)) / 1000));
+        mon.lastTime = now;
+        mon.timer -= dt;
+        if (mon.bubbleTimer > 0) mon.bubbleTimer -= dt;
+
+        if (mon.state === 'walking') {
+          const dx = mon.targetX - mon.x;
+          const dy = mon.targetY - mon.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 0.12 || mon.timer <= 0) {
+            mon.state = 'idle';
+            mon.timer = 1.8 + Math.random() * 2.8;
+          } else {
+            const step = Math.min(dist, speed * dt);
+            const nx = mon.x + (dx / dist) * step;
+            const ny = mon.y + (dy / dist) * step;
+            if (!world.nav || world.nav.isWalkable(nx, ny)) {
+              mon.x = nx;
+              mon.y = ny;
+              mon.hopPhase = (mon.hopPhase || 0) + dt * 11;
+            } else {
+              mon.state = 'idle';
+              mon.timer = 1.2 + Math.random() * 1.5;
+            }
+          }
+        } else if (mon.timer <= 0) {
+          let found = false;
+          for (let attempt = 0; attempt < 10; attempt++) {
+            const tx = bounds.minX + Math.random() * (bounds.maxX - bounds.minX);
+            const ty = bounds.minY + Math.random() * (bounds.maxY - bounds.minY);
+            if (!world.nav || world.nav.isWalkable(tx, ty)) {
+              mon.targetX = tx;
+              mon.targetY = ty;
+              mon.state = 'walking';
+              mon.timer = 3.0 + Math.random() * 4.0;
+              found = true;
+              break;
+            }
+          }
+          if (!found) mon.timer = 1.8 + Math.random() * 2.8;
+        }
+      };
+
       // ======================================================================
-      // K. POKÉMON QUEST EEVEE (方可夢 伊布) (x: 32.5, y: 101.0)
+      // K. POKÉMON QUEST EEVEE (方可夢 伊布) (initial x: 32.5, y: 101.0)
       // 100% Authentic Pokémon Quest Voxel Anatomy:
       // Huge fluffy cream-white cloud mane, flared fox ears with dark inner cavities,
       // 3-tone pixel eyes with amber iris & sparkle, cute 2-tone mouth, and bushy wagging tail!
       // ======================================================================
       list.push({
-        xMin: 31.8, xMax: 33.2, yMin: 100.3, yMax: 101.7,
+        get xMin() { return (world.eevee ? world.eevee.x : 32.5) - 0.7; },
+        get xMax() { return (world.eevee ? world.eevee.x : 32.5) + 0.7; },
+        get yMin() { return (world.eevee ? world.eevee.y : 101.0) - 0.7; },
+        get yMax() { return (world.eevee ? world.eevee.y : 101.0) + 0.7; },
         draw: () => {
           if (!world.eevee) {
-            world.eevee = { x: 32.5, y: 101.0, bubbleText: '', bubbleTimer: 0 };
+            world.eevee = { x: 32.5, y: 101.0, targetX: 32.5, targetY: 101.0, state: 'idle', timer: 1.5, hopPhase: 0, lastTime: performance.now(), bubbleText: '', bubbleTimer: 0 };
           }
           const eev = world.eevee;
-          if (eev.bubbleTimer > 0) eev.bubbleTimer -= 0.016;
+          updateWanderingPokemon(eev, { minX: 28.0, maxX: 36.5, minY: 100.0, maxY: 108.5 }, 1.25);
 
           const ex = eev.x, ey = eev.y;
           const tNow = performance.now() * 0.004;
-          const bob = Math.sin(tNow * 2.0) * 0.015;
+          const bob = Math.sin(tNow * 2.0) * 0.015 + (eev.state === 'walking' ? Math.abs(Math.sin(eev.hopPhase)) * 0.12 : 0);
           const tailWag = Math.sin(tNow * 3.5) * 0.06;
 
           // Authentic Pokémon Quest Palette
@@ -2449,22 +2539,25 @@
       });
 
       // ======================================================================
-      // L. POKÉMON QUEST JOLTEON (方可夢 雷伊布) (x: 34.5, y: 107.5)
+      // L. POKÉMON QUEST JOLTEON (方可夢 雷伊布) (initial x: 34.5, y: 107.5)
       // Sharp multi-layered exploding white spike collar, tall pointed ears with black cavities,
       // lightning rump spikes, and fierce determined eyes!
       // ======================================================================
       list.push({
-        xMin: 33.8, xMax: 35.2, yMin: 106.8, yMax: 108.2,
+        get xMin() { return (world.jolteon ? world.jolteon.x : 34.5) - 0.7; },
+        get xMax() { return (world.jolteon ? world.jolteon.x : 34.5) + 0.7; },
+        get yMin() { return (world.jolteon ? world.jolteon.y : 107.5) - 0.7; },
+        get yMax() { return (world.jolteon ? world.jolteon.y : 107.5) + 0.7; },
         draw: () => {
           if (!world.jolteon) {
-            world.jolteon = { x: 34.5, y: 107.5, bubbleText: '', bubbleTimer: 0 };
+            world.jolteon = { x: 34.5, y: 107.5, targetX: 34.5, targetY: 107.5, state: 'idle', timer: 2.0, hopPhase: 0, lastTime: performance.now(), bubbleText: '', bubbleTimer: 0 };
           }
           const jolt = world.jolteon;
-          if (jolt.bubbleTimer > 0) jolt.bubbleTimer -= 0.016;
+          updateWanderingPokemon(jolt, { minX: 30.0, maxX: 41.5, minY: 103.5, maxY: 109.5 }, 1.65);
 
           const jx = jolt.x, jy = jolt.y;
           const tNow = performance.now() * 0.005;
-          const bob = Math.sin(tNow * 2.4) * 0.015;
+          const bob = Math.sin(tNow * 2.4) * 0.015 + (jolt.state === 'walking' ? Math.abs(Math.sin(jolt.hopPhase)) * 0.12 : 0);
 
           // Colors
           const yelT = '#fef08a', yelL = '#fde047', yelR = '#eab308';
@@ -2569,23 +2662,26 @@
       });
 
       // ======================================================================
-      // N. POKÉMON QUEST FLAREON (方可夢 火伊布) (x: 43.0, y: 101.0)
+      // N. POKÉMON QUEST FLAREON (方可夢 火伊布) (initial x: 43.0, y: 101.0)
       // Authentic Pokémon Quest voxel styling: upright fox ears with charcoal cavities,
       // fluffy golden pompadour cloud head crest, massive billowing cloud mane,
       // giant curling flame tail, and cheerful warm amber eyes!
       // ======================================================================
       list.push({
-        xMin: 42.2, xMax: 43.8, yMin: 100.2, yMax: 101.8,
+        get xMin() { return (world.flareon ? world.flareon.x : 43.0) - 0.8; },
+        get xMax() { return (world.flareon ? world.flareon.x : 43.0) + 0.8; },
+        get yMin() { return (world.flareon ? world.flareon.y : 101.0) - 0.8; },
+        get yMax() { return (world.flareon ? world.flareon.y : 101.0) + 0.8; },
         draw: () => {
           if (!world.flareon) {
-            world.flareon = { x: 43.0, y: 101.0, bubbleText: '', bubbleTimer: 0 };
+            world.flareon = { x: 43.0, y: 101.0, targetX: 43.0, targetY: 101.0, state: 'idle', timer: 1.8, hopPhase: 0, lastTime: performance.now(), bubbleText: '', bubbleTimer: 0 };
           }
           const fla = world.flareon;
-          if (fla.bubbleTimer > 0) fla.bubbleTimer -= 0.016;
+          updateWanderingPokemon(fla, { minX: 39.0, maxX: 47.0, minY: 99.5, maxY: 108.5 }, 1.20);
 
           const fx = fla.x, fy = fla.y;
           const tNow = performance.now() * 0.0035;
-          const bob = Math.sin(tNow * 1.8) * 0.015;
+          const bob = Math.sin(tNow * 1.8) * 0.015 + (fla.state === 'walking' ? Math.abs(Math.sin(fla.hopPhase)) * 0.12 : 0);
 
           // Colors
           const orgT = '#fb923c', orgL = '#f97316', orgR = '#ea580c';
