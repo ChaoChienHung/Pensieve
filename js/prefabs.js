@@ -48,7 +48,7 @@
       // Only passage across to the other side is through the Bridge!
       // ======================================================================
       nav.setBlock(0.0, 56.6, 9.0, 0.80, true);   // West Cliff Fence (x: 0..9)
-      nav.setBlock(19.0, 56.6, 35.0, 0.80, true); // East Cliff Fence (x: 19..54 completely sealed!)
+      nav.setBlock(19.0, 56.6, 51.0, 0.80, true); // East Cliff Fence (x: 19..70 completely sealed!)
 
       // ======================================================================
       // C. THE HOWLING ABYSS BOTTOMLESS VOID CHASM & BRIDGE BALUSTRADES
@@ -57,7 +57,7 @@
       // ======================================================================
       // 1. Flanking Void Chasm & Parapet Railings (Zero gaps, strictly prevents walking into abyss!)
       nav.setBlock(0.0, 57.0, 11.35, 36.5, true);   // West Flanking Abyss Void + Balustrade (x: 0..11.35, y: 57..93.5)
-      nav.setBlock(16.75, 57.0, 37.25, 36.5, true); // East Flanking Abyss Void + Balustrade (x: 16.75..54, y: 57..93.5)
+      nav.setBlock(16.75, 57.0, 53.25, 36.5, true); // East Flanking Abyss Void + Balustrade (x: 16.75..70, y: 57..93.5)
 
       // 2. Minecraft Island North Cliff Edge, Fences & Gateway Fire Pillars (blocks entrance flanks, leaving center x: 12.75..15.25 open)
       nav.setBlock(6.0, 93.6, 6.75, 0.8, true);      // West Northern Fence, Cliff & West Gateway Pillar (x: 6.0..12.75)
@@ -73,8 +73,8 @@
       nav.setBlock(0.0, 93.0, 5.8, 20.0, true);      // Flanking Void West of Minecraft Island
       nav.setBlock(22.2, 93.0, 3.6, 6.0, true);      // Void Chasm between islands North of bridge (y: 93..99)
       nav.setBlock(22.2, 101.4, 3.6, 10.0, true);    // Void Chasm between islands South of bridge (y: 101.4..111.4)
-      nav.setBlock(49.2, 93.0, 4.8, 20.0, true);     // Flanking Void East of Pokemon Island
-      nav.setBlock(0.0, 111.2, 54.0, 2.0, true);     // Flanking Void South of all Islands
+      nav.setBlock(49.2, 93.0, 20.8, 20.0, true);     // Flanking Void East of Pokemon Island (x: 49.2..70)
+      nav.setBlock(0.0, 111.2, 70.0, 2.0, true);     // Flanking Void South of all Islands
 
       // 5. Connecting Skybridge to Pokémon Island (x: 22.0..26.0, y: 99..101)
       nav.setBlock(22.0, 98.6, 4.0, 0.4, true);      // Bridge North Railing (y = 98.6..99.0)
@@ -111,12 +111,12 @@
       nav.setBlock(11.5, 97.5, 0.9, 0.9, true);   // Furnace (x: 11.6)
       nav.setBlock(9.6, 99.3, 1.4, 2.1, true);    // Minecraft Red Bed (x: 9.8, y: 99.5)
 
-      // Farmland Fences placed neatly at x: 16.0..20.0 (leaving 2.0-tile wide passage to bridge on East!)
-      nav.setBlock(16.0, 96.4, 4.0, 0.4, true);   // North Fence (y = 96.6)
-      nav.setBlock(19.8, 96.6, 0.4, 5.0, true);   // East Fence (x = 20.0)
-      nav.setBlock(16.0, 101.4, 4.0, 0.4, true);  // South Fence (y = 101.4)
-      nav.setBlock(16.0, 96.6, 0.4, 1.4, true);   // West Fence Top (y: 96.6..98.0)
-      nav.setBlock(16.0, 100.0, 0.4, 1.4, true);  // West Fence Bottom (y: 100.0..101.4, spacious 2.0-tile gate open at 98.0..100.0!)
+      // Farmland Fences placed neatly at x: 16.0..20.0 (each segment overlaps its target tile >= 0.4 >= 0.28 threshold; x=21 remains open to skybridge)
+      nav.setBlock(16.0, 96.4, 4.4, 0.4, true);   // North Fence (blocks ix=16..20, iy=96)
+      nav.setBlock(20.0, 96.6, 0.4, 5.0, true);   // East Fence (blocks ix=20, iy=96..101)
+      nav.setBlock(16.0, 101.4, 4.4, 0.4, true);  // South Fence (blocks ix=16..20, iy=101)
+      nav.setBlock(16.0, 96.6, 0.4, 1.4, true);   // West Fence Top (blocks ix=16, iy=96..97)
+      nav.setBlock(16.0, 100.0, 0.4, 1.4, true);  // West Fence Bottom (blocks ix=16, iy=100..101; 2-tile gate open at iy=98..99)
 
       // Oak Tree Trunk (placed on west fringe leaving central lawn unobstructed)
       nav.setBlock(6.8, 106.5, 1.0, 1.0, true);
@@ -747,10 +747,18 @@
         xMin: -0.2, xMax: 9.2, yMin: 56.8, yMax: 57.2,
         draw: () => drawFenceSegment(0.0, 9.0, 57.0)
       });
-      // East Southern Cliff Fence (x: 19..32)
+      // East Southern Cliff Fence (x: 19..69)
       list.push({
         xMin: 18.8, xMax: 32.5, yMin: 56.8, yMax: 57.2,
         draw: () => drawFenceSegment(19.0, 32.0, 57.0)
+      });
+      list.push({
+        xMin: 31.8, xMax: 52.5, yMin: 56.8, yMax: 57.2,
+        draw: () => drawFenceSegment(32.0, 52.0, 57.0)
+      });
+      list.push({
+        xMin: 51.8, xMax: 69.2, yMin: 56.8, yMax: 57.2,
+        draw: () => drawFenceSegment(52.0, 69.0, 57.0)
       });
 
       // ======================================================================
@@ -1444,31 +1452,38 @@
         models.drawBox(ctx, gx - 0.22, gy - 0.22, gz, 0.44, 0.44, 0.32, '#22c55e', '#16a34a', '#15803d', world.ox, world.oy);
       };
 
-      // Crop Rows (Decomposed per row with tight bounds, cleanly positioned inside x: 17.2..18.8, y: 98.2..100.2)
+      // Crop Rows (Aligned to tilled soil tile centers x ∈ {17.5, 18.5, 19.5}, y ∈ {98.5, 99.5, 100.5}; water tile (18, 99) center (18.5, 99.5) kept clear)
       // Row 1: y = 98.5
       list.push({
-        xMin: 17.2, xMax: 18.8, yMin: 98.2, yMax: 98.8,
+        xMin: 17.2, xMax: 19.8, yMin: 98.2, yMax: 98.8,
         draw: () => {
           drawMinecraftPumpkin(17.5, 98.5, 0.08, false);
           drawWheat(18.5, 98.5, 0.08);
+          drawCarrot(19.5, 98.5, 0.08);
         }
       });
 
-      // Row 2: y = 99.5 (Water hole is at 18.0, 99.0)
+      // Row 2: y = 99.5 (Split around center water source block at tile (18, 99) -> center (18.5, 99.5))
       list.push({
-        xMin: 17.2, xMax: 18.8, yMin: 99.2, yMax: 99.8,
+        xMin: 17.2, xMax: 17.8, yMin: 99.2, yMax: 99.8,
         draw: () => {
           drawCarrot(17.5, 99.5, 0.08);
-          drawMinecraftPumpkin(18.5, 99.5, 0.08, true);
+        }
+      });
+      list.push({
+        xMin: 19.2, xMax: 19.8, yMin: 99.2, yMax: 99.8,
+        draw: () => {
+          drawMinecraftPumpkin(19.5, 99.5, 0.08, true);
         }
       });
 
-      // Row 3: y = 100.2
+      // Row 3: y = 100.5
       list.push({
-        xMin: 17.2, xMax: 18.8, yMin: 99.9, yMax: 100.5,
+        xMin: 17.2, xMax: 19.8, yMin: 100.2, yMax: 100.8,
         draw: () => {
-          drawWheat(17.5, 100.2, 0.08);
-          drawCarrot(18.5, 100.2, 0.08);
+          drawWheat(17.5, 100.5, 0.08);
+          drawCarrot(18.5, 100.5, 0.08);
+          drawWheat(19.5, 100.5, 0.08);
         }
       });
 

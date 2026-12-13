@@ -16,6 +16,8 @@
     CAFE_MIN_X, CAFE_MAX_X, CAFE_MIN_Y, CAFE_MAX_Y,
     COURT_MIN_X, COURT_MAX_X, COURT_MIN_Y, COURT_MAX_Y,
     HOW_ARE_YOU_MIN_X, HOW_ARE_YOU_MAX_X, HOW_ARE_YOU_MIN_Y, HOW_ARE_YOU_MAX_Y,
+    RAMEN_MIN_X, RAMEN_MAX_X, RAMEN_MIN_Y, RAMEN_MAX_Y,
+    KARAOKE_MIN_X, KARAOKE_MAX_X, KARAOKE_MIN_Y, KARAOKE_MAX_Y,
     isoToScreen, screenToIso,
     NavGrid,
     sortIsometricEntities,
@@ -57,6 +59,8 @@
       this.wallAlphaDouyin = 1.0;
       this.wallAlphaCafe = 1.0;
       this.wallAlphaHowAreYou = 1.0;
+      this.wallAlphaRamen = 1.0;
+      this.wallAlphaKaraoke = 1.0;
       this.wallAlphaMinecraft = 1.0;
       this.wallAlphaCyber = 1.0;
       this.roofAlphaMinecraft = 1.0;
@@ -74,6 +78,8 @@
       this.doorSchoolOpen = 0.0;
       this.doorCafeOpen = 0.0;
       this.doorHowAreYouOpen = 0.0;
+      this.doorRamenOpen = 0.0;
+      this.doorKaraokeOpen = 0.0;
       this.doorCyberNorthOpen = 0.0;
       this.doorCyberSouthOpen = 0.0;
       this.doorMinecraftNorthOpen = 0.0;
@@ -309,7 +315,9 @@
         // 5. Far East Lawn (east of How Are You & Basketball Court)
         [50, 11], [50, 15], [50, 25],
         // 6. South Lawn Buffers (South Garden of How Are You & South Lawn of Basketball Court)
-        [43, 28], [45, 45]
+        [43, 26], [45, 45],
+        // 7. East Wing Phase 3 Buffer Lawns (east of Ramen Shop & Karaoke)
+        [67, 16], [67, 29], [67, 40]
       ];
       treeBlocks.forEach(([tx, ty]) => {
         this.nav.setBlock(tx, ty, 1.0, 1.0, true);
@@ -335,10 +343,10 @@
       // Overhead Archway at (30.0, 33.0) is 100% walkable underneath so characters pass freely through all 3 road lanes (x=30..32)
       this.nav.setBlock(33.0, 33.8, 1.60, 2.75, true); // Blue Food Truck (小貨車餐車)
       this.nav.setBlock(33.0, 37.2, 1.60, 1.90, true); // 無敵蛋餅 (Egg Pancake Stall)
-      // 傻師傅湯包 (Storefront Building Walls & Front Counter - Impassable boundary)
-      this.nav.setBlock(33.0, 40.5, 4.5, 1.0, true);   // North Wall (blocks row 41 along building width)
-      this.nav.setBlock(36.0, 41.0, 1.0, 3.5, true);   // East Back Wall (blocks column 36 along y=41..44)
-      this.nav.setBlock(33.0, 44.0, 4.5, 1.0, true);   // South Wall (blocks row 44 along building width)
+      // 傻師傅湯包 (Storefront Building Walls & Front Counter - Impassable boundary, visual x: 33.0..36.8, y: 41.0..44.2)
+      this.nav.setBlock(33.0, 41.0, 3.8, 0.5, true);   // North Wall (blocks row 41 along x=33..36 only; keeps y=40 and x=37 open)
+      this.nav.setBlock(36.0, 41.0, 0.8, 3.2, true);   // East Back Wall (blocks column 36 along y=41..43)
+      this.nav.setBlock(33.0, 44.0, 3.8, 0.5, true);   // South Wall (blocks row 44 along x=33..36 only; keeps x=37 open)
       this.nav.setBlock(33.0, 41.0, 1.5, 2.0, true);   // Front Cooking Counter (blocks tile 33 at y=41, 42)
       this.nav.setBlock(35.0, 41.6, 1.2, 0.9, true);   // Interior Dining Table & Stools
       // Keeps doorway at x = 33, y = 43 100% open for official entrance
@@ -372,6 +380,29 @@
       this.nav.setBlock(37.8, 16.8, 0.85, 2.0, true);  // Healing Heart Lounge Sofa
       this.nav.setBlock(43.0, 16.8, 1.8, 0.85, true);  // Diary Notepad Writing Desk
       this.nav.setBlock(36.4, 15.4, 0.5, 0.5, true);   // Warm Star Floor Lamp
+
+      // 13. Midnight Ramen Shop Obstacles (深夜日式拉麵屋 x: 55..64, y: 15..23 — West Entrance at x: 55, y: 18.7..20.7)
+      this.nav.setBlock(55.0, 15.0, 9.5, 0.8, true);   // North Wall (blocks row 15 from x=55 to 64)
+      this.nav.setBlock(64.0, 15.0, 0.8, 8.5, true);   // East Wall (blocks column 64 from y=15 to 23)
+      this.nav.setBlock(55.0, 23.0, 9.5, 0.8, true);   // South Wall (blocks row 23 from x=55 to 64)
+      this.nav.setBlock(55.0, 15.0, 0.8, 3.7, true);   // West Wall Top (blocks x=55, y=15..18)
+      this.nav.setBlock(55.0, 20.75, 0.8, 2.75, true); // West Wall Bottom (blocks x=55, y=21..23; keeps doorway y=19..20 open)
+      this.nav.setBlock(57.0, 15.8, 6.2, 0.9, true);   // Back Kitchen Prep Counter & Soup Pots
+      this.nav.setBlock(57.0, 17.5, 5.8, 0.8, true);   // L-Shaped Hinoki Ramen Bar Counter
+      this.nav.setBlock(55.8, 16.2, 0.8, 0.9, true);   // Meal Ticket Vending Machine
+      this.nav.setBlock(60.0, 20.6, 2.6, 1.2, true);   // SE Wooden Dining Booth Table
+
+      // 14. Starlight Karaoke Lounge Obstacles (星光包廂 KTV x: 55..65, y: 33..42 — West Entrance at x: 55, y: 36.8..38.8)
+      this.nav.setBlock(55.0, 33.0, 10.5, 0.8, true);  // North Wall (blocks row 33 from x=55 to 65)
+      this.nav.setBlock(65.0, 33.0, 0.8, 9.5, true);   // East Wall (blocks column 65 from y=33 to 42)
+      this.nav.setBlock(55.0, 42.0, 10.5, 0.8, true);  // South Wall (blocks row 42 from x=55 to 65)
+      this.nav.setBlock(55.0, 33.0, 0.8, 3.8, true);   // West Wall Top (blocks x=55, y=33..36)
+      this.nav.setBlock(55.0, 38.8, 0.8, 3.7, true);   // West Wall Bottom (blocks x=55, y=39..42; keeps doorway y=37..38 open)
+      this.nav.setBlock(57.5, 33.6, 5.5, 0.8, true);   // North Widescreen Lyrics TV & Twin Speakers
+      this.nav.setBlock(59.8, 35.8, 0.9, 0.8, true);   // Standing Mic & Song-Request Kiosk
+      this.nav.setBlock(59.2, 37.8, 2.6, 1.2, true);   // Center Glass Cocktail Table
+      this.nav.setBlock(62.8, 36.2, 1.2, 4.2, true);   // East Velvet Sofa Wing
+      this.nav.setBlock(58.2, 39.8, 4.6, 1.0, true);   // South Velvet Sofa Wing (keeps y=39 open for karaoke_sofa approach)
 
       // 11. Gaming Dimension Modular Prefab (Cyber Cafe Walls, Howling Abyss Bridge, Minecraft Sanctuary)
       if (window.GamingDimensionPrefab) {
@@ -862,6 +893,8 @@
       if (x >= 29.8 && x <= 36.8 && y >= 33.0 && y <= 44.5) return 'night_market';
       if (x >= 36.0 && x <= 42.8 && y >= 2.0 && y <= 8.0) return 'cafe';
       if (x >= 36.0 && x <= 45.8 && y >= 15.0 && y <= 24.0) return 'how_are_you';
+      if (x >= 55.0 && x <= 64.0 && y >= 15.0 && y <= 23.0) return 'ramen_shop';
+      if (x >= 55.0 && x <= 65.0 && y >= 33.0 && y <= 42.0) return 'karaoke';
       if (x >= 8.8 && x <= 19.0 && y >= 48.8 && y <= 57.0) return 'cyber_cafe';
       if (x >= 11.0 && x <= 17.0 && y >= 57.0 && y <= 93.0) return 'howling_abyss';
       if (x >= 6.0 && x <= 22.0 && y >= 93.0 && y <= 111.0) return 'minecraft_sanctuary';
@@ -981,6 +1014,14 @@
         currentZone = 'how_are_you';
         isInsideAnyHouse = true;
         statusMessage = "你今天過得好嗎 • 溫暖傾聽心靈小屋 💖";
+      } else if (checkZone('ramen_shop', 55.0, 64.0, 15.0, 23.0)) {
+        currentZone = 'ramen_shop';
+        isInsideAnyHouse = true;
+        statusMessage = "Midnight Ramen • 深夜日式拉麵屋 🍜";
+      } else if (checkZone('karaoke', 55.0, 65.0, 33.0, 42.0)) {
+        currentZone = 'karaoke';
+        isInsideAnyHouse = true;
+        statusMessage = "Starlight Karaoke • 星光包廂 KTV 🎤";
       } else if (checkZone('cyber_cafe', 8.8, 19.0, 48.8, 57.0)) {
         currentZone = 'cyber_cafe';
         isInsideAnyHouse = true;
@@ -1039,6 +1080,12 @@
       const targetWallHowAreYou = (this.currentZone === 'how_are_you') ? 0.32 : 1.0;
       this.wallAlphaHowAreYou += (targetWallHowAreYou - this.wallAlphaHowAreYou) * Math.min(1.0, dt * 6.0);
 
+      const targetWallRamen = (this.currentZone === 'ramen_shop') ? 0.32 : 1.0;
+      this.wallAlphaRamen += (targetWallRamen - this.wallAlphaRamen) * Math.min(1.0, dt * 6.0);
+
+      const targetWallKaraoke = (this.currentZone === 'karaoke') ? 0.32 : 1.0;
+      this.wallAlphaKaraoke += (targetWallKaraoke - this.wallAlphaKaraoke) * Math.min(1.0, dt * 6.0);
+
       const targetWallCyber = (this.currentZone === 'cyber_cafe') ? 0.32 : 1.0;
       if (this.wallAlphaCyber === undefined) this.wallAlphaCyber = 1.0;
       this.wallAlphaCyber += (targetWallCyber - this.wallAlphaCyber) * Math.min(1.0, dt * 6.0);
@@ -1085,6 +1132,12 @@
 
       const nearHowAreYouDoor = this.charManager.characters.some(c => Math.hypot(c.x - 38.0, c.y - 19.7) < 2.4);
       this.doorHowAreYouOpen += ((nearHowAreYouDoor ? 1.0 : 0.0) - this.doorHowAreYouOpen) * Math.min(1.0, dt * 5.0);
+
+      const nearRamenDoor = this.charManager.characters.some(c => Math.hypot(c.x - 55.0, c.y - 19.7) < 2.4);
+      this.doorRamenOpen += ((nearRamenDoor ? 1.0 : 0.0) - this.doorRamenOpen) * Math.min(1.0, dt * 5.0);
+
+      const nearKaraokeDoor = this.charManager.characters.some(c => Math.hypot(c.x - 55.0, c.y - 37.8) < 2.4);
+      this.doorKaraokeOpen += ((nearKaraokeDoor ? 1.0 : 0.0) - this.doorKaraokeOpen) * Math.min(1.0, dt * 5.0);
 
       // Cyber Cafe North Entrance Automatic Sliding Glass Door (x: 14.0, y: 48.8)
       const nearCyberNorthDoor = this.charManager.characters.some(c => Math.hypot(c.x - 14.0, c.y - 48.8) < 2.6);
@@ -1590,6 +1643,18 @@
                 { x: 34.5, y: 19.7 }  // Outdoor Connecting Path
               ];
 
+              const ramenAnchors = [
+                { x: 60.0, y: 19.7 }, // In front of Ramen Bar Stool
+                { x: 57.5, y: 20.5 }, // Dining Hall Aisle
+                { x: 58.2, y: 19.2 }  // Ramen Counter Left Seat
+              ];
+
+              const karaokeAnchors = [
+                { x: 60.5, y: 39.15 }, // In front of Starlight Velvet Sofa
+                { x: 57.5, y: 37.8 },  // Entrance Lounge
+                { x: 58.5, y: 36.5 }   // Near Standing Mic & Kiosk
+              ];
+
               const cyberAnchors = [
                 { x: 14.0, y: 51.5 }, // Central North Corridor
                 { x: 11.5, y: 52.0 }, // Blue Side Gaming Station
@@ -1647,6 +1712,8 @@
                 cafe: cafeAnchors,
                 garden_cafe: cafeAnchors,
                 how_are_you: howAreYouAnchors,
+                ramen_shop: ramenAnchors,
+                karaoke: karaokeAnchors,
                 cyber_cafe: cyberAnchors,
                 cyber: cyberAnchors,
                 howling_abyss: abyssAnchors,
@@ -1827,6 +1894,8 @@
       const isNightMarket = (x >= 30 && x <= 32 && y >= 33 && y <= 44);
       const isCafe = (x >= CAFE_MIN_X && x <= CAFE_MAX_X && y >= CAFE_MIN_Y && y <= CAFE_MAX_Y);
       const isHowAreYou = (x >= HOW_ARE_YOU_MIN_X && x <= HOW_ARE_YOU_MAX_X && y >= HOW_ARE_YOU_MIN_Y && y <= HOW_ARE_YOU_MAX_Y);
+      const isRamen = (x >= RAMEN_MIN_X && x <= RAMEN_MAX_X && y >= RAMEN_MIN_Y && y <= RAMEN_MAX_Y);
+      const isKaraoke = (x >= KARAOKE_MIN_X && x <= KARAOKE_MAX_X && y >= KARAOKE_MIN_Y && y <= KARAOKE_MAX_Y);
       const isCyber = (x >= 9 && x <= 19 && y >= 49 && y <= 57);
       const isAbyssBridge = (x >= 11 && x <= 17 && y >= 57 && y <= 92);
       const isMinecraft = (x >= 6 && x <= 22 && y >= 93 && y <= 111);
@@ -1842,7 +1911,7 @@
         (isPokemon && x >= 26 && x <= 34 && y >= 99 && y <= 101) ||
         (isPokemon && x >= 37 && x <= 39 && y >= 98 && y <= 100)
       );
-      const isInsideBuilding = isLudwig || isDorm || isAi || isLib || isSchool || isDouyin || isCyber || isCafe || isHowAreYou || isMinecraftCabinFloor || isPokeCenterFloor;
+      const isInsideBuilding = isLudwig || isDorm || isAi || isLib || isSchool || isDouyin || isCyber || isCafe || isHowAreYou || isRamen || isKaraoke || isMinecraftCabinFloor || isPokeCenterFloor;
 
       // Orthogonal Grid Pathway Network connecting all buildings, courtyards and attractions
       const isMainNorthSouthSpine = (x >= 12 && x <= 15 && y >= 0 && y <= 45); // Central Boulevard (width 4)
@@ -1868,6 +1937,12 @@
       // Dedicated Pathway Connectors from East Spine (x: 30..31) into x = 36 entrances
       const isCafeDoorSpur = (x >= 31 && x <= 36 && y >= 5 && y <= 6);         // Cafe West Entrance
       const isHowAreYouDoorSpur = (x >= 31 && x <= 36 && y >= 19 && y <= 20);   // "How Are You" West Entrance
+
+      // East Wing Phase 3 Promenade & Connectors (Ramen Shop & Karaoke Lounge)
+      const isEastPhase3Spine = (x >= 51 && x <= 52 && y >= 19 && y <= 38);     // East Phase 3 North-South Promenade (x: 51..52)
+      const isEastPhase3Connector = (x >= 36 && x <= 52 && y >= 28 && y <= 30); // East Connector between Main Path (x:36) and Phase 3 Spine (x:52)
+      const isRamenDoorSpur = (x >= 52 && x <= 55 && y >= 19 && y <= 20);       // Ramen Shop West Entrance
+      const isKaraokeDoorSpur = (x >= 52 && x <= 55 && y >= 37 && y <= 38);     // Karaoke Lounge West Entrance
 
       // Local Doorway Connectors (short clean 2-tile spurs into doorway thresholds only)
       const isLudwigDoorSpur = (x >= 10 && x <= 12 && y >= 5 && y <= 6);
@@ -1896,7 +1971,11 @@
         isLibDoorSpur ||
         isDouyinDoorSpur ||
         isCafeDoorSpur ||
-        isHowAreYouDoorSpur
+        isHowAreYouDoorSpur ||
+        isEastPhase3Spine ||
+        isEastPhase3Connector ||
+        isRamenDoorSpur ||
+        isKaraokeDoorSpur
       );
 
       // Chasm Void:
@@ -1925,6 +2004,8 @@
       else if (isDouyin) group = 'douyin_office';
       else if (isCafe) group = 'cafe';
       else if (isHowAreYou) group = 'how_are_you';
+      else if (isRamen) group = 'ramen_shop';
+      else if (isKaraoke) group = 'karaoke';
       else if (isCyber) group = 'cyber_cafe';
       else if (isPokeCenterFloor) group = 'pokemon_center';
 
@@ -1972,6 +2053,12 @@
       } else if (isHowAreYou) {
         // "How Are You Doing Today" Healing Sanctuary — Soft Warm Ivory Blush Parquet Flooring
         color = (x + y) % 2 === 0 ? '#fff1f2' : '#fce7f3';
+      } else if (isRamen) {
+        // Midnight Ramen Shop — Warm Hinoki Cypress Plank Flooring
+        color = (x + y) % 2 === 0 ? '#d6b286' : '#c8a274';
+      } else if (isKaraoke) {
+        // Starlight Karaoke Lounge — Plush Dark Indigo Acoustic Carpet
+        color = (x + y) % 2 === 0 ? '#1e1b4b' : '#272058';
       } else if (isCyber) {
         // Cyber LAN Lounge — High-Tech Carbon Soundproof Carpet
         color = (x + y) % 2 === 0 ? '#0b0f19' : '#020617';
@@ -2105,7 +2192,7 @@
       // part of that zone's interior is drawn at outsideAlpha (same semantics as before).
       const dimZones = this._terrainDimZones || (this._terrainDimZones = new Set([
         'ludwig_house', 'dorm_211', 'ai_studio', 'library', 'sanmin_school',
-        'douyin_office', 'cafe', 'how_are_you', 'cyber_cafe', 'pokemon_center'
+        'douyin_office', 'cafe', 'how_are_you', 'ramen_shop', 'karaoke', 'cyber_cafe', 'pokemon_center'
       ]));
       const dimming = dimZones.has(this.currentZone);
       const activeGroup = dimming ? T.groups.indexOf(this.currentZone) : -1;
@@ -4015,8 +4102,13 @@
         [50, 25],
 
         // 6. South Lawn Buffers (South Garden of How Are You & South Lawn of Basketball Court)
-        [43, 28],
-        [45, 45]
+        [43, 26],
+        [45, 45],
+
+        // 7. East Wing Phase 3 Buffer Lawns (east of Ramen Shop & Karaoke)
+        [67, 16],
+        [67, 29],
+        [67, 40]
       ];
       trees.forEach(([tx, ty]) => {
         list.push({
@@ -4390,6 +4482,437 @@
       list.push({
         xMin: 36.2, xMax: 36.8, yMin: 15.2, yMax: 15.8,
         draw: () => this.models.drawHowAreYouFloorLamp(this.ctx, 36.4, 15.4, this.ox, this.oy)
+      });
+
+      // === 12B. MIDNIGHT RAMEN SHOP (深夜日式拉麵屋 x: 55..64, y: 15..23 — West Entrance at x: 55) ===
+      // North Wall (y = 15, x: 55..64) with wooden menu plaque (Sheared on X-axis wall)
+      list.push({
+        xMin: 54.9, xMax: 64.1, yMin: 15.0, yMax: 15.3,
+        draw: () => {
+          this.ctx.save();
+          this.models.drawBox(this.ctx, 55.0, 15.0, 0, 9.2, 0.25, 2.7, '#78350f', '#5c280b', '#3f1a06', this.ox, this.oy);
+          // Sheared X-axis Wooden Menu Board (豚骨拉麵 • 味噌 • 叉燒飯)
+          const mp = isoToScreen(59.8, 15.28, 1.85, this.ox, this.oy);
+          this.ctx.save();
+          this.ctx.translate(mp.x, mp.y);
+          this.ctx.transform(1, 0.5, 0, 1, 0, 0);
+          this.ctx.fillStyle = '#fef3c7';
+          this.ctx.fillRect(-52, -13, 104, 26);
+          this.ctx.strokeStyle = '#92400e';
+          this.ctx.lineWidth = 1.6;
+          this.ctx.strokeRect(-52, -13, 104, 26);
+          this.ctx.fillStyle = '#78350f';
+          this.ctx.font = 'bold 8.5px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", sans-serif';
+          this.ctx.textAlign = 'center';
+          this.ctx.textBaseline = 'middle';
+          this.ctx.fillText('豚骨拉麵 • 味噌 • 叉燒飯', 0, -3);
+          this.ctx.fillStyle = '#b45309';
+          this.ctx.font = '6.5px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+          this.ctx.fillText('TONKOTSU · MISO · CHASHU', 0, 7);
+          this.ctx.restore();
+          this.ctx.restore();
+        }
+      });
+
+      // East Wall (x = 64, y: 15..23)
+      list.push({
+        xMin: 63.9, xMax: 64.3, yMin: 15.0, yMax: 23.1,
+        draw: () => {
+          this.ctx.save();
+          this.models.drawBox(this.ctx, 64.0, 15.0, 0, 0.25, 8.0, 2.7, '#5c280b', '#451a03', '#2d1103', this.ox, this.oy);
+          this.ctx.restore();
+        }
+      });
+
+      // Back Kitchen Prep Counter & Steaming Broth Pots (y: 15.8..16.55)
+      list.push({
+        xMin: 56.9, xMax: 63.3, yMin: 15.7, yMax: 16.6,
+        draw: () => {
+          this.ctx.save();
+          this.models.drawBox(this.ctx, 57.0, 15.8, 0, 6.2, 0.75, 0.85, '#94a3b8', '#64748b', '#475569', this.ox, this.oy);
+          // Two steaming stainless broth stockpots
+          [58.4, 60.8].forEach(px => {
+            this.models.drawBox(this.ctx, px, 15.95, 0.85, 0.55, 0.55, 0.48, '#e2e8f0', '#94a3b8', '#64748b', this.ox, this.oy);
+            this.models.drawBox(this.ctx, px + 0.08, 16.03, 1.33, 0.39, 0.39, 0.05, '#fef3c7', '#fde68a', '#f59e0b', this.ox, this.oy);
+            const sp = isoToScreen(px + 0.27, 16.22, 1.55, this.ox, this.oy);
+            this.ctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
+            this.ctx.beginPath();
+            this.ctx.arc(sp.x, sp.y - 3, 4.5, 0, Math.PI * 2);
+            this.ctx.arc(sp.x + 3, sp.y - 9, 3.2, 0, Math.PI * 2);
+            this.ctx.fill();
+          });
+          this.ctx.restore();
+        }
+      });
+
+      // Meal Ticket Vending Machine (x: 55.8, y: 16.2)
+      list.push({
+        xMin: 55.8, xMax: 56.7, yMin: 16.1, yMax: 17.0,
+        draw: () => {
+          this.ctx.save();
+          this.models.drawBox(this.ctx, 55.8, 16.2, 0, 0.75, 0.75, 1.75, '#f8fafc', '#cbd5e1', '#94a3b8', this.ox, this.oy);
+          this.models.drawBox(this.ctx, 55.86, 16.86, 0.90, 0.63, 0.10, 0.65, '#fef08a', '#eab308', '#ca8a04', this.ox, this.oy);
+          this.ctx.restore();
+        }
+      });
+
+      // Hinoki Wood Bar Counter & 3 Ramen Bowls (x: 57.0..62.8, y: 17.5..18.25)
+      list.push({
+        xMin: 56.9, xMax: 62.9, yMin: 17.4, yMax: 18.3,
+        draw: () => {
+          this.ctx.save();
+          // Counter base + warm cypress slab
+          this.models.drawBox(this.ctx, 57.0, 17.5, 0, 5.8, 0.72, 0.92, '#78350f', '#5c280b', '#451a03', this.ox, this.oy);
+          this.models.drawBox(this.ctx, 56.92, 17.45, 0.92, 5.96, 0.82, 0.10, '#f3d2a2', '#d6a870', '#b8864b', this.ox, this.oy);
+          // 3 ceramic ramen bowls along counter
+          [58.2, 60.0, 61.8].forEach(bx => {
+            this.models.drawBox(this.ctx, bx - 0.18, 17.70, 1.02, 0.36, 0.36, 0.16, '#1e293b', '#0f172a', '#020617', this.ox, this.oy);
+            this.models.drawBox(this.ctx, bx - 0.13, 17.75, 1.16, 0.26, 0.26, 0.04, '#fde68a', '#f59e0b', '#d97706', this.ox, this.oy);
+          });
+          this.ctx.restore();
+        }
+      });
+
+      // 3 Wooden Bar Stools (middle stool is interactive 'ramen_stool' at 60.0, 18.8)
+      [
+        { x: 58.2, id: null },
+        { x: 60.0, id: 'ramen_stool' },
+        { x: 61.8, id: null }
+      ].forEach(st => {
+        list.push({
+          ...(st.id ? { furnitureId: st.id } : {}),
+          xMin: st.x - 0.28, xMax: st.x + 0.28, yMin: 18.5, yMax: 19.1,
+          draw: () => {
+            this.ctx.save();
+            this.models.drawBox(this.ctx, st.x - 0.12, 18.68, 0, 0.24, 0.24, 0.42, '#78350f', '#5c280b', '#451a03', this.ox, this.oy);
+            this.models.drawBox(this.ctx, st.x - 0.22, 18.58, 0.42, 0.44, 0.44, 0.08, '#d97706', '#b45309', '#92400e', this.ox, this.oy);
+            this.ctx.restore();
+          }
+        });
+      });
+
+      // SE Wooden Dining Booth Table & Benches (x: 60.0..62.6, y: 20.6..21.8)
+      list.push({
+        xMin: 59.9, xMax: 62.7, yMin: 20.5, yMax: 21.9,
+        draw: () => {
+          this.ctx.save();
+          this.models.drawBox(this.ctx, 60.2, 20.6, 0, 2.2, 0.35, 0.40, '#92400e', '#78350f', '#451a03', this.ox, this.oy);
+          this.models.drawBox(this.ctx, 60.1, 21.0, 0, 2.4, 0.80, 0.72, '#d6a870', '#b47d44', '#854d0e', this.ox, this.oy);
+          this.models.drawBox(this.ctx, 60.2, 21.85, 0, 2.2, 0.35, 0.40, '#92400e', '#78350f', '#451a03', this.ox, this.oy);
+          this.ctx.restore();
+        }
+      });
+
+      // South Wall with Warm Shoji Lattice Window (y = 23, x: 55..64)
+      list.push({
+        xMin: 54.9, xMax: 64.1, yMin: 22.85, yMax: 23.3,
+        draw: () => {
+          this.ctx.save();
+          if (this.wallAlphaRamen < 0.99) this.ctx.globalAlpha = this.wallAlphaRamen;
+          this.models.drawBox(this.ctx, 55.0, 23.0, 0, 9.2, 0.25, 0.65, '#78350f', '#5c280b', '#3f1a06', this.ox, this.oy);
+          this.models.drawBox(this.ctx, 55.0, 23.0, 2.40, 9.2, 0.25, 0.30, '#78350f', '#5c280b', '#3f1a06', this.ox, this.oy);
+          const g0 = isoToScreen(55.5, 23.12, 0.65, this.ox, this.oy);
+          const g1 = isoToScreen(63.5, 23.12, 0.65, this.ox, this.oy);
+          const g2 = isoToScreen(63.5, 23.12, 2.40, this.ox, this.oy);
+          const g3 = isoToScreen(55.5, 23.12, 2.40, this.ox, this.oy);
+          this.ctx.fillStyle = 'rgba(254, 243, 199, 0.42)';
+          this.ctx.beginPath();
+          this.ctx.moveTo(g0.x, g0.y); this.ctx.lineTo(g1.x, g1.y); this.ctx.lineTo(g2.x, g2.y); this.ctx.lineTo(g3.x, g3.y);
+          this.ctx.closePath();
+          this.ctx.fill();
+          this.ctx.strokeStyle = '#92400e';
+          this.ctx.lineWidth = 1.2;
+          this.ctx.stroke();
+          [57.5, 59.5, 61.5].forEach(mx => {
+            const m0 = isoToScreen(mx, 23.12, 0.65, this.ox, this.oy);
+            const m1 = isoToScreen(mx, 23.12, 2.40, this.ox, this.oy);
+            this.ctx.beginPath();
+            this.ctx.moveTo(m0.x, m0.y); this.ctx.lineTo(m1.x, m1.y);
+            this.ctx.stroke();
+          });
+          this.ctx.restore();
+        }
+      });
+
+      // West Facade Wall Top (x = 55, y: 15.0..18.7)
+      list.push({
+        xMin: 54.85, xMax: 55.3, yMin: 15.0, yMax: 18.7,
+        draw: () => {
+          this.ctx.save();
+          if (this.wallAlphaRamen < 0.99) this.ctx.globalAlpha = this.wallAlphaRamen;
+          this.models.drawBox(this.ctx, 55.0, 15.0, 0, 0.25, 3.7, 2.7, '#78350f', '#5c280b', '#3f1a06', this.ox, this.oy);
+          this.ctx.restore();
+        }
+      });
+      // West Facade Wall Bottom (x = 55, y: 20.7..23.0)
+      list.push({
+        xMin: 54.85, xMax: 55.3, yMin: 20.7, yMax: 23.1,
+        draw: () => {
+          this.ctx.save();
+          if (this.wallAlphaRamen < 0.99) this.ctx.globalAlpha = this.wallAlphaRamen;
+          this.models.drawBox(this.ctx, 55.0, 20.7, 0, 0.25, 2.3, 2.7, '#78350f', '#5c280b', '#3f1a06', this.ox, this.oy);
+          this.ctx.restore();
+        }
+      });
+      // Ramen Sliding Shoji Doors (x = 55.0, y: 18.7..20.7)
+      list.push({
+        xMin: 54.85, xMax: 55.35, yMin: 18.65, yMax: 20.75,
+        draw: () => {
+          const slide = (this.doorRamenOpen || 0) * 0.85;
+          this.ctx.save();
+          if (this.wallAlphaRamen < 0.99) this.ctx.globalAlpha = this.wallAlphaRamen;
+          this.drawDoorLeaf(55.0, 18.7 - slide, 55.0, 19.7 - slide, this.ox, this.oy);
+          this.drawDoorLeaf(55.0, 20.7 + slide, 55.0, 19.7 + slide, this.ox, this.oy);
+          this.ctx.restore();
+        }
+      });
+      // Ramen Entrance Lintel, Crimson Noren, Red Lanterns & Y-axis Signboard
+      list.push({
+        xMin: 54.75, xMax: 55.35, yMin: 18.5, yMax: 20.9,
+        z: 2.15,
+        draw: () => {
+          this.ctx.save();
+          if (this.wallAlphaRamen < 0.99) this.ctx.globalAlpha = this.wallAlphaRamen;
+          this.models.drawBox(this.ctx, 55.0, 18.7, 2.15, 0.25, 2.0, 0.55, '#78350f', false, '#3f1a06', this.ox, this.oy);
+          // Hanging Crimson Noren Curtains (3 panels across y: 18.8..20.6)
+          [18.82, 19.44, 20.06].forEach(ny => {
+            this.models.drawBox(this.ctx, 54.92, ny, 1.55, 0.08, 0.54, 0.60, '#b91c1c', '#991b1b', '#7f1d1d', this.ox, this.oy);
+          });
+          // Flanking Red Chochin Lanterns
+          [18.45, 20.90].forEach(ly => {
+            this.models.drawBox(this.ctx, 54.72, ly, 1.75, 0.22, 0.22, 0.36, '#ef4444', '#dc2626', '#991b1b', this.ox, this.oy);
+          });
+          // Illuminated Signboard (Sheared on Y-axis longitudinal wall)
+          const plq = isoToScreen(54.95, 19.7, 2.50, this.ox, this.oy);
+          this.ctx.save();
+          this.ctx.translate(plq.x, plq.y);
+          this.ctx.transform(1, -0.5, 0, 1, 0, 0);
+          const W = 94;
+          const H = 20;
+          this.ctx.fillStyle = '#450a0a';
+          this.ctx.fillRect(-W / 2, -H / 2, W, H);
+          this.ctx.strokeStyle = '#fbbf24';
+          this.ctx.lineWidth = 1.5;
+          this.ctx.strokeRect(-W / 2, -H / 2, W, H);
+          this.ctx.fillStyle = '#fef3c7';
+          this.ctx.font = 'bold 8.5px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", sans-serif';
+          this.ctx.textAlign = 'center';
+          this.ctx.textBaseline = 'middle';
+          this.ctx.fillText('🍜 深夜拉麵屋 · RAMEN', 0, 0.5);
+          this.ctx.restore();
+          this.ctx.restore();
+        }
+      });
+
+      // === 12C. STARLIGHT KARAOKE LOUNGE (星光包廂 KTV x: 55..65, y: 33..42 — West Entrance at x: 55) ===
+      // North Acoustic Wall (y = 33, x: 55..65) with Widescreen KTV Lyrics Display (Sheared on X-axis)
+      list.push({
+        xMin: 54.9, xMax: 65.1, yMin: 33.0, yMax: 33.3,
+        draw: () => {
+          this.ctx.save();
+          this.models.drawBox(this.ctx, 55.0, 33.0, 0, 10.2, 0.25, 2.7, '#312e81', '#1e1b4b', '#0f172a', this.ox, this.oy);
+          // Sheared X-axis Glowing KTV Lyrics Screen
+          const sc = isoToScreen(60.2, 33.28, 1.65, this.ox, this.oy);
+          this.ctx.save();
+          this.ctx.translate(sc.x, sc.y);
+          this.ctx.transform(1, 0.5, 0, 1, 0, 0);
+          this.ctx.fillStyle = '#090d16';
+          this.ctx.fillRect(-58, -19, 116, 38);
+          this.ctx.strokeStyle = '#ec4899';
+          this.ctx.lineWidth = 1.8;
+          this.ctx.strokeRect(-58, -19, 116, 38);
+          this.ctx.fillStyle = '#38bdf8';
+          this.ctx.font = 'bold 8.5px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+          this.ctx.textAlign = 'center';
+          this.ctx.textBaseline = 'middle';
+          this.ctx.fillText('♪ STARLIGHT KTV ♪', 0, -6);
+          this.ctx.fillStyle = '#f472b6';
+          this.ctx.font = '7px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", sans-serif';
+          this.ctx.fillText('熱唱中 · NOW SINGING', 0, 7);
+          this.ctx.restore();
+          this.ctx.restore();
+        }
+      });
+
+      // North Widescreen Console & Twin Floor Speakers (y: 33.5..34.4)
+      list.push({
+        xMin: 57.4, xMax: 63.1, yMin: 33.5, yMax: 34.4,
+        draw: () => {
+          this.ctx.save();
+          this.models.drawBox(this.ctx, 57.5, 33.6, 0, 0.85, 0.65, 1.55, '#1e293b', '#0f172a', '#020617', this.ox, this.oy);
+          this.models.drawBox(this.ctx, 58.6, 33.6, 0, 3.2, 0.65, 0.58, '#334155', '#1e293b', '#0f172a', this.ox, this.oy);
+          this.models.drawBox(this.ctx, 62.1, 33.6, 0, 0.85, 0.65, 1.55, '#1e293b', '#0f172a', '#020617', this.ox, this.oy);
+          this.ctx.restore();
+        }
+      });
+
+      // East Acoustic Wall (x = 65, y: 33..42)
+      list.push({
+        xMin: 64.9, xMax: 65.3, yMin: 33.0, yMax: 42.1,
+        draw: () => {
+          this.ctx.save();
+          this.models.drawBox(this.ctx, 65.0, 33.0, 0, 0.25, 9.0, 2.7, '#312e81', '#1e1b4b', '#0f172a', this.ox, this.oy);
+          this.ctx.restore();
+        }
+      });
+
+      // Standing Microphone & Glowing Song-Request Kiosk (x: 59.8, y: 35.8)
+      list.push({
+        xMin: 59.7, xMax: 60.8, yMin: 35.7, yMax: 36.6,
+        draw: () => {
+          this.ctx.save();
+          // Song-request kiosk
+          this.models.drawBox(this.ctx, 59.8, 35.8, 0, 0.55, 0.55, 1.15, '#1e293b', '#0f172a', '#020617', this.ox, this.oy);
+          this.models.drawBox(this.ctx, 59.88, 35.88, 1.15, 0.39, 0.39, 0.08, '#38bdf8', '#0284c7', '#0369a1', this.ox, this.oy);
+          // Standing chrome mic
+          this.models.drawBox(this.ctx, 60.52, 36.05, 0, 0.14, 0.14, 1.35, '#cbd5e1', '#94a3b8', '#475569', this.ox, this.oy);
+          this.models.drawBox(this.ctx, 60.48, 36.01, 1.35, 0.22, 0.22, 0.18, '#f472b6', '#db2777', '#9d174d', this.ox, this.oy);
+          this.ctx.restore();
+        }
+      });
+
+      // Overhead Disco Mirror Ball (x: 60.5, y: 37.4, z: 2.35)
+      list.push({
+        xMin: 60.2, xMax: 60.8, yMin: 37.2, yMax: 37.6,
+        z: 2.35,
+        draw: () => {
+          this.ctx.save();
+          const dp = isoToScreen(60.5, 37.4, 2.45, this.ox, this.oy);
+          this.ctx.fillStyle = '#e2e8f0';
+          this.ctx.shadowColor = '#a855f7';
+          this.ctx.shadowBlur = 12;
+          this.ctx.beginPath();
+          this.ctx.arc(dp.x, dp.y, 7.5, 0, Math.PI * 2);
+          this.ctx.fill();
+          this.ctx.restore();
+        }
+      });
+
+      // Center Glass Cocktail Table with Drinks & Tambourine (x: 59.2..61.8, y: 37.8..39.0)
+      list.push({
+        xMin: 59.1, xMax: 61.9, yMin: 37.7, yMax: 39.0,
+        draw: () => {
+          this.ctx.save();
+          this.models.drawBox(this.ctx, 59.3, 37.9, 0, 2.4, 1.0, 0.48, '#38bdf8', '#0284c7', '#1e293b', this.ox, this.oy);
+          this.models.drawBox(this.ctx, 59.2, 37.8, 0.48, 2.6, 1.2, 0.08, '#bae6fd', '#7dd3fc', '#38bdf8', this.ox, this.oy);
+          // Drinks & glowing coaster
+          this.models.drawBox(this.ctx, 59.8, 38.2, 0.56, 0.22, 0.22, 0.28, '#f472b6', '#ec4899', '#be185d', this.ox, this.oy);
+          this.models.drawBox(this.ctx, 61.1, 38.3, 0.56, 0.26, 0.26, 0.14, '#fde047', '#eab308', '#ca8a04', this.ox, this.oy);
+          this.ctx.restore();
+        }
+      });
+
+      // U-Shaped Velvet KTV Sofa — East Wing (x: 62.8..64.0, y: 36.2..39.7)
+      list.push({
+        xMin: 62.7, xMax: 64.1, yMin: 36.1, yMax: 39.7,
+        draw: () => {
+          this.ctx.save();
+          this.models.drawBox(this.ctx, 62.8, 36.2, 0, 1.15, 3.5, 0.45, '#be185d', '#9d174d', '#831843', this.ox, this.oy);
+          this.models.drawBox(this.ctx, 63.65, 36.2, 0.45, 0.30, 3.5, 0.55, '#db2777', '#be185d', '#9d174d', this.ox, this.oy);
+          this.ctx.restore();
+        }
+      });
+
+      // U-Shaped Velvet KTV Sofa — South Wing (x: 58.2..64.0, y: 39.8..40.8, interactive 'karaoke_sofa')
+      list.push({
+        furnitureId: 'karaoke_sofa',
+        xMin: 58.1, xMax: 64.1, yMin: 39.75, yMax: 40.85,
+        draw: () => {
+          this.ctx.save();
+          this.models.drawBox(this.ctx, 58.2, 39.8, 0, 5.75, 0.95, 0.45, '#be185d', '#9d174d', '#831843', this.ox, this.oy);
+          this.models.drawBox(this.ctx, 58.2, 40.45, 0.45, 5.75, 0.30, 0.55, '#db2777', '#be185d', '#9d174d', this.ox, this.oy);
+          this.ctx.restore();
+        }
+      });
+
+      // South Acoustic Wall with Neon-Trimmed Panoramic Glass (y = 42, x: 55..65)
+      list.push({
+        xMin: 54.9, xMax: 65.1, yMin: 41.85, yMax: 42.3,
+        draw: () => {
+          this.ctx.save();
+          if (this.wallAlphaKaraoke < 0.99) this.ctx.globalAlpha = this.wallAlphaKaraoke;
+          this.models.drawBox(this.ctx, 55.0, 42.0, 0, 10.2, 0.25, 0.65, '#312e81', '#1e1b4b', '#0f172a', this.ox, this.oy);
+          this.models.drawBox(this.ctx, 55.0, 42.0, 2.40, 10.2, 0.25, 0.30, '#312e81', '#1e1b4b', '#0f172a', this.ox, this.oy);
+          const g0 = isoToScreen(55.6, 42.12, 0.65, this.ox, this.oy);
+          const g1 = isoToScreen(64.4, 42.12, 0.65, this.ox, this.oy);
+          const g2 = isoToScreen(64.4, 42.12, 2.40, this.ox, this.oy);
+          const g3 = isoToScreen(55.6, 42.12, 2.40, this.ox, this.oy);
+          this.ctx.fillStyle = 'rgba(167, 139, 250, 0.28)';
+          this.ctx.beginPath();
+          this.ctx.moveTo(g0.x, g0.y); this.ctx.lineTo(g1.x, g1.y); this.ctx.lineTo(g2.x, g2.y); this.ctx.lineTo(g3.x, g3.y);
+          this.ctx.closePath();
+          this.ctx.fill();
+          this.ctx.strokeStyle = '#ec4899';
+          this.ctx.lineWidth = 1.4;
+          this.ctx.stroke();
+          this.ctx.restore();
+        }
+      });
+
+      // West Facade Wall Top (x = 55, y: 33.0..36.8)
+      list.push({
+        xMin: 54.85, xMax: 55.3, yMin: 33.0, yMax: 36.8,
+        draw: () => {
+          this.ctx.save();
+          if (this.wallAlphaKaraoke < 0.99) this.ctx.globalAlpha = this.wallAlphaKaraoke;
+          this.models.drawBox(this.ctx, 55.0, 33.0, 0, 0.25, 3.8, 2.7, '#312e81', '#1e1b4b', '#0f172a', this.ox, this.oy);
+          this.ctx.restore();
+        }
+      });
+      // West Facade Wall Bottom (x = 55, y: 38.8..42.0)
+      list.push({
+        xMin: 54.85, xMax: 55.3, yMin: 38.8, yMax: 42.1,
+        draw: () => {
+          this.ctx.save();
+          if (this.wallAlphaKaraoke < 0.99) this.ctx.globalAlpha = this.wallAlphaKaraoke;
+          this.models.drawBox(this.ctx, 55.0, 38.8, 0, 0.25, 3.2, 2.7, '#312e81', '#1e1b4b', '#0f172a', this.ox, this.oy);
+          this.ctx.restore();
+        }
+      });
+      // Double Soundproof Swinging Doors (x = 55.0, y: 36.8..38.8)
+      const ktvDoorW = 0.92;
+      list.push({
+        xMin: 54.85, xMax: 55.85, yMin: 36.75, yMax: 38.85,
+        draw: () => {
+          const angle = (this.doorKaraokeOpen || 0) * 1.35;
+          const knTipX = 55.0 + Math.sin(angle) * ktvDoorW;
+          const knTipY = 36.8 + Math.cos(angle) * ktvDoorW;
+          const ksTipX = 55.0 + Math.sin(angle) * ktvDoorW;
+          const ksTipY = 38.8 - Math.cos(angle) * ktvDoorW;
+          this.ctx.save();
+          if (this.wallAlphaKaraoke < 0.99) this.ctx.globalAlpha = this.wallAlphaKaraoke;
+          this.drawDoorLeaf(55.0, 36.8, knTipX, knTipY, this.ox, this.oy);
+          this.drawDoorLeaf(55.0, 38.8, ksTipX, ksTipY, this.ox, this.oy);
+          this.ctx.restore();
+        }
+      });
+      // West Entrance Lintel & Y-Sheared Neon Marquee Signboard
+      list.push({
+        xMin: 54.75, xMax: 55.35, yMin: 36.7, yMax: 38.9,
+        z: 2.15,
+        draw: () => {
+          this.ctx.save();
+          if (this.wallAlphaKaraoke < 0.99) this.ctx.globalAlpha = this.wallAlphaKaraoke;
+          this.models.drawBox(this.ctx, 55.0, 36.8, 2.15, 0.25, 2.0, 0.55, '#312e81', false, '#0f172a', this.ox, this.oy);
+          const plq = isoToScreen(54.95, 37.8, 2.50, this.ox, this.oy);
+          this.ctx.save();
+          this.ctx.translate(plq.x, plq.y);
+          this.ctx.transform(1, -0.5, 0, 1, 0, 0);
+          const W = 104;
+          const H = 20;
+          this.ctx.fillStyle = '#0f172a';
+          this.ctx.fillRect(-W / 2, -H / 2, W, H);
+          this.ctx.strokeStyle = '#ec4899';
+          this.ctx.lineWidth = 1.6;
+          this.ctx.strokeRect(-W / 2, -H / 2, W, H);
+          this.ctx.fillStyle = '#38bdf8';
+          this.ctx.font = 'bold 8.5px -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", sans-serif';
+          this.ctx.textAlign = 'center';
+          this.ctx.textBaseline = 'middle';
+          this.ctx.fillText('🎤 星光 KTV · KARAOKE', 0, 0.5);
+          this.ctx.restore();
+          this.ctx.restore();
+        }
       });
 
 

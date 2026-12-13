@@ -8,7 +8,7 @@
   // --- Map & Projection Constants ---
   const TW = 64; // Isometric tile width
   const TH = 32; // Isometric tile height
-  const MAP_W = 54; // World map width (compactly fitted to East Campus greenway & athletic park)
+  const MAP_W = 70; // World map width (expanded eastward for East Wing Phase 3: Ramen Shop & Karaoke)
   const MAP_H = 112; // World map height (expanded for Southbound Abyss Bridge & Minecraft Island)
 
   // --- Building Zone Coordinates ---
@@ -63,6 +63,18 @@
   const COURT_MAX_X = 49;
   const COURT_MIN_Y = 34;
   const COURT_MAX_Y = 43;
+
+  // Zone 10: Midnight Ramen Shop (East Wing Phase 3: x: 55..64, y: 15..23 — West Entrance at x: 55)
+  const RAMEN_MIN_X = 55;
+  const RAMEN_MAX_X = 64;
+  const RAMEN_MIN_Y = 15;
+  const RAMEN_MAX_Y = 23;
+
+  // Zone 11: Starlight Karaoke Lounge (East Wing Phase 3: x: 55..65, y: 33..42 — West Entrance at x: 55)
+  const KARAOKE_MIN_X = 55;
+  const KARAOKE_MAX_X = 65;
+  const KARAOKE_MIN_Y = 33;
+  const KARAOKE_MAX_Y = 42;
 
   // --- Axonometric Coordinate Projections ---
   function isoToScreen(gx, gy, gz = 0, ox = 0, oy = 0) {
@@ -560,6 +572,8 @@
     CAFE_MIN_X, CAFE_MAX_X, CAFE_MIN_Y, CAFE_MAX_Y,
     COURT_MIN_X, COURT_MAX_X, COURT_MIN_Y, COURT_MAX_Y,
     HOW_ARE_YOU_MIN_X, HOW_ARE_YOU_MAX_X, HOW_ARE_YOU_MIN_Y, HOW_ARE_YOU_MAX_Y,
+    RAMEN_MIN_X, RAMEN_MAX_X, RAMEN_MIN_Y, RAMEN_MAX_Y,
+    KARAOKE_MIN_X, KARAOKE_MAX_X, KARAOKE_MIN_Y, KARAOKE_MAX_Y,
     isoToScreen, screenToIso,
     NavGrid,
     sortIsometricEntities,

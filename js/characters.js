@@ -48,6 +48,12 @@
         // "How Are You Doing Today" Healing Lounge Sofa (z = 0.42, exact seat cushion center)
         { id: 'how_are_you_sofa', type: 'seat', zone: 'how_are_you', x: 38.2, y: 17.5, z: 0.42, facing: 1, exitOffset: { dx: 0.85, dy: 0 }, name: '心靈傾聽沙發', labelZh: '坐下傾聽心事', labelEn: 'Sit & Unwind' },
 
+        // Midnight Ramen Shop Counter Stool (z = 0.40, facing north toward bar counter)
+        { id: 'ramen_stool', type: 'seat', zone: 'ramen_shop', x: 60.0, y: 18.8, z: 0.40, facing: -1, exitOffset: { dx: 0, dy: 0.9 }, name: '拉麵吧台高腳椅', labelZh: '坐下吃拉麵', labelEn: 'Sit at Ramen Bar' },
+
+        // Starlight Karaoke Velvet Sofa (z = 0.42, facing north toward lyrics screen)
+        { id: 'karaoke_sofa', type: 'seat', zone: 'karaoke', x: 60.5, y: 40.1, z: 0.42, facing: -1, exitOffset: { dx: 0, dy: -0.95 }, name: '星光包廂絨布沙發', labelZh: '坐下點歌歡唱', labelEn: 'Sit & Sing' },
+
         // Campus Basketball Court Sideline Rest Bench (z = 0.42, exact seat center)
         { id: 'basketball_bench', type: 'seat', zone: 'basketball_court', x: 41.8, y: 34.55, z: 0.42, facing: 1, exitOffset: { dx: 0, dy: 1.1 }, name: '球場休息長椅', labelZh: '坐下看球', labelEn: 'Sit & Watch Game' },
 
@@ -83,6 +89,8 @@
       if (spot.id === 'cafe_chair') return { x: 37.8, y: 5.25 };
       if (spot.id === 'how_are_you_sofa') return { x: 38.2, y: 18.5 };
       if (spot.id === 'market_stool') return { x: 34.4, y: 41.85 };
+      if (spot.id === 'ramen_stool') return { x: 60.0, y: 19.7 };
+      if (spot.id === 'karaoke_sofa') return { x: 60.5, y: 39.15 };
       if (spot.exitOffset) {
         return { x: spot.x + (spot.exitOffset.dx || 0), y: spot.y + (spot.exitOffset.dy || 0) };
       }
@@ -1016,6 +1024,10 @@
           return [{ x: 39.5, y: 5.0 }, { x: 40.5, y: 4.0 }, { x: 39.0, y: 3.5 }];
         case 'how_are_you':
           return [{ x: 41.0, y: 19.5 }, { x: 43.0, y: 19.5 }, { x: 40.5, y: 18.0 }];
+        case 'ramen_shop':
+          return [{ x: 60.0, y: 19.7 }, { x: 57.5, y: 20.5 }, { x: 58.2, y: 19.2 }];
+        case 'karaoke':
+          return [{ x: 60.5, y: 39.15 }, { x: 57.5, y: 37.8 }, { x: 58.5, y: 36.5 }];
         case 'ludwig_house':
         case 'house':
           return [{ x: 4.5, y: 4.5 }, { x: 5.5, y: 5.5 }, { x: 4.0, y: 6.0 }];

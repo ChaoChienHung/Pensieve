@@ -1,0 +1,45 @@
+{
+  "id": "michael",
+  "name": {
+    "zh-TW": "陳熙昊",
+    "en": "Michael Chen"
+  },
+  "gender": "male",
+  "role": {
+    "zh-TW": "抖音實習生同事",
+    "en": "Douyin Intern Colleague"
+  },
+  "avatar": "🎧",
+  "zone": "douyin_office",
+  "spawn": {
+    "x": 20.5,
+    "y": 38.5
+  },
+  "nameColor": "#fb923c",
+  "appearance": {
+    "skin": "#f5d0b5",
+    "hair": "#1e293b",
+    "shirt": "#ea580c",
+    "pants": "#1f2937",
+    "hairStyle": 0
+  },
+  "dialogues": {
+    "user": {
+      "zh-TW": [],
+      "en": []
+    },
+    "self": {
+      "zh-TW": [],
+      "en": []
+    }
+  },
+  "visitedZones": [
+    "douyin_office",
+    "cafe",
+    "library",
+    "plaza",
+    "cyber_cafe",
+    "ramen_shop",
+    "karaoke"
+  ]
+}

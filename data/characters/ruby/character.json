@@ -1,0 +1,39 @@
+{
+  "id": "ruby",
+  "name": {
+    "zh-TW": "盧佳萱",
+    "en": "Ruby Lu"
+  },
+  "gender": "female",
+  "role": {
+    "zh-TW": "朋友",
+    "en": "Friend"
+  },
+  "avatar": "🍜",
+  "zone": "ramen_shop",
+  "spawn": {
+    "x": 58.2,
+    "y": 19.6
+  },
+  "nameColor": "#fb7185",
+  "appearance": {
+    "skin": "#fde2d2",
+    "hair": "#292524",
+    "shirt": "#e11d48",
+    "pants": "#334155",
+    "hairStyle": 1
+  },
+  "dialogues": {
+    "user": {
+      "zh-TW": [],
+      "en": []
+    },
+    "self": {
+      "zh-TW": [],
+      "en": []
+    }
+  },
+  "visitedZones": [
+    "ramen_shop"
+  ]
+}

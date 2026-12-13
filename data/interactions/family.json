@@ -565,5 +565,281 @@
         }
       ]
     }
+  },
+  {
+    "participants": [
+      "yully",
+      "ludwig"
+    ],
+    "dialogues": {
+      "zh-TW": [
+        {
+          "speaker": "ludwig",
+          "text": "〔09:00 來電〕怎麼了嗎？",
+          "delay": 3.2
+        },
+        {
+          "speaker": "yully",
+          "text": "沒有，想說打來關心你呀，你心情有好點嗎？",
+          "delay": 4.0
+        },
+        {
+          "speaker": "ludwig",
+          "text": "有啦，我好很多了，我沒事，謝謝媽媽關心。",
+          "delay": 4.0
+        },
+        {
+          "speaker": "yully",
+          "text": "沒事就好，好啦不用想太多，你就誠實跟你的 Mentor 講就好，你已經很盡力了，不會有事的。",
+          "delay": 5.8
+        },
+        {
+          "speaker": "ludwig",
+          "text": "好啦，我會的，謝謝媽媽。",
+          "delay": 3.4
+        }
+      ],
+      "en": [
+        {
+          "speaker": "ludwig",
+          "text": "[9:00 AM call] What's up?",
+          "delay": 3.2
+        },
+        {
+          "speaker": "yully",
+          "text": "Nothing, just calling to check in on you. Are you feeling any better?",
+          "delay": 4.0
+        },
+        {
+          "speaker": "ludwig",
+          "text": "Yeah, I'm much better now. I'm okay, thanks for checking in, Mom.",
+          "delay": 4.0
+        },
+        {
+          "speaker": "yully",
+          "text": "Good to hear. Don't overthink it—just be honest with your mentor. You've already done your best, everything will be fine.",
+          "delay": 5.8
+        },
+        {
+          "speaker": "ludwig",
+          "text": "Okay, I will. Thanks, Mom.",
+          "delay": 3.4
+        }
+      ]
+    }
+  },
+  {
+    "participants": [
+      "yully",
+      "ludwig"
+    ],
+    "dialogues": {
+      "zh-TW": [
+        {
+          "speaker": "yully",
+          "text": "〔17:00 來電〕寶貝還好嗎？",
+          "delay": 3.2
+        },
+        {
+          "speaker": "ludwig",
+          "text": "怎麼了？",
+          "delay": 2.8
+        },
+        {
+          "speaker": "yully",
+          "text": "沒有啦，就想說打來關心你呀，看你心情還好嗎。",
+          "delay": 4.2
+        },
+        {
+          "speaker": "ludwig",
+          "text": "喔喔，還好啦，我現在已經沒怎樣了。",
+          "delay": 3.8
+        },
+        {
+          "speaker": "yully",
+          "text": "那就好，你現在是不是在學校？是不是準備要去上課了？",
+          "delay": 4.5
+        },
+        {
+          "speaker": "ludwig",
+          "text": "沒有啦，我在準備要去吃飯，吃完飯就準備要去上課了。",
+          "delay": 4.5
+        },
+        {
+          "speaker": "yully",
+          "text": "喔喔，那你趕快去吃飯，我先掛了，我也要去吃飯了，要自己照顧自己喔。",
+          "delay": 5.2
+        },
+        {
+          "speaker": "ludwig",
+          "text": "好啦，我會的，媽，謝謝你。",
+          "delay": 3.5
+        }
+      ],
+      "en": [
+        {
+          "speaker": "yully",
+          "text": "[5:00 PM call] Sweetie, are you doing okay?",
+          "delay": 3.2
+        },
+        {
+          "speaker": "ludwig",
+          "text": "What's up?",
+          "delay": 2.8
+        },
+        {
+          "speaker": "yully",
+          "text": "Nothing, just calling to check in and see how you're feeling.",
+          "delay": 4.2
+        },
+        {
+          "speaker": "ludwig",
+          "text": "Oh, I'm fine now, really—nothing's bothering me anymore.",
+          "delay": 3.8
+        },
+        {
+          "speaker": "yully",
+          "text": "That's good. Are you at school right now? About to head to class?",
+          "delay": 4.5
+        },
+        {
+          "speaker": "ludwig",
+          "text": "Not yet, I'm about to go grab dinner, then head to class after.",
+          "delay": 4.5
+        },
+        {
+          "speaker": "yully",
+          "text": "Oh okay, go eat then! I'll hang up—I'm about to eat too. Take good care of yourself, okay?",
+          "delay": 5.2
+        },
+        {
+          "speaker": "ludwig",
+          "text": "Okay, I will. Thanks, Mom.",
+          "delay": 3.5
+        }
+      ]
+    }
+  },
+  {
+    "participants": [
+      "yully",
+      "ludwig"
+    ],
+    "dialogues": {
+      "zh-TW": [
+        {
+          "speaker": "ludwig",
+          "text": "〔21:00 來電〕怎麼了，媽。",
+          "delay": 3.2
+        },
+        {
+          "speaker": "yully",
+          "text": "沒有啦，我還是想說再來關心你心情一下，我想說你心情會不會不好。",
+          "delay": 4.8
+        },
+        {
+          "speaker": "ludwig",
+          "text": "喔喔，真的沒事了啦，我真的沒事。",
+          "delay": 3.8
+        },
+        {
+          "speaker": "yully",
+          "text": "喔喔，那就好，沒有啦，就想說打來關心你一下。",
+          "delay": 4.2
+        },
+        {
+          "speaker": "ludwig",
+          "text": "我真的沒事了啦，謝謝你，媽。真的很謝謝你。",
+          "delay": 4.2
+        },
+        {
+          "speaker": "yully",
+          "text": "好啦，沒事就好，那你現在在幹嘛？",
+          "delay": 3.6
+        },
+        {
+          "speaker": "ludwig",
+          "text": "我在學習呀，等等還要處理工作的事。",
+          "delay": 3.8
+        },
+        {
+          "speaker": "yully",
+          "text": "那我就先掛了，早點休息，不要熬夜，不要超過 12 點才睡，知道嗎？不要把自己的身體累壞。",
+          "delay": 5.8
+        },
+        {
+          "speaker": "ludwig",
+          "text": "好啦，我知道，我會注意的，謝謝媽媽。",
+          "delay": 3.8
+        },
+        {
+          "speaker": "yully",
+          "text": "好啦，晚安～",
+          "delay": 3.0
+        },
+        {
+          "speaker": "ludwig",
+          "text": "晚安～",
+          "delay": 3.0
+        }
+      ],
+      "en": [
+        {
+          "speaker": "ludwig",
+          "text": "[9:00 PM call] What's up, Mom?",
+          "delay": 3.2
+        },
+        {
+          "speaker": "yully",
+          "text": "Nothing, I just wanted to check in on you again in case you were still feeling down.",
+          "delay": 4.8
+        },
+        {
+          "speaker": "ludwig",
+          "text": "Oh, I'm really okay now, I promise I'm fine.",
+          "delay": 3.8
+        },
+        {
+          "speaker": "yully",
+          "text": "Oh, that's good. Nothing else—just wanted to check in on you.",
+          "delay": 4.2
+        },
+        {
+          "speaker": "ludwig",
+          "text": "I'm really okay now. Thank you, Mom. Thank you so much.",
+          "delay": 4.2
+        },
+        {
+          "speaker": "yully",
+          "text": "Alright, glad you're okay. What are you up to right now?",
+          "delay": 3.6
+        },
+        {
+          "speaker": "ludwig",
+          "text": "Just studying, and I've got some work to take care of later.",
+          "delay": 3.8
+        },
+        {
+          "speaker": "yully",
+          "text": "Then I'll let you go. Get some rest early—don't stay up past midnight, okay? Don't wear yourself out.",
+          "delay": 5.8
+        },
+        {
+          "speaker": "ludwig",
+          "text": "Okay, I know, I'll be careful. Thanks, Mom.",
+          "delay": 3.8
+        },
+        {
+          "speaker": "yully",
+          "text": "Alright, good night~",
+          "delay": 3.0
+        },
+        {
+          "speaker": "ludwig",
+          "text": "Good night~",
+          "delay": 3.0
+        }
+      ]
+    }
   }
 ]

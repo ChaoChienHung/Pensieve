@@ -1,0 +1,45 @@
+{
+  "id": "yifan",
+  "name": {
+    "zh-TW": "向奕帆",
+    "en": "Yifan Xiang"
+  },
+  "gender": "male",
+  "role": {
+    "zh-TW": "抖音實習生同事",
+    "en": "Douyin Intern Colleague"
+  },
+  "avatar": "⚡",
+  "zone": "douyin_office",
+  "spawn": {
+    "x": 22.5,
+    "y": 36.5
+  },
+  "nameColor": "#2dd4bf",
+  "appearance": {
+    "skin": "#f5d0b5",
+    "hair": "#1e1b18",
+    "shirt": "#0d9488",
+    "pants": "#1e293b",
+    "hairStyle": 0
+  },
+  "dialogues": {
+    "user": {
+      "zh-TW": [],
+      "en": []
+    },
+    "self": {
+      "zh-TW": [],
+      "en": []
+    }
+  },
+  "visitedZones": [
+    "douyin_office",
+    "cafe",
+    "library",
+    "plaza",
+    "cyber_cafe",
+    "ramen_shop",
+    "karaoke"
+  ]
+}

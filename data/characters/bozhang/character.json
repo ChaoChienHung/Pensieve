@@ -1,0 +1,45 @@
+{
+  "id": "bozhang",
+  "name": {
+    "zh-TW": "張博",
+    "en": "Bo Zhang"
+  },
+  "gender": "male",
+  "role": {
+    "zh-TW": "抖音同事",
+    "en": "Douyin Colleague"
+  },
+  "avatar": "🧠",
+  "zone": "douyin_office",
+  "spawn": {
+    "x": 22.5,
+    "y": 39.2
+  },
+  "nameColor": "#a78bfa",
+  "appearance": {
+    "skin": "#e8c4a6",
+    "hair": "#0f172a",
+    "shirt": "#7c3aed",
+    "pants": "#111827",
+    "hairStyle": 0
+  },
+  "dialogues": {
+    "user": {
+      "zh-TW": [],
+      "en": []
+    },
+    "self": {
+      "zh-TW": [],
+      "en": []
+    }
+  },
+  "visitedZones": [
+    "douyin_office",
+    "cafe",
+    "library",
+    "plaza",
+    "cyber_cafe",
+    "ramen_shop",
+    "karaoke"
+  ]
+}
